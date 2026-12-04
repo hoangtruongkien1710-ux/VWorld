@@ -30,3 +30,14 @@ Edge đã xác nhận sáu route HTTP 200 ở 390 px và 1440 px, không tràn n
 - Đã bổ sung 33 ảnh WebP vào năm album. Trang chủ có slide năm ảnh và dải nền ngang bảy ảnh, với nút tạm dừng và hỗ trợ chế độ giảm chuyển động.
 - Các trang dùng ảnh kèm nội dung, khung ảnh và thẻ biểu tượng theo mục đích từng trang. Nguồn ảnh gốc, tên tệp, ảnh chuyển đổi và nơi sử dụng được ghi trong kehoach.md.
 - Edge đã kiểm tra slide ảnh, nút tạm dừng, chế độ giảm chuyển động và năm album ở 390 px và 1440 px.
+
+## Làm lại giao diện trang chủ — phong cách A (04/12/2026, Claude)
+- Mốc quay lại: commit git đầu tiên "Mốc: giao diện bản Codex trước khi làm lại".
+- Gói mới: lucide-react, yet-another-react-lightbox. Font Be Vietnam Pro qua next/font.
+- Design token trong `:root` của vworld.css: navy, xanh logo, vàng ấm, thang chữ, khoảng cách, bo góc, bóng.
+- Header dính (trong suốt trên hero, nền trắng mờ khi cuộn), dải hotline/email, aria-current, menu ☰ toàn màn hình dưới 960px, nút gọi nổi trên điện thoại.
+- Trang chủ mới: hero tràn màn hình (ảnh a21, lớp phủ navy, chữ hiện từng từ, 3 số liệu từ đề án), dải trường (liên kết theo đề án / đã cùng tổ chức hoạt động, chạy ngang), giới thiệu ghép 2 ảnh + sứ mệnh/tầm nhìn, 4 thẻ "vì sao" theo đề án + 4 ngành, 5 bước tham gia + địa bàn thực hành, dòng thời gian 3 năm + sau tốt nghiệp, thư viện ảnh so le có lightbox, khối kêu gọi có ảnh nền.
+- Footer: logo chữ trắng, mô tả, danh mục, địa chỉ, điện thoại, email, bản đồ Google theo địa chỉ.
+- Ảnh: album.json thêm `id`; `photos.ts` lấy ảnh theo id; trang con dùng ảnh album thay ảnh cũ; ảnh giữ tỷ lệ gốc.
+- Kiểm tra: typecheck đạt, `next build` đạt (phải xóa `.next` cũ do lỗi cache `/_not-found`). Đã thử trong trình duyệt: không tràn ngang ở 390px, menu ☰ mở/đóng, lightbox mở/đóng bằng Esc. Không chụp ảnh kiểm tra theo yêu cầu chủ dự án.
+- Còn trống chờ dữ liệu: mã số thuế, Zalo, Facebook, logo trường, lời nhận xét thật. Các trang con chưa làm lại bố cục.

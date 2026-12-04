@@ -54,7 +54,10 @@ Nguồn ảnh hoạt động nằm trong thư mục `../V World Group/` do chủ
 
 - 33 ảnh album được chuyển sang WebP ở `public/assets/album/`, giữ nguyên tên tệp trước phần mở rộng. Ảnh được xoay đúng theo EXIF và giới hạn cạnh dài ở 1280 px. Bản gốc nằm trong thư mục tư liệu.
 - `src/components/album.json` lưu đường dẫn web, kích thước và chú thích theo album. Khi thêm ảnh, cập nhật tệp này và dùng chú thích dựa trên tư liệu đã xác nhận. Ảnh trong album sinh viên là ảnh hoạt động theo trường ghi trên thư mục, còn danh sách trường liên kết của chương trình lấy theo đề án Word.
-- Slide đầu trang dùng a16, a29, c1, a21 và a12. Dải chạy ngang dùng c3, a5, a17, a22, a10, c6 và a7. Hai danh sách nằm ở `src/components/VWorldHome.tsx`. Trang Hoạt động dùng đủ năm album trong `src/app/(site)/hoat-dong/page.tsx`.
+- Trang chủ (bản phong cách A, 04/12/2026) chọn ảnh theo id trong `src/components/VWorldHome.tsx`, không ảnh nào lặp lại: hero a21; khối giới thiệu a4 và c26; lộ trình a18; thư viện c1, a16, a7, a12, c5, a20, a26, a3, c7; nền khối kêu gọi a14.
+- Chú thích đã ghi rõ theo chữ đọc được trên băng rôn: c1 (Chương trình tư vấn, hướng nghiệp học sinh THPT năm 2026, Trường THPT Giáp Hải, Bắc Ninh, 22/01/2026), c26 (Trường Cao đẳng GTVT Trung ương II), a18 (Chào mừng tân sinh viên K14, CĐ Bách khoa Việt Nam), a11/a12/a13 (Chào mừng tân sinh viên cao đẳng ĐCN K26, CĐ Viglacera).
+- `public/assets/logo-light.png` là bản logo có chữ trắng, sinh từ logo.png (đổi màu phần chữ) để đặt trên nền tối.
+- Chưa dùng ảnh hay icon tải từ mạng. Icon lấy từ gói `lucide-react` (giấy phép ISC). Font Be Vietnam Pro (SIL Open Font License) nạp qua Google Fonts bằng next/font. Trang Hoạt động dùng đủ năm album trong `src/app/(site)/hoat-dong/page.tsx`.
 - Các ảnh minh họa đã dùng từ trước ở `public/assets/` gồm sinh-vien.webp từ a16.JPG, hop-tac.webp từ a4.jpg, tu-van.webp từ c3.jpg, viglacera.webp từ a12.jpg và ha-noi.webp từ a21.JPG.
 - Nếu bổ sung ảnh bên ngoài sau này, ghi URL nguồn, tác giả, giấy phép, tên tệp lưu và trang sử dụng trong mục này.
 

@@ -12,6 +12,20 @@
 - Dùng nhiều ảnh tư liệu. Trang chủ có slide ảnh nổi bật và một section dùng dải ảnh chạy ngang làm nền. Giữ chữ dễ đọc trên nền ảnh, có nút tạm dừng và hỗ trợ giảm chuyển động. Trang Hoạt động chia album để người xem duyệt theo chủ đề.
 - Kiểm tra trên điện thoại và máy tính, đặc biệt việc cắt ảnh tập thể, khả năng đọc chú thích, điều hướng, nút chuyển ảnh và liên hệ.
 
+## Tiêu chuẩn giao diện bắt buộc (phong cách A, chốt 04/12/2026)
+Các mục dưới đây đo được. Chưa đạt mục nào thì chưa được báo xong.
+- Phong cách: doanh nghiệp sang trọng. Navy `#0a2547` làm nền đậm, xanh logo `#1f5fae` cho liên kết và icon, vàng ấm `#e8a838` chỉ dùng cho nút hành động chính và điểm nhấn nhỏ. Mọi màu, cỡ chữ, khoảng cách, bo góc, bóng đổ lấy từ biến trong `:root` của `src/components/vworld.css`, không viết số rời.
+- Chữ: Be Vietnam Pro qua `next/font/google` (layout `(site)`). Không dùng font hệ thống làm font chính.
+- Icon: `lucide-react`. Không vẽ tay path SVG. `SiteIcon` chỉ là bảng ánh xạ tên sang icon Lucide.
+- Mỗi trang có tối thiểu 3 kiểu khối khác nhau (ví dụ ảnh + chữ, lưới thẻ icon, dòng thời gian, dải số liệu từ đề án, lưới ảnh, khối kêu gọi có ảnh nền) và tối thiểu 3 ảnh tư liệu khác nhau. Một ảnh không lặp lại trên cùng một trang.
+- Ảnh tập thể giữ đúng tỷ lệ gốc (không ép 3:2 cắt người). Chỉ ảnh nền trang trí mới được `object-fit: cover`.
+- Chú thích ảnh ghi rõ trường, sự kiện, thời gian nếu đọc được trên băng rôn hoặc biết chắc. Không đoán.
+- Thư viện ảnh: lưới so le và lightbox (`yet-another-react-lightbox`, component `PhotoGallery`).
+- Header dính, có `aria-current` cho trang đang xem. Điện thoại dưới 960px dùng nút ☰ mở menu toàn màn hình và nút gọi nổi.
+- Footer có logo, mô tả, danh mục, địa chỉ, điện thoại, email, bản đồ. Mã số thuế, Zalo, Facebook chỉ thêm khi chủ dự án cung cấp.
+- Hiệu ứng: hiện dần khi cuộn (`Reveal`), nổi thẻ và phóng ảnh khi rê chuột, chữ tiêu đề hiện từng từ. Nội dung phải hiện đủ khi JavaScript chưa chạy. Mọi chuyển động tắt khi `prefers-reduced-motion`.
+- Kiểm tra: không chụp ảnh kiểm tra. Chỉ chạy `npm run typecheck` và `npm run build`, mở bản xem thử và báo URL; chủ dự án tự kiểm tra bằng mắt.
+
 ## Nội dung và nguồn ảnh của V World Group
 - Lấy nội dung, tên trường và ngành từ `../V World Group/V_World_Group_Noi_dung_website.docx`. Theo yêu cầu của chủ dự án, bỏ nội dung về khoản gia đình phải nộp. Thông tin liên hệ tạm thời là 0355584522 và hoangtruongkien1710@gmail.com.
 - Ưu tiên ảnh chủ dự án cung cấp theo ba nhóm: sinh viên sau nhập học, hợp tác với cao đẳng/đại học và tư vấn tại THPT. Tên trường trong thư mục ảnh dùng để chú thích hoạt động. Danh sách trường liên kết của chương trình lấy từ bản Word.

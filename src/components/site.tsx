@@ -1,7 +1,9 @@
-import { SiteIcon } from './SiteIcon'
 import Image from 'next/image'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
+import { Mail, MapPin, Phone } from 'lucide-react'
+import { SiteIcon } from './SiteIcon'
+import { photo, type AlbumPhoto } from './photos'
 
 export const navigation = [
   ['/', 'Trang chủ'],
@@ -13,31 +15,40 @@ export const navigation = [
 ] as const
 
 export const phone = '0355584522'
+export const phoneDisplay = '0355 584 522'
 export const email = 'hoangtruongkien1710@gmail.com'
-
-export function SiteHeader() {
-  return <header className="site-header">
-    <a className="skip" href="#main">Đến nội dung chính</a>
-    <div className="wrap bar">
-      <Link href="/" aria-label="V World Group, trang chủ">
-        <Image className="logo" src="/assets/logo.png" alt="V-World Group" width={992} height={366} sizes="132px" />
-      </Link>
-      <nav aria-label="Điều hướng chính">
-        {navigation.slice(1, -1).map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}
-      </nav>
-      <Link className="btn" href="/lien-he">Liên hệ</Link>
-    </div>
-  </header>
-}
+export const company = 'Công ty Cổ phần V-World Group'
+export const address = 'Số 02, phường Tiên Du, thành phố Bắc Ninh'
 
 export function SiteFooter() {
+  const mapQuery = encodeURIComponent(`${address}`)
   return <footer className="site-footer">
     <div className="wrap footer-grid">
-      <div><p className="footer-title">V World Group</p><p>Công ty Cổ phần V-World Group<br />Số 02, phường Tiên Du, thành phố Bắc Ninh</p></div>
+      <div className="footer-brand">
+        <Image className="footer-logo" src="/assets/logo-light.png" alt="V-World Group" width={992} height={366} sizes="150px" />
+        <p>Kết nối sinh viên cao đẳng với doanh nghiệp sản xuất qua chương trình Sinh viên và Doanh nghiệp.</p>
+        <p className="footer-motto">Kết nối · Đào tạo · Phát triển</p>
+      </div>
       <nav aria-label="Điều hướng cuối trang">
+        <p className="footer-title">Danh mục</p>
         {navigation.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}
       </nav>
-      <div><p className="footer-title">Liên hệ</p><a href={`tel:${phone}`}>0355 584 522</a><br /><a href={`mailto:${email}`}>{email}</a></div>
+      <div>
+        <p className="footer-title">Liên hệ</p>
+        <address className="footer-contact">
+          <strong>{company}</strong>
+          <span><MapPin aria-hidden="true" size={18} />{address}</span>
+          <a href={`tel:${phone}`}><Phone aria-hidden="true" size={18} />{phoneDisplay}</a>
+          <a href={`mailto:${email}`}><Mail aria-hidden="true" size={18} />{email}</a>
+        </address>
+      </div>
+      <div className="footer-map">
+        <iframe title={`Bản đồ: ${address}`} loading="lazy" referrerPolicy="no-referrer-when-downgrade"
+          src={`https://maps.google.com/maps?q=${mapQuery}&z=14&output=embed`} />
+      </div>
+    </div>
+    <div className="footer-bottom">
+      <div className="wrap">© {new Date().getFullYear()} {company}</div>
     </div>
   </footer>
 }
@@ -54,17 +65,18 @@ export function PageIntro({ title, children }: { title: string; children: ReactN
   </section>
 }
 
+/** Ảnh dùng ở các trang con, lấy từ album.json theo tên tệp. */
 export const photos = {
-  students: { file: 'sinh-vien', height: 800, caption: 'Cùng sinh viên Trường Cao đẳng Bách khoa Việt Nam' },
-  partners: { file: 'hop-tac', height: 900, caption: 'Hoạt động hợp tác với các trường cao đẳng, đại học' },
-  schools: { file: 'tu-van', height: 899, caption: 'Tư vấn hướng nghiệp tại trường THPT' },
-  viglacera: { file: 'viglacera', height: 751, caption: 'Cùng sinh viên Trường Cao đẳng Viglacera' },
-  hanoi: { file: 'ha-noi', height: 900, caption: 'Cùng sinh viên Trường Cao đẳng Công nghệ Hà Nội' },
+  students: photo('a16'),
+  partners: photo('a4'),
+  schools: photo('c3'),
+  viglacera: photo('a12'),
+  hanoi: photo('a21'),
 }
 
-export function Photo({ photo, priority = false }: { photo: typeof photos[keyof typeof photos]; priority?: boolean }) {
+export function Photo({ photo, priority = false }: { photo: AlbumPhoto; priority?: boolean }) {
   return <figure className="photo">
-    <Image src={`/assets/${photo.file}.webp`} alt={photo.caption} width={1200} height={photo.height}
+    <Image src={photo.src} alt={photo.caption} width={photo.width} height={photo.height}
       priority={priority} sizes="(max-width: 700px) 90vw, (max-width: 1100px) 50vw, 650px" />
     <figcaption>{photo.caption}</figcaption>
   </figure>
@@ -73,4 +85,3 @@ export function Photo({ photo, priority = false }: { photo: typeof photos[keyof 
 export function IconBadge({ name }: { name: Parameters<typeof SiteIcon>[0]['name'] }) {
   return <span className="icon-badge"><SiteIcon name={name} /></span>
 }
-

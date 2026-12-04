@@ -1,7 +1,16 @@
 import type { Metadata } from 'next'
+import { Be_Vietnam_Pro } from 'next/font/google'
 import type { ReactNode } from 'react'
-import { SiteFooter, SiteHeader } from '../../components/site'
+import { SiteFooter } from '../../components/site'
+import { SiteHeader } from '../../components/SiteHeader'
 import '../../components/vworld.css'
+
+const font = Be_Vietnam_Pro({
+  subsets: ['vietnamese', 'latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  display: 'swap',
+  variable: '--font-sans',
+})
 
 export const metadata: Metadata = {
   title: { default: 'V World Group | Sinh viên và Doanh nghiệp', template: '%s | V World Group' },
@@ -11,5 +20,10 @@ export const metadata: Metadata = {
 }
 
 export default function Layout({ children }: { children: ReactNode }) {
-  return <html lang="vi"><body><SiteHeader /><main id="main" tabIndex={-1}>{children}</main><SiteFooter /></body></html>
+  return <html lang="vi" className={font.variable} suppressHydrationWarning>
+    <head>
+      <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('reveal-ready')" }} />
+    </head>
+    <body><SiteHeader /><main id="main" tabIndex={-1}>{children}</main><SiteFooter /></body>
+  </html>
 }

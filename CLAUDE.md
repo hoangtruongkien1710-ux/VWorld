@@ -10,17 +10,18 @@ Website nhiều trang tiếng Việt cho Công ty CP V-World Group (chương tr�
 - Nguồn nội dung: `../V World Group/V_World_Group_Noi_dung_website.docx`. Ảnh gốc nằm trong `../V World Group/`.
 
 ## Stack
-Next.js 15.4 App Router · TypeScript strict · Payload CMS 3.94.2 · PostgreSQL 16 (Docker) · Node 24.22.3 · React 19.
+Next.js 15.4 App Router · TypeScript strict · Payload CMS 3.94.2 · PostgreSQL 16 (Docker) · Node 24.22.3 · React 19 · lucide-react (icon) · yet-another-react-lightbox · font Be Vietnam Pro (next/font/google).
 
 ## Cấu trúc
 - `src/app/(site)/`: website. `page.tsx` là trang chủ, các route `gioi-thieu`, `chuong-trinh`, `hoat-dong`, `huong-dan`, `lien-he`, `layout.tsx` dùng chung.
 - `src/app/(payload)/`: Payload admin (`/admin`) và API (`/api`). Không sửa tay `importMap.js`.
 - `src/components/`:
-  - `VWorldHome.tsx`: trang chủ, chứa danh sách ảnh slide và dải ảnh.
-  - `site.tsx`: nav, footer, thông tin liên hệ.
-  - `PhotoSlides.tsx`, `MovingPhotoBand.tsx`, `SiteIcon.tsx`.
-  - `album.json`: ảnh, kích thước và chú thích theo album.
-  - `vworld.css`: toàn bộ style.
+  - `VWorldHome.tsx`: trang chủ (hero, dải trường, giới thiệu, vì sao, 5 bước, lộ trình, thư viện, CTA).
+  - `SiteHeader.tsx` (client): header dính, menu ☰, nút gọi nổi. `site.tsx`: menu, liên hệ, footer, PageIntro, Photo.
+  - `photos.ts`: lấy ảnh theo id từ `album.json` (ảnh, kích thước, chú thích, id = tên tệp).
+  - `PhotoGallery.tsx` (lưới so le + lightbox), `Reveal.tsx` (hiện dần khi cuộn), `SiteIcon.tsx` (ánh xạ Lucide).
+  - `PhotoSlides.tsx` (trang Hoạt động), `MovingPhotoBand.tsx` (hiện không dùng).
+  - `vworld.css`: design token trong `:root` + toàn bộ style.
 - `src/payload.config.ts`. `src/payload-types.ts` được sinh tự động bằng `npm run generate:types`.
 - `public/assets/`: logo.png, ảnh minh họa, `album/*.webp` (33 ảnh).
 - Bỏ qua: `index.html`, `style.css`, `assets/` (bản mẫu cũ), `.next/`, `node_modules/`, `tsconfig.tsbuildinfo`, `package-lock.json`.
@@ -40,21 +41,27 @@ npm run build
 - Nội dung, tên trường và ngành lấy theo bản Word. **Không** đưa vào khoản tiền gia đình phải nộp. Không tự thêm thành tích, số liệu hay cam kết tuyển dụng.
 - Trường liên kết lấy theo đề án Word. Tên trường ghi trên thư mục ảnh chỉ dùng để chú thích ảnh.
 - Liên hệ tạm thời: 0355584522 · hoangtruongkien1710@gmail.com.
-- Màu chủ đạo là xanh nước biển theo logo, nền trắng hoặc xanh nhạt. Ảnh thật phải có chú thích. Chuyển động phải có nút tạm dừng và tôn trọng `prefers-reduced-motion`.
+- **Tiêu chuẩn giao diện bắt buộc** (chi tiết trong `kinhnghiem.md`): phong cách A, navy `#0a2547` + xanh logo `#1f5fae` + vàng ấm `#e8a838` cho nút chính; dùng biến trong `:root` của `vworld.css`; font Be Vietnam Pro (next/font); icon `lucide-react`; mỗi trang ≥ 3 kiểu khối và ≥ 3 ảnh khác nhau, không lặp ảnh; không cắt ảnh tập thể; chú thích ảnh ghi rõ trường/sự kiện nếu biết chắc; thư viện ảnh dùng `PhotoGallery` (lightbox); menu ☰ dưới 960px; hiệu ứng qua `Reveal`, tắt khi `prefers-reduced-motion`.
+- Ảnh lấy theo tên tệp bằng `photo('a21')` trong `src/components/photos.ts`, không chọn theo vị trí mảng.
+- Không đặt class `.light`, `.blue`, `.grid` cho thành phần mới (là class cũ của trang con, dễ đụng).
 - Thay ảnh thì đồng thời: chuyển sang WebP, cạnh dài tối đa 1280px, xoay theo EXIF, cập nhật `album.json` và bảng nguồn ảnh trong `kehoach.md`.
 - Ảnh lấy từ bên ngoài phải ghi nguồn, tác giả, giấy phép trong `kehoach.md`. Staging luôn giữ noindex.
-- Sau khi sửa: chạy `npm run typecheck`, kiểm tra trang tải được ở 390px và 1440px, rồi ghi kết quả vào `tiendo.md` và cập nhật mục Trạng thái bên dưới.
+- Không chụp ảnh kiểm tra; chỉ chạy typecheck/build và báo URL xem thử, người dùng tự kiểm tra bằng mắt. Sau đó ghi kết quả vào `tiendo.md` và cập nhật mục Trạng thái bên dưới.
+- Nếu `next build` báo `PageNotFoundError /_not-found`: xóa `.next` rồi build lại (cache cũ).
+- Thư mục do tài khoản Codex tạo: `sed -i`, `git stash/checkout` có thể lỗi quyền ghi. Sửa tệp bằng công cụ Edit/Write; chạy git với `git -c safe.directory=F:/Web_Kien/Web_VWorld`.
 
 ## Tiết kiệm token
 - Đọc file này trước. Chỉ mở `kehoach.md`/`tiendo.md` khi cần chi tiết.
 - Không đọc `node_modules/`, `.next/`, ảnh, `package-lock.json`. Tìm bằng grep thay vì đọc cả file lớn.
 
 ## Trạng thái (04/12/2026)
-- Đã xong: 6 route trả HTTP 200, build đạt, có album và slide ảnh, Payload admin chạy với collection tài khoản quản trị.
+- Đã xong: 6 route trả HTTP 200, build đạt, Payload admin chạy với collection tài khoản quản trị.
+- Giao diện mới phong cách A: **trang chủ, header, footer** đã làm lại. Các trang con vẫn bố cục cũ (đã nhận màu, font, icon mới) — việc tiếp theo là làm lại từng trang con theo tiêu chuẩn.
+- Chờ chủ dự án cung cấp: mã số thuế, Zalo, Facebook, logo trường đối tác, lời nhận xét thật của sinh viên/phụ huynh.
 - Chưa làm:
   - Đưa nội dung vào Payload (block, Global thương hiệu, draft/publish, phân quyền).
   - SEO.
   - CI.
   - Staging với noindex, UAT.
   - Đo hiệu năng.
-- Thư mục chưa phải git repo.
+- Git local đã khởi tạo (nhánh master, chưa có remote). Commit đầu là mốc bản Codex.
