@@ -1,0 +1,210 @@
+{
+  "schools": [
+    {
+      "src": "/assets/album/c1.webp",
+      "width": 1280,
+      "height": 960,
+      "caption": "Tư vấn hướng nghiệp tại trường THPT"
+    },
+    {
+      "src": "/assets/album/c3.webp",
+      "width": 1276,
+      "height": 956,
+      "caption": "Tư vấn hướng nghiệp tại trường THPT"
+    },
+    {
+      "src": "/assets/album/c4.webp",
+      "width": 1280,
+      "height": 591,
+      "caption": "Tư vấn hướng nghiệp tại trường THPT"
+    },
+    {
+      "src": "/assets/album/c5.webp",
+      "width": 1280,
+      "height": 960,
+      "caption": "Tư vấn hướng nghiệp tại trường THPT"
+    },
+    {
+      "src": "/assets/album/c6.webp",
+      "width": 1280,
+      "height": 591,
+      "caption": "Tư vấn hướng nghiệp tại trường THPT"
+    },
+    {
+      "src": "/assets/album/c7.webp",
+      "width": 1280,
+      "height": 591,
+      "caption": "Tư vấn hướng nghiệp tại trường THPT"
+    }
+  ],
+  "partners": [
+    {
+      "src": "/assets/album/a29.webp",
+      "width": 1280,
+      "height": 960,
+      "caption": "Hoạt động hợp tác với các trường cao đẳng, đại học"
+    },
+    {
+      "src": "/assets/album/a4.webp",
+      "width": 1280,
+      "height": 960,
+      "caption": "Hoạt động hợp tác với các trường cao đẳng, đại học"
+    },
+    {
+      "src": "/assets/album/a5.webp",
+      "width": 1280,
+      "height": 960,
+      "caption": "Hoạt động hợp tác với các trường cao đẳng, đại học"
+    },
+    {
+      "src": "/assets/album/a6.webp",
+      "width": 1280,
+      "height": 960,
+      "caption": "Hoạt động hợp tác với các trường cao đẳng, đại học"
+    },
+    {
+      "src": "/assets/album/a7.webp",
+      "width": 1280,
+      "height": 960,
+      "caption": "Hoạt động hợp tác với các trường cao đẳng, đại học"
+    },
+    {
+      "src": "/assets/album/a9.webp",
+      "width": 1280,
+      "height": 960,
+      "caption": "Hoạt động hợp tác với các trường cao đẳng, đại học"
+    },
+    {
+      "src": "/assets/album/c26.webp",
+      "width": 1280,
+      "height": 960,
+      "caption": "Hoạt động hợp tác với các trường cao đẳng, đại học"
+    }
+  ],
+  "bachKhoa": [
+    {
+      "src": "/assets/album/a16.webp",
+      "width": 1280,
+      "height": 853,
+      "caption": "Cùng sinh viên Trường Cao đẳng Bách khoa Việt Nam"
+    },
+    {
+      "src": "/assets/album/a15.webp",
+      "width": 1280,
+      "height": 853,
+      "caption": "Cùng sinh viên Trường Cao đẳng Bách khoa Việt Nam"
+    },
+    {
+      "src": "/assets/album/a17.webp",
+      "width": 1280,
+      "height": 853,
+      "caption": "Cùng sinh viên Trường Cao đẳng Bách khoa Việt Nam"
+    },
+    {
+      "src": "/assets/album/a18.webp",
+      "width": 1280,
+      "height": 960,
+      "caption": "Cùng sinh viên Trường Cao đẳng Bách khoa Việt Nam"
+    },
+    {
+      "src": "/assets/album/a19.webp",
+      "width": 1280,
+      "height": 960,
+      "caption": "Cùng sinh viên Trường Cao đẳng Bách khoa Việt Nam"
+    },
+    {
+      "src": "/assets/album/a24.webp",
+      "width": 1280,
+      "height": 720,
+      "caption": "Cùng sinh viên Trường Cao đẳng Bách khoa Việt Nam"
+    },
+    {
+      "src": "/assets/album/a25.webp",
+      "width": 1280,
+      "height": 720,
+      "caption": "Cùng sinh viên Trường Cao đẳng Bách khoa Việt Nam"
+    },
+    {
+      "src": "/assets/album/a26.webp",
+      "width": 1280,
+      "height": 720,
+      "caption": "Cùng sinh viên Trường Cao đẳng Bách khoa Việt Nam"
+    }
+  ],
+  "haNoi": [
+    {
+      "src": "/assets/album/a21.webp",
+      "width": 1280,
+      "height": 960,
+      "caption": "Cùng sinh viên Trường Cao đẳng Công nghệ Hà Nội"
+    },
+    {
+      "src": "/assets/album/a20.webp",
+      "width": 1280,
+      "height": 960,
+      "caption": "Cùng sinh viên Trường Cao đẳng Công nghệ Hà Nội"
+    },
+    {
+      "src": "/assets/album/a22.webp",
+      "width": 1280,
+      "height": 960,
+      "caption": "Cùng sinh viên Trường Cao đẳng Công nghệ Hà Nội"
+    },
+    {
+      "src": "/assets/album/a23.webp",
+      "width": 1280,
+      "height": 960,
+      "caption": "Cùng sinh viên Trường Cao đẳng Công nghệ Hà Nội"
+    },
+    {
+      "src": "/assets/album/a27.webp",
+      "width": 1280,
+      "height": 960,
+      "caption": "Cùng sinh viên Trường Cao đẳng Công nghệ Hà Nội"
+    },
+    {
+      "src": "/assets/album/a28.webp",
+      "width": 1280,
+      "height": 960,
+      "caption": "Cùng sinh viên Trường Cao đẳng Công nghệ Hà Nội"
+    }
+  ],
+  "viglacera": [
+    {
+      "src": "/assets/album/a12.webp",
+      "width": 1280,
+      "height": 801,
+      "caption": "Cùng sinh viên Trường Cao đẳng Viglacera"
+    },
+    {
+      "src": "/assets/album/a10.webp",
+      "width": 1280,
+      "height": 960,
+      "caption": "Cùng sinh viên Trường Cao đẳng Viglacera"
+    },
+    {
+      "src": "/assets/album/a11.webp",
+      "width": 1280,
+      "height": 773,
+      "caption": "Cùng sinh viên Trường Cao đẳng Viglacera"
+    },
+    {
+      "src": "/assets/album/a13.webp",
+      "width": 1280,
+      "height": 896,
+      "caption": "Cùng sinh viên Trường Cao đẳng Viglacera"
+    },
+    {
+      "src": "/assets/album/a14.webp",
+      "width": 1280,
+      "height": 824,
+      "caption": "Cùng sinh viên Trường Cao đẳng Viglacera"
+    },
+    {
+      "src": "/assets/album/a3.webp",
+      "width": 1280,
+      "height": 960,
+      "caption": "Cùng sinh viên Trường Cao đẳng Viglacera"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+# Kế hoạch website V World Group
+
+## Mục tiêu
+Giúp học sinh, gia đình và đối tác hiểu vai trò của Công ty Cổ phần V-World Group qua ảnh hoạt động thật, lộ trình học nghề và thông tin liên hệ trực tiếp.
+
+## Quyết định đã chốt
+- Phát triển mã web trong Web_VWorld. Nguồn nội dung là ../V World Group/V_World_Group_Noi_dung_website.docx. Dùng logo đã gửi và ảnh trong thư mục tư liệu.
+- Lấy tên trường và ngành từ Word. Phân biệt trường liên kết trong đề án với trường xuất hiện trong album.
+- Bỏ nội dung về khoản gia đình phải nộp. Trình bày thời điểm và điều kiện hỗ trợ theo đề án.
+- Liên hệ tạm thời qua 0355584522 và hoangtruongkien1710@gmail.com.
+- Áp dụng hướng dẫn trong ../SMEE-Upgrade-V0.9 cho thiết kế, khả năng truy cập, hiệu năng và nghiệm thu.
+
+## Cấu trúc
+1. Trang chủ dùng logo, ảnh sinh viên, giới thiệu ngắn và nút xem chương trình hoặc liên hệ.
+2. Về công ty trình bày vai trò kết nối, sứ mệnh, tầm nhìn và hoạt động hợp tác.
+3. Chương trình Sinh viên và Doanh nghiệp nêu độ tuổi 18–27, các ngành trong Word, lộ trình ba năm và cam kết sau tốt nghiệp.
+4. Trường và hoạt động giới thiệu mạng lưới theo Word, dùng ảnh tư vấn THPT, hợp tác và sinh viên sau nhập học với chú thích đúng ngữ cảnh.
+5. Hướng dẫn tham gia gồm hồ sơ, hỗ trợ, ăn ở, đi lại, thực hành và liên hệ.
+
+## Các mốc
+- Đối chiếu nội dung và chú thích ảnh với tư liệu.
+- Duyệt giao diện điện thoại trước, sau đó kiểm tra trên máy tính.
+- Hoàn thiện nội dung, điều hướng và các kênh liên hệ.
+- Kiểm tra trình duyệt, bàn phím, tương phản, tải ảnh và hiệu năng. Ghi kết quả thực đo trước khi bàn giao.
+## Kiến trúc triển khai theo SMEE
+Nền dự án là Next.js App Router, TypeScript strict, Payload CMS và PostgreSQL qua @payloadcms/db-postgres. Payload quản lý schema. Khởi tạo nền mới theo xác nhận của chủ dự án; dùng lockfile riêng của Web_VWorld.
+1. Kiểm kê route, cấu hình Payload và kiểm tra PostgreSQL local riêng của dự án.
+2. Tích hợp VWorldHome vào route trang chủ hiện hữu, nạp CSS ở layout frontend và giữ metadata tiếng Việt, trạng thái noindex của staging. Tích hợp theo các block và Global thương hiệu của Payload, kiểm tra phân quyền, draft/publish và media.
+3. Hoàn thiện SEO, liên hệ và các module marketing theo phạm vi. Kiểm tra responsive, accessibility, performance và CI.
+4. Kiểm thử UAT trên staging, ghi bằng chứng theo từng gate trước khi nghiệm thu.
+
+
+## Cấu trúc website nhiều trang
+- / giới thiệu V World Group và dẫn đến các nội dung chính.
+- /gioi-thieu trình bày sứ mệnh, tầm nhìn và vai trò với từng nhóm đối tượng.
+- /chuong-trinh trình bày ngành đào tạo, lộ trình và trường liên kết theo đề án.
+- /hoat-dong trình bày ảnh tư vấn, hợp tác và đồng hành cùng sinh viên.
+- /huong-dan trình bày hồ sơ và chính sách hỗ trợ.
+- /lien-he cung cấp kênh gọi và email cho tư vấn hoặc hợp tác.
+
+Dùng màu xanh nước biển theo logo, nền trắng và xanh nhạt, thanh điều hướng và chân trang nhất quán trên toàn bộ website.
+
+## Nguồn ảnh và quy ước thay ảnh
+
+Nguồn ảnh hoạt động nằm trong thư mục `../V World Group/` do chủ dự án cung cấp. Logo đang dùng là ảnh đính kèm của chủ dự án, được lưu ở `public/assets/logo.png`. Bộ ảnh hiện tại dùng tư liệu của chủ dự án.
+
+| Nhóm ảnh | Thư mục nguồn, tính từ F:/Web_Kien | Tệp gốc |
+|---|---|---|
+| Tư vấn THPT | V World Group/Tư vấn tại trường Trung học phổ thông | c1.jpg, c3.jpg, c4.jpg, c5.jpg, c6.jpg, c7.jpg |
+| Hợp tác | V World Group/Ảnh hợp tác các trường Cao đẳng, Đại học | a29.jpg, a4.jpg, a5.jpg, a6.jpg, a7.jpg, a9.jpg, c26.jpg |
+| Sinh viên Bách khoa Việt Nam | V World Group/Ảnh cùng sinh viên/Trường Cao đẳng Bách khoa Việt Nam | a15.JPG, a16.JPG, a17.JPG, a18.JPG, a19.JPG, a24.JPG, a25.JPG, a26.JPG |
+| Sinh viên Công nghệ Hà Nội | V World Group/Ảnh cùng sinh viên/Trường Cao đẳng công nghệ Hà Nội | a20.JPG, a21.JPG, a22.JPG, a23.JPG, a27.JPG, a28.JPG |
+| Sinh viên Viglacera | V World Group/Ảnh cùng sinh viên/Trường Cao đẳng Viglacera | a3.jpg, a10.jpg, a11.jpg, a12.jpg, a13.jpg, a14.jpg |
+
+- 33 ảnh album được chuyển sang WebP ở `public/assets/album/`, giữ nguyên tên tệp trước phần mở rộng. Ảnh được xoay đúng theo EXIF và giới hạn cạnh dài ở 1280 px. Bản gốc nằm trong thư mục tư liệu.
+- `src/components/album.json` lưu đường dẫn web, kích thước và chú thích theo album. Khi thêm ảnh, cập nhật tệp này và dùng chú thích dựa trên tư liệu đã xác nhận. Ảnh trong album sinh viên là ảnh hoạt động theo trường ghi trên thư mục, còn danh sách trường liên kết của chương trình lấy theo đề án Word.
+- Slide đầu trang dùng a16, a29, c1, a21 và a12. Dải chạy ngang dùng c3, a5, a17, a22, a10, c6 và a7. Hai danh sách nằm ở `src/components/VWorldHome.tsx`. Trang Hoạt động dùng đủ năm album trong `src/app/(site)/hoat-dong/page.tsx`.
+- Các ảnh minh họa đã dùng từ trước ở `public/assets/` gồm sinh-vien.webp từ a16.JPG, hop-tac.webp từ a4.jpg, tu-van.webp từ c3.jpg, viglacera.webp từ a12.jpg và ha-noi.webp từ a21.JPG.
+- Nếu bổ sung ảnh bên ngoài sau này, ghi URL nguồn, tác giả, giấy phép, tên tệp lưu và trang sử dụng trong mục này.
+
+### Bố cục ảnh và biểu tượng theo trang
+
+Trang chủ dùng slide ảnh có điều khiển, khối ảnh kèm giới thiệu công ty, dải ảnh nền chạy ngang và thẻ ảnh hoạt động. Trang Giới thiệu kết hợp ảnh hợp tác với sứ mệnh, tầm nhìn và thẻ biểu tượng cho ba nhóm đối tượng. Trang Chương trình dùng ảnh sinh viên cạnh phần mô hình học, thẻ biểu tượng cho bốn ngành và khối lộ trình ba năm. Trang Hoạt động dùng năm album theo chủ đề. Trang Hồ sơ và Liên hệ dùng ảnh tư vấn hoặc hợp tác cạnh khối thông tin và hành động.

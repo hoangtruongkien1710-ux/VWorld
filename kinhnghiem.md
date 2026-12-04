@@ -1,0 +1,19 @@
+# Kinh nghiệm làm website theo yêu cầu của chủ dự án
+
+## Cách bắt đầu
+- Đọc file này trước để hiểu các quyết định thiết kế. Đọc tiếp [kế hoạch](kehoach.md) để tra nguồn nội dung, ảnh và [tiến độ](tiendo.md) để biết việc đã làm.
+- Đọc bộ hướng dẫn `../SMEE-Upgrade-V0.9/`, bắt đầu từ START-HERE.md và ENGINEERING-RULES.md. Chủ dự án đã chọn khởi tạo mới trong Web_VWorld với Next.js App Router, TypeScript strict, Payload CMS và PostgreSQL. Thay đổi giao diện ở src/app và src/components. File index.html ở thư mục gốc chỉ là bản mẫu cũ.
+- Khi hướng dẫn chạy local, dùng lệnh PowerShell phù hợp với terminal tích hợp của VS Code. Môi trường dự án dùng Node 24.22.3, Docker cho PostgreSQL và cổng web 3100. Kiểm tra trang thực sự tải được sau khi sửa.
+
+## Thiết kế để người xem tin vào công ty và chương trình
+- Xây dựng website doanh nghiệp nhiều trang. Trang chủ giúp người xem chọn hướng đi. Giới thiệu, Chương trình, Hoạt động, Hồ sơ và hỗ trợ, Liên hệ có đường dẫn riêng và dùng chung điều hướng.
+- Lấy màu xanh nước biển của logo làm chủ đạo. Dùng ảnh thật kèm chú thích để phụ huynh thấy công ty đã làm việc với ai và trong hoàn cảnh nào. Tránh tự thêm thành tích, số liệu hoặc cam kết tuyển dụng.
+- Phối nhiều kiểu trình bày ngay trong từng trang. Ví dụ, đặt ảnh hợp tác cạnh sứ mệnh công ty, dùng thẻ có biểu tượng cho nhóm đối tượng và ngành học, dùng khung ảnh có chú thích cho hoạt động. Chọn biểu tượng giúp nhận ra nội dung hoặc hành động.
+- Dùng nhiều ảnh tư liệu. Trang chủ có slide ảnh nổi bật và một section dùng dải ảnh chạy ngang làm nền. Giữ chữ dễ đọc trên nền ảnh, có nút tạm dừng và hỗ trợ giảm chuyển động. Trang Hoạt động chia album để người xem duyệt theo chủ đề.
+- Kiểm tra trên điện thoại và máy tính, đặc biệt việc cắt ảnh tập thể, khả năng đọc chú thích, điều hướng, nút chuyển ảnh và liên hệ.
+
+## Nội dung và nguồn ảnh của V World Group
+- Lấy nội dung, tên trường và ngành từ `../V World Group/V_World_Group_Noi_dung_website.docx`. Theo yêu cầu của chủ dự án, bỏ nội dung về khoản gia đình phải nộp. Thông tin liên hệ tạm thời là 0355584522 và hoangtruongkien1710@gmail.com.
+- Ưu tiên ảnh chủ dự án cung cấp theo ba nhóm: sinh viên sau nhập học, hợp tác với cao đẳng/đại học và tư vấn tại THPT. Tên trường trong thư mục ảnh dùng để chú thích hoạt động. Danh sách trường liên kết của chương trình lấy từ bản Word.
+- Có thể dùng ảnh trên mạng làm phần tử giao diện. Khi dùng, ghi nguồn, tác giả và giấy phép nếu có; dùng ảnh hoạt động thực tế của công ty cho các nội dung giới thiệu sự kiện của công ty.
+- Mỗi lần thêm hoặc thay ảnh, cập nhật mục nguồn ảnh trong kehoach.md với thư mục hoặc URL nguồn, tên tệp gốc, tệp dùng trên web và trang/slide sử dụng. Cập nhật album.json nếu thay album. Ghi kết quả thực hiện và kiểm tra vào tiendo.md để AI sau tiếp tục đúng chỗ.
