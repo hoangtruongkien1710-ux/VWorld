@@ -56,6 +56,12 @@ Nguồn ảnh hoạt động nằm trong thư mục `../V World Group/` do chủ
 - `src/components/album.json` lưu đường dẫn web, kích thước và chú thích theo album. Khi thêm ảnh, cập nhật tệp này và dùng chú thích dựa trên tư liệu đã xác nhận. Ảnh trong album sinh viên là ảnh hoạt động theo trường ghi trên thư mục, còn danh sách trường liên kết của chương trình lấy theo đề án Word.
 - Trang chủ (bản phong cách A, 04/12/2026) chọn ảnh theo id trong `src/components/VWorldHome.tsx`, không ảnh nào lặp lại: hero a21; khối giới thiệu a4 và c26; lộ trình a18; thư viện c1, a16, a7, a12, c5, a20, a26, a3, c7; nền khối kêu gọi a14.
 - Chú thích đã ghi rõ theo chữ đọc được trên băng rôn: c1 (Chương trình tư vấn, hướng nghiệp học sinh THPT năm 2026, Trường THPT Giáp Hải, Bắc Ninh, 22/01/2026), c26 (Trường Cao đẳng GTVT Trung ương II), a18 (Chào mừng tân sinh viên K14, CĐ Bách khoa Việt Nam), a11/a12/a13 (Chào mừng tân sinh viên cao đẳng ĐCN K26, CĐ Viglacera).
+- Trang con (05/12/2026), mỗi trang không lặp ảnh:
+  - /gioi-thieu: đầu trang a6; giới thiệu a5; ba nhóm đối tượng a10, a29, a9; khối kêu gọi a28.
+  - /chuong-trinh: đầu trang a17; tại trường a19; lộ trình a24; khối kêu gọi a27. Khối "Tại doanh nghiệp" dùng hình minh họa bằng icon vì chưa có ảnh nhà máy.
+  - /hoat-dong: đầu trang c6; thư viện đủ 33 ảnh, lọc theo 5 album; khối kêu gọi a22.
+  - /huong-dan: đầu trang c4; hồ sơ a25; chính sách a11; khối kêu gọi a15.
+  - /lien-he: đầu trang c3; ảnh bên a23, a13.
 - `public/assets/logo-light.png` là bản logo có chữ trắng, sinh từ logo.png (đổi màu phần chữ) để đặt trên nền tối.
 - Chưa dùng ảnh hay icon tải từ mạng. Icon lấy từ gói `lucide-react` (giấy phép ISC). Font Be Vietnam Pro (SIL Open Font License) nạp qua Google Fonts bằng next/font. Trang Hoạt động dùng đủ năm album trong `src/app/(site)/hoat-dong/page.tsx`.
 - Các ảnh minh họa đã dùng từ trước ở `public/assets/` gồm sinh-vien.webp từ a16.JPG, hop-tac.webp từ a4.jpg, tu-van.webp từ c3.jpg, viglacera.webp từ a12.jpg và ha-noi.webp từ a21.JPG.

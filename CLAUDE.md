@@ -56,7 +56,10 @@ npm run build
 
 ## Trạng thái (04/12/2026)
 - Đã xong: 6 route trả HTTP 200, build đạt, Payload admin chạy với collection tài khoản quản trị.
-- Giao diện mới phong cách A: **trang chủ, header, footer** đã làm lại. Các trang con vẫn bố cục cũ (đã nhận màu, font, icon mới) — việc tiếp theo là làm lại từng trang con theo tiêu chuẩn.
+- Giao diện mới phong cách A: **cả 6 trang** + header + footer đã làm lại (05/12/2026). Khối dùng chung cho trang con ở `blocks.tsx` (PageHero, CtaBand, FramedPhoto, SectionHead); `AlbumGallery.tsx` (lọc album), `ContactForm.tsx` (form soạn email, chưa có backend).
+- Bản xem thử: build ra `.next-preview` (`$env:NEXT_DIST_DIR='.next-preview'; npx next build`) rồi `next start --port 3200`, để không đụng `.next` của dev server khác.
+- `PhotoSlides.tsx`, `MovingPhotoBand.tsx` không còn dùng (chưa xóa được do quyền tệp của tài khoản Codex).
+- GitHub: https://github.com/hoangtruongkien1710-ux/VWorld (nhánh main).
 - Chờ chủ dự án cung cấp: mã số thuế, Zalo, Facebook, logo trường đối tác, lời nhận xét thật của sinh viên/phụ huynh.
 - Chưa làm:
   - Đưa nội dung vào Payload (block, Global thương hiệu, draft/publish, phân quyền).
@@ -64,4 +67,4 @@ npm run build
   - CI.
   - Staging với noindex, UAT.
   - Đo hiệu năng.
-- Git local đã khởi tạo (nhánh master, chưa có remote). Commit đầu là mốc bản Codex.
+- Git: nhánh main, remote origin trên GitHub. Commit đầu là mốc bản Codex.

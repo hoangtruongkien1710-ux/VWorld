@@ -41,3 +41,13 @@ Edge đã xác nhận sáu route HTTP 200 ở 390 px và 1440 px, không tràn n
 - Ảnh: album.json thêm `id`; `photos.ts` lấy ảnh theo id; trang con dùng ảnh album thay ảnh cũ; ảnh giữ tỷ lệ gốc.
 - Kiểm tra: typecheck đạt, `next build` đạt (phải xóa `.next` cũ do lỗi cache `/_not-found`). Đã thử trong trình duyệt: không tràn ngang ở 390px, menu ☰ mở/đóng, lightbox mở/đóng bằng Esc. Không chụp ảnh kiểm tra theo yêu cầu chủ dự án.
 - Còn trống chờ dữ liệu: mã số thuế, Zalo, Facebook, logo trường, lời nhận xét thật. Các trang con chưa làm lại bố cục.
+
+## Làm lại 5 trang con — phong cách A (05/12/2026, Claude)
+- Khối dùng chung `blocks.tsx`: PageHero (ảnh nền + lớp phủ navy + breadcrumb + h1), CtaBand, FramedPhoto, SectionHead. Header trong suốt trên ảnh đầu trang ở mọi trang.
+- /gioi-thieu: giới thiệu + bảng thông tin công ty, sứ mệnh/tầm nhìn trên nền navy, 3 trụ cột Kết nối – Đào tạo – Phát triển, 3 thẻ đối tượng có ảnh, khối kêu gọi.
+- /chuong-trinh: dải số liệu từ đề án, mô hình đào tạo kép (tại trường / tại doanh nghiệp), 4 thẻ ngành, dòng thời gian 3 năm + sau tốt nghiệp, trường liên kết theo đề án tách khỏi trường trong album, địa bàn thực hành, khối dẫn sang Hồ sơ, khối kêu gọi.
+- /hoat-dong: bỏ 5 slideshow; 3 thẻ chủ đề, bộ lọc 5 album + lưới so le + lightbox (đủ 33 ảnh), khối kêu gọi.
+- /huong-dan: sơ đồ 4 bước, danh mục 9 giấy tờ dạng checklist, lưu ý xác nhận bằng văn bản (đã bỏ phần số tiền phải nộp), FAQ dạng details/summary dùng được bằng bàn phím, khối kêu gọi.
+- /lien-he: form chọn Tư vấn/Hợp tác, bấm gửi mở ứng dụng email với nội dung soạn sẵn (chưa có backend, không lưu dữ liệu), thẻ liên hệ, 2 ảnh, bản đồ Google lớn.
+- Kiểm tra: typecheck đạt, build đạt, 6 trang HTTP 200 ở http://127.0.0.1:3200, không tràn ngang ở 390px, bộ lọc album hoạt động. Không chụp ảnh kiểm tra.
+- Còn trống: mã số thuế, Zalo, Facebook, logo trường, lời nhận xét thật, ảnh tại nhà máy, backend nhận form liên hệ.

@@ -9,7 +9,8 @@ import { email, navigation, phone, phoneDisplay } from './site'
 
 export function SiteHeader() {
   const pathname = usePathname()
-  const overHero = pathname === '/'
+  // Mọi trang của website đều mở đầu bằng ảnh nền tối (hero / PageHero).
+  const overHero = true
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
 
