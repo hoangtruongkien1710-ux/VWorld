@@ -106,3 +106,28 @@ Edge đã xác nhận sáu route HTTP 200 ở 390 px và 1440 px, không tràn n
 
 ## Menu điện thoại dạng nút (08/12/2026, Claude)
 - Bỏ nút ☰ và menu toàn màn hình. Dưới 960px: logo giữa (104px), bên dưới 6 nút Trang chủ / Giới thiệu / Chương trình / Hoạt động / Hồ sơ & hỗ trợ / Liên hệ xếp 3×2, mỗi nút cao 44px, cách nhau 8px, trang hiện tại nền xanh chữ trắng. Header 157px khi ở đầu trang; cuộn xuống quá 160px thì thu hàng nút còn 61px (chỉ logo), cuộn lên hiện lại. Đo DOM ở 360px: nhãn một dòng, không tràn ngang, logo đúng giữa. Máy tính giữ nguyên.
+
+## Đưa website lên VPS (08/12/2026, Claude)
+- VPS 103.180.134.181 (Ubuntu 24.04, 1 CPU, 1GB RAM):
+  - đã cập nhật hệ thống và tạo swap 2GB;
+  - ufw chỉ mở 22/80/443 (đã bật dịch vụ ufw khi khởi động);
+  - đã cài fail2ban, Node 24.22.3, PostgreSQL 16 và Nginx;
+  - systemd `vworld` chạy Next tại 127.0.0.1:3000;
+  - sao lưu DB mỗi ngày, giữ 7 bản;
+  - lệnh cập nhật `vworld-deploy`.
+  - Chi tiết trong `DEPLOY.md`.
+- Website mở công khai tại http://103.180.134.181 để gửi link cho khách xem, nhưng vẫn noindex:
+  - meta robots;
+  - robots.txt `Disallow: /`;
+  - header `X-Robots-Tag` của Nginx.
+- `/admin` và `/api` trả 404 từ Internet, chỉ vào được qua đường hầm SSH.
+- Code mới:
+  - `SITE_INDEXING` (mặc định off) và `SITE_URL` đọc lúc build;
+  - `app/robots.ts` và `app/sitemap.ts`;
+  - migration Payload đầu tiên ở `src/migrations`.
+- Kiểm tra từ ngoài:
+  - 6 trang trả 200; `/admin` và `/api/users` trả 404.
+  - Sau khi khởi động lại VPS (2 lần), website và các dịch vụ tự chạy lại.
+- Chờ tên miền:
+  - trỏ bản ghi A, chạy certbot, đổi `SITE_URL`;
+  - khi chủ dự án muốn thì bật `SITE_INDEXING=on`.
