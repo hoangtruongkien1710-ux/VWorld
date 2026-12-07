@@ -21,12 +21,13 @@ Các mục dưới đây đo được. Chưa đạt mục nào thì chưa đư�
 - Ảnh tập thể giữ đúng tỷ lệ gốc (không ép 3:2 cắt người). Chỉ ảnh nền trang trí mới được `object-fit: cover`.
 - Chú thích ảnh ghi rõ trường, sự kiện, thời gian nếu đọc được trên băng rôn hoặc biết chắc. Không đoán.
 - Thư viện ảnh: lưới so le và lightbox (`yet-another-react-lightbox`, component `PhotoGallery`).
-- Header dính, có `aria-current` cho trang đang xem. Điện thoại dưới 960px dùng nút ☰ mở menu toàn màn hình và nút gọi nổi.
+- Header dính, có `aria-current` cho trang đang xem. Điện thoại dưới 960px hiện 6 nút menu dưới logo (không dùng ☰) và nút gọi nổi.
 - Footer có logo, mô tả, danh mục, địa chỉ, điện thoại, email, bản đồ. Mã số thuế, Zalo, Facebook chỉ thêm khi chủ dự án cung cấp.
 - Hiệu ứng: hiện dần khi cuộn (`Reveal`), nổi thẻ và phóng ảnh khi rê chuột, chữ tiêu đề hiện từng từ. Nội dung phải hiện đủ khi JavaScript chưa chạy. Mọi chuyển động tắt khi `prefers-reduced-motion`.
 - Kiểm tra: không chụp ảnh kiểm tra. Chỉ chạy `npm run typecheck` và `npm run build`, mở bản xem thử và báo URL; chủ dự án tự kiểm tra bằng mắt.
 
 ## Nội dung và nguồn ảnh của V World Group
+- Menu điện thoại hiện sẵn dạng nút bấm (3 cột × 2 hàng, mỗi nút cao ≥ 44px), không dùng nút ☰, để người không rành công nghệ nhìn là biết bấm.
 - Không có chương trình học bổng: không dùng chữ "học bổng", gọi đúng tên "Chương trình Sinh viên và Doanh nghiệp". Văn bằng chỉ ghi "bằng cao đẳng nghề", không ghi "chính quy" (chủ dự án lưu ý 08/12/2026).
 - Lấy nội dung, tên trường và ngành từ `../V World Group/V_World_Group_Noi_dung_website.docx`. Theo yêu cầu của chủ dự án, bỏ nội dung về khoản gia đình phải nộp. Thông tin liên hệ tạm thời là 0972669883 và group.vworld@gmail.com.
 - Ưu tiên ảnh chủ dự án cung cấp theo ba nhóm: sinh viên sau nhập học, hợp tác với cao đẳng/đại học và tư vấn tại THPT. Tên trường trong thư mục ảnh dùng để chú thích hoạt động. Danh sách trường liên kết của chương trình lấy từ bản Word.

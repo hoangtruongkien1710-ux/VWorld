@@ -20,7 +20,7 @@ Next.js 15.4 App Router · TypeScript strict · Payload CMS 3.94.2 · PostgreSQL
   - `AutoSlides.tsx` (client): slide ảnh tự chạy dùng chung, 3 giây/ảnh, `effect` fade hoặc slide (hero trượt ngang), dừng khi rê chuột/focus. Vẫn tự chạy khi máy bật giảm chuyển động (chủ dự án yêu cầu) nhưng chỉ mờ dần.
   - `PhotoCarousel.tsx` (client): slide ảnh lớn có tiêu đề trên ảnh, mũi tên, chấm, vuốt, phím ←/→, lightbox (khối Hoạt động trang chủ).
   - `RevealCard.tsx` (client): thẻ ảnh trang Hoạt động, hover/chạm/Enter thì mô tả trượt nhẹ từ dưới lên (reduced-motion chỉ hiện mờ).
-  - `SiteHeader.tsx` (client): header dính, menu ☰, nút gọi nổi. `site.tsx`: menu, liên hệ, footer, PageIntro, Photo.
+  - `SiteHeader.tsx` (client): header dính, nút gọi nổi. Điện thoại (<960px) **không dùng ☰**: logo giữa + 6 nút menu hiện sẵn (lưới 3×2, cao 44px), cuộn xuống thu hàng nút, cuộn lên hiện lại. `site.tsx`: menu, liên hệ, footer, PageIntro, Photo.
   - `photos.ts`: lấy ảnh theo id từ `album.json` (ảnh, kích thước, chú thích, id = tên tệp).
   - `PhotoGallery.tsx` (lưới so le + lightbox), `Reveal.tsx` (hiện dần khi cuộn), `SiteIcon.tsx` (ánh xạ Lucide).
   - `PhotoSlides.tsx` (trang Hoạt động), `MovingPhotoBand.tsx` (hiện không dùng).
@@ -45,7 +45,7 @@ npm run build
 - **Không có chương trình học bổng**: không ghi "học bổng"; tên chương trình là "Chương trình Sinh viên và Doanh nghiệp". Văn bằng chỉ ghi "bằng cao đẳng nghề", không ghi "chính quy" (tên trường như "Trường Cao đẳng nghề số 1" giữ nguyên).
 - Trường liên kết lấy theo đề án Word. Tên trường ghi trên thư mục ảnh chỉ dùng để chú thích ảnh.
 - Liên hệ tạm thời: 0972669883 · group.vworld@gmail.com.
-- **Tiêu chuẩn giao diện bắt buộc** (chi tiết trong `kinhnghiem.md`): phong cách A, màu chủ đạo xanh nước biển `#0B45A8` (không dùng tím than, không dùng `#0120FA` quá sáng) + vàng `#ffc23d` cho nút chính + chữ `#0b1233`; dùng biến trong `:root` của `vworld.css`; font Be Vietnam Pro (next/font); icon `lucide-react`; mỗi trang ≥ 3 kiểu khối và ≥ 3 ảnh khác nhau, không lặp ảnh; không cắt ảnh tập thể; chú thích ảnh ghi rõ trường/sự kiện nếu biết chắc; thư viện ảnh dùng `PhotoGallery` (lightbox); menu ☰ dưới 960px; hiệu ứng qua `Reveal`, tắt khi `prefers-reduced-motion`.
+- **Tiêu chuẩn giao diện bắt buộc** (chi tiết trong `kinhnghiem.md`): phong cách A, màu chủ đạo xanh nước biển `#0B45A8` (không dùng tím than, không dùng `#0120FA` quá sáng) + vàng `#ffc23d` cho nút chính + chữ `#0b1233`; dùng biến trong `:root` của `vworld.css`; font Be Vietnam Pro (next/font); icon `lucide-react`; mỗi trang ≥ 3 kiểu khối và ≥ 3 ảnh khác nhau, không lặp ảnh; không cắt ảnh tập thể; chú thích ảnh ghi rõ trường/sự kiện nếu biết chắc; thư viện ảnh dùng `PhotoGallery` (lightbox); dưới 960px menu là 6 nút hiện sẵn (không dùng ☰); hiệu ứng qua `Reveal`, tắt khi `prefers-reduced-motion`.
 - Ảnh lấy theo tên tệp bằng `photo('a21')` trong `src/components/photos.ts`, không chọn theo vị trí mảng.
 - Không đặt class `.light`, `.blue`, `.grid` cho thành phần mới (là class cũ của trang con, dễ đụng).
 - Thay ảnh thì đồng thời: chuyển sang WebP, cạnh dài tối đa 1280px, xoay theo EXIF, cập nhật `album.json` và bảng nguồn ảnh trong `kehoach.md`.

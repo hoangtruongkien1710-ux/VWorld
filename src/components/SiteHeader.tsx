@@ -4,7 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { Mail, Menu, Phone, X } from 'lucide-react'
+import { Mail, Phone } from 'lucide-react'
 import { email, navigation, phone, phoneDisplay } from './site'
 
 export function SiteHeader() {
@@ -14,31 +14,28 @@ export function SiteHeader() {
   // Mọi trang đều có đầu trang nền sáng (lớp phủ trắng) nên header dùng logo màu, chữ tối.
   const lightHero = true
   const [scrolled, setScrolled] = useState(false)
-  const [open, setOpen] = useState(false)
+
+  // Điện thoại: cuộn xuống thì thu hàng nút menu, cuộn lên thì hiện lại.
+  const [navHidden, setNavHidden] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
+    let lastY = window.scrollY
+    const onScroll = () => {
+      const y = window.scrollY
+      setScrolled(y > 24)
+      if (Math.abs(y - lastY) > 6) { setNavHidden(y > 160 && y > lastY); lastY = y }
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  useEffect(() => { setOpen(false) }, [pathname])
-
-  useEffect(() => {
-    if (!open) return
-    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') setOpen(false) }
-    document.addEventListener('keydown', onKey)
-    document.body.style.overflow = 'hidden'
-    return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = '' }
-  }, [open])
-
-  const transparent = overHero && !scrolled && !open
-  const links = navigation.slice(1, -1)
+  const transparent = overHero && !scrolled
+  const last = navigation.length - 1
 
   return <>
     <a className="skip" href="#main">Đến nội dung chính</a>
-    <header className={`site-header${transparent ? ' is-transparent' : ' is-solid'}${overHero ? ' over-hero' : ''}${lightHero ? ' hero-light' : ''}`}>
+    <header className={`site-header${transparent ? ' is-transparent' : ' is-solid'}${overHero ? ' over-hero' : ''}${lightHero ? ' hero-light' : ''}${navHidden ? ' nav-hidden' : ''}`}>
       <div className="topbar">
         <div className="wrap topbar-inner">
           <span>Chương trình Sinh viên và Doanh nghiệp · Bắc Ninh</span>
@@ -53,24 +50,16 @@ export function SiteHeader() {
           <Image className="logo logo-dark" src="/assets/logo.png" alt="" width={992} height={366} sizes="140px" priority />
           <Image className="logo logo-light" src="/assets/logo-light.png" alt="" width={992} height={366} sizes="140px" priority />
         </Link>
+        {/* Máy tính: ẩn "Trang chủ" (đã có logo) và "Liên hệ" (đã có nút Nhận tư vấn).
+            Điện thoại: hiện đủ 6 mục thành nút bấm, không dùng nút ☰. */}
         <nav className="main-nav" aria-label="Điều hướng chính">
-          {links.map(([href, label]) =>
-            <Link key={href} href={href} aria-current={pathname === href ? 'page' : undefined}>{label}</Link>)}
+          {navigation.map(([href, label], i) =>
+            <Link key={href} href={href} className={i === 0 || i === last ? 'nav-extra' : undefined}
+              aria-current={pathname === href ? 'page' : undefined}>{label}</Link>)}
         </nav>
         <div className="bar-actions">
           <Link className="btn btn-gold" href="/lien-he">Nhận tư vấn</Link>
-          <button type="button" className="menu-toggle" aria-expanded={open} aria-controls="mobile-menu"
-            aria-label={open ? 'Đóng menu' : 'Mở menu'} onClick={() => setOpen(value => !value)}>
-            {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-          </button>
         </div>
-      </div>
-      <div id="mobile-menu" className="mobile-menu" data-open={open} hidden={!open}>
-        <nav aria-label="Menu điện thoại">
-          {navigation.map(([href, label]) =>
-            <Link key={href} href={href} aria-current={pathname === href ? 'page' : undefined}>{label}</Link>)}
-        </nav>
-        <a className="btn btn-gold" href={`tel:${phone}`}><Phone aria-hidden="true" size={18} />Gọi {phoneDisplay}</a>
       </div>
     </header>
     <a className="call-fab" href={`tel:${phone}`} aria-label={`Gọi ${phoneDisplay}`}><Phone aria-hidden="true" /></a>

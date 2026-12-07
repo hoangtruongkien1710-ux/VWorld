@@ -103,3 +103,6 @@ Edge đã xác nhận sáu route HTTP 200 ở 390 px và 1440 px, không tràn n
 
 ## Rà soát chữ "học bổng" và "chính quy" (08/12/2026, Claude)
 - Grep toàn bộ mã nguồn, album.json, tài liệu .md và HTML đã build (có dấu, không dấu, "scholarship"): không có chỗ nào nhắc "học bổng" hay "chính quy". Không phải sửa nội dung; đã ghi quy ước vào CLAUDE.md và kinhnghiem.md.
+
+## Menu điện thoại dạng nút (08/12/2026, Claude)
+- Bỏ nút ☰ và menu toàn màn hình. Dưới 960px: logo giữa (104px), bên dưới 6 nút Trang chủ / Giới thiệu / Chương trình / Hoạt động / Hồ sơ & hỗ trợ / Liên hệ xếp 3×2, mỗi nút cao 44px, cách nhau 8px, trang hiện tại nền xanh chữ trắng. Header 157px khi ở đầu trang; cuộn xuống quá 160px thì thu hàng nút còn 61px (chỉ logo), cuộn lên hiện lại. Đo DOM ở 360px: nhãn một dòng, không tràn ngang, logo đúng giữa. Máy tính giữ nguyên.
