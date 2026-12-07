@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
-import { GraduationCap, Handshake, Megaphone } from 'lucide-react'
 import { AlbumGallery, type Album } from '../../../components/AlbumGallery'
 import { CtaBand, PageHero, SectionHead } from '../../../components/blocks'
+import { FlipCard } from '../../../components/FlipCard'
 import { Reveal } from '../../../components/Reveal'
 import { albums, photo } from '../../../components/photos'
 
@@ -16,9 +16,9 @@ const albumList: Album[] = [
 ]
 
 const themes = [
-  { icon: Megaphone, title: 'Tư vấn hướng nghiệp', text: 'Giới thiệu chương trình cho học sinh khối THPT, trong đó có Chương trình tư vấn, hướng nghiệp năm 2026 tại Trường THPT Giáp Hải, Bắc Ninh.' },
-  { icon: Handshake, title: 'Hợp tác với nhà trường', text: 'Làm việc với các trường cao đẳng, đại học về đào tạo và tiếp nhận sinh viên thực hành.' },
-  { icon: GraduationCap, title: 'Đồng hành cùng sinh viên', text: 'Có mặt trong các buổi chào mừng tân sinh viên tại Trường CĐ Bách khoa Việt Nam, CĐ Công nghệ Hà Nội và CĐ Viglacera.' },
+  { photo: photo('c7'), title: 'Tư vấn hướng nghiệp', text: 'Giới thiệu chương trình cho học sinh khối THPT, trong đó có Chương trình tư vấn, hướng nghiệp năm 2026 tại Trường THPT Giáp Hải, Bắc Ninh.' },
+  { photo: photo('a5'), title: 'Hợp tác với nhà trường', text: 'Làm việc với các trường cao đẳng, đại học về đào tạo và tiếp nhận sinh viên thực hành.' },
+  { photo: photo('a12'), title: 'Đồng hành cùng sinh viên', text: 'Có mặt trong các buổi chào mừng tân sinh viên tại Trường CĐ Bách khoa Việt Nam, CĐ Công nghệ Hà Nội và CĐ Viglacera.' },
 ]
 
 export default function Activities() {
@@ -29,10 +29,12 @@ export default function Activities() {
 
     <section className="section section-tint">
       <div className="wrap">
-        <div className="theme-grid">
-          {themes.map(({ icon: Icon, title, text }, i) => <Reveal as="article" className="theme-card" key={title} delay={i * 0.08}>
-            <span className="reason-icon"><Icon aria-hidden="true" size={26} /></span>
-            <div><h3>{title}</h3><p>{text}</p></div>
+        <SectionHead eyebrow="Ba nhóm hoạt động" title="V World Group đã làm gì?" center>
+          Rê chuột hoặc chạm vào từng thẻ để xem mô tả hoạt động.
+        </SectionHead>
+        <div className="flip-grid">
+          {themes.map(({ photo: item, title, text }, i) => <Reveal key={title} delay={i * 0.08}>
+            <FlipCard photo={item} title={title} text={text} sizes="(max-width: 960px) 90vw, 380px" />
           </Reveal>)}
         </div>
       </div>

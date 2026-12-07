@@ -6,7 +6,7 @@ import { Reveal } from './Reveal'
 import type { AlbumPhoto } from './photos'
 import { email, phone, phoneDisplay } from './site'
 
-/** Đầu trang con: ảnh thật + lớp phủ navy + breadcrumb + h1. */
+/** Đầu trang con: ảnh thật + lớp phủ trắng, chữ tối + breadcrumb + h1. */
 export function PageHero({ title, eyebrow, photo, children }:
   { title: string; eyebrow: string; photo: AlbumPhoto; children: ReactNode }) {
   return <section className="page-hero" aria-labelledby="page-title">
@@ -17,11 +17,10 @@ export function PageHero({ title, eyebrow, photo, children }:
       <nav className="crumbs" aria-label="Đường dẫn">
         <Link href="/">Trang chủ</Link><ChevronRight aria-hidden="true" size={14} /><span aria-current="page">{title}</span>
       </nav>
-      <p className="eyebrow eyebrow-light"><span />{eyebrow}</p>
+      <p className="eyebrow"><span />{eyebrow}</p>
       <h1 id="page-title">{title}</h1>
       <p className="page-hero-lead">{children}</p>
     </div>
-    <p className="hero-credit">{photo.caption}</p>
   </section>
 }
 
@@ -45,11 +44,11 @@ export function CtaBand({ photo, title, children }: { photo: AlbumPhoto; title: 
 }
 
 /** Ảnh có khung và chú thích, giữ đúng tỷ lệ gốc. */
-export function FramedPhoto({ photo, className, sizes = '(max-width: 900px) 90vw, 560px' }:
-  { photo: AlbumPhoto; className?: string; sizes?: string }) {
+export function FramedPhoto({ photo, className, sizes = '(max-width: 900px) 90vw, 560px', caption = true }:
+  { photo: AlbumPhoto; className?: string; sizes?: string; caption?: boolean }) {
   return <figure className={`framed${className ? ` ${className}` : ''}`}>
     <Image src={photo.src} alt={photo.caption} width={photo.width} height={photo.height} sizes={sizes} />
-    <figcaption>{photo.caption}</figcaption>
+    {caption ? <figcaption>{photo.caption}</figcaption> : null}
   </figure>
 }
 

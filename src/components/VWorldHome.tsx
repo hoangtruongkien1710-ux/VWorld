@@ -4,7 +4,7 @@ import {
   ArrowRight, BadgeCheck, Building2, Bus, Car, ClipboardList, Cog, Factory, GraduationCap,
   HandCoins, Handshake, MapPin, MessagesSquare, Phone, School, Wallet, Wrench, Zap,
 } from 'lucide-react'
-import { HeroSlider } from './HeroSlider'
+import { AutoSlides } from './AutoSlides'
 import { PhotoGallery } from './PhotoGallery'
 import { Reveal } from './Reveal'
 import { photo, photoList } from './photos'
@@ -18,11 +18,11 @@ const ctaPhoto = photo('a14')
 const gallery = photoList('c5', 'a12', 'a20', 'a26', 'a3', 'c7')
 
 const activities = [
-  { icon: MessagesSquare, title: 'Tư vấn hướng nghiệp tại trường THPT', photo: photo('c1'),
+  { title: 'Tư vấn hướng nghiệp tại trường THPT', photos: photoList('c1', 'c3', 'c6'),
     text: 'Giới thiệu chương trình Sinh viên và Doanh nghiệp tới học sinh khối THPT, như Chương trình tư vấn, hướng nghiệp năm 2026 tại Trường THPT Giáp Hải, Bắc Ninh.' },
-  { icon: Handshake, title: 'Hợp tác với nhà trường', photo: photo('c26'),
+  { title: 'Hợp tác với nhà trường', photos: photoList('c26', 'a29', 'a7'),
     text: 'Làm việc với các trường cao đẳng, đại học, trong đó có Trường Cao đẳng GTVT Trung ương II, về đào tạo và tiếp nhận sinh viên thực hành.' },
-  { icon: GraduationCap, title: 'Đồng hành cùng sinh viên', photo: photo('a18'),
+  { title: 'Đồng hành cùng sinh viên', photos: photoList('a18', 'a11', 'a22'),
     text: 'Có mặt tại lễ chào mừng tân sinh viên K14 Trường CĐ Bách khoa Việt Nam, tân sinh viên ĐCN K26 Trường CĐ Viglacera và cùng sinh viên Trường CĐ Công nghệ Hà Nội.' },
 ]
 
@@ -73,7 +73,7 @@ export default function VWorldHome() {
   return <>
     {/* HERO */}
     <section className="home-hero" aria-labelledby="hero-title">
-      <HeroSlider photos={heroSlides} />
+      <AutoSlides photos={heroSlides} className="hero-slides" sizes="100vw" priority decorative />
       <div className="wrap home-hero-content">
         <p className="eyebrow"><span />Chương trình Sinh viên và Doanh nghiệp</p>
         <h1 id="hero-title" className="hero-title">Công ty Cổ phần <span>V-World Group</span></h1>
@@ -94,9 +94,7 @@ export default function VWorldHome() {
           </figure>
           <figure className="about-side">
             <Image src={aboutSide.src} alt={aboutSide.caption} width={aboutSide.width} height={aboutSide.height} sizes="(max-width: 900px) 50vw, 280px" />
-            <figcaption>{aboutSide.caption}</figcaption>
           </figure>
-          <div className="about-badge"><Handshake aria-hidden="true" size={22} /><span>Nhà trường<br />Doanh nghiệp<br />Sinh viên</span></div>
         </Reveal>
         <Reveal delay={0.1}>
           <p className="eyebrow"><span />Về chúng tôi</p>
@@ -118,18 +116,14 @@ export default function VWorldHome() {
         <Reveal className="section-head split-head">
           <div>
             <p className="eyebrow"><span />Hoạt động của công ty</p>
-            <h2>Có mặt cùng học sinh, nhà trường và sinh viên</h2>
+            <h2>Đồng hành cùng nhà trường và sinh viên</h2>
           </div>
           <Link className="link-arrow" href="/hoat-dong">Xem toàn bộ thư viện<ArrowRight aria-hidden="true" size={18} /></Link>
         </Reveal>
         <div className="activity-cards">
-          {activities.map(({ icon: Icon, title, text, photo: item }, i) => <Reveal as="article" className="activity-card" key={title} delay={i * 0.08}>
-            <figure>
-              <Image src={item.src} alt={item.caption} width={item.width} height={item.height} sizes="(max-width: 900px) 90vw, 380px" />
-              <figcaption>{item.caption}</figcaption>
-            </figure>
+          {activities.map(({ title, text, photos }, i) => <Reveal as="article" className="activity-card" key={title} delay={i * 0.08}>
+            <AutoSlides photos={photos} className="activity-slides" label={`Ảnh: ${title}`} sizes="(max-width: 900px) 90vw, 380px" />
             <div className="activity-body">
-              <span className="reason-icon"><Icon aria-hidden="true" size={24} /></span>
               <h3>{title}</h3>
               <p>{text}</p>
             </div>

@@ -38,7 +38,7 @@ Nền dự án là Next.js App Router, TypeScript strict, Payload CMS và Postgr
 - /huong-dan trình bày hồ sơ và chính sách hỗ trợ.
 - /lien-he cung cấp kênh gọi và email cho tư vấn hoặc hợp tác.
 
-Dùng màu chủ đạo xanh `#0120FA` (chốt 07/12/2026), nền trắng và xanh nhạt, thanh điều hướng và chân trang nhất quán trên toàn bộ website.
+Dùng màu chủ đạo xanh nước biển `#0B45A8` (chốt 07/12/2026), nền trắng và xanh nhạt, thanh điều hướng và chân trang nhất quán trên toàn bộ website.
 
 ## Nguồn ảnh và quy ước thay ảnh
 
@@ -54,18 +54,29 @@ Nguồn ảnh hoạt động nằm trong thư mục `../V World Group/` do chủ
 
 - 33 ảnh album được chuyển sang WebP ở `public/assets/album/`, giữ nguyên tên tệp trước phần mở rộng. Ảnh được xoay đúng theo EXIF và giới hạn cạnh dài ở 1280 px. Bản gốc nằm trong thư mục tư liệu.
 - `src/components/album.json` lưu đường dẫn web, kích thước và chú thích theo album. Khi thêm ảnh, cập nhật tệp này và dùng chú thích dựa trên tư liệu đã xác nhận. Ảnh trong album sinh viên là ảnh hoạt động theo trường ghi trên thư mục, còn danh sách trường liên kết của chương trình lấy theo đề án Word.
-- Trang chủ (sửa 07/12/2026) chọn ảnh theo id trong `src/components/VWorldHome.tsx`, không ảnh nào lặp lại: slider hero a21, a16, a10; khối giới thiệu a4 và a9; khối Hoạt động của công ty c1 (tư vấn THPT Giáp Hải), c26 (hợp tác CĐ GTVT Trung ương II), a18 (tân sinh viên K14 CĐ Bách khoa Việt Nam); thư viện c5, a12, a20, a26, a3, c7; lộ trình a19; nền khối kêu gọi a14.
+- Trang chủ (sửa đợt 2, 07/12/2026) chọn ảnh theo id trong `src/components/VWorldHome.tsx`, không ảnh nào lặp lại: slide hero a21, a16, a10; khối giới thiệu a4 và a9 (không nhãn, không chú thích); khối Hoạt động của công ty là 3 slide: tư vấn c1, c3, c6; hợp tác c26, a29, a7; sinh viên a18, a11, a22; thư viện c5, a12, a20, a26, a3, c7; lộ trình a19; nền khối kêu gọi a14.
 - Chú thích đã ghi rõ theo chữ đọc được trên băng rôn: c1 (Chương trình tư vấn, hướng nghiệp học sinh THPT năm 2026, Trường THPT Giáp Hải, Bắc Ninh, 22/01/2026), c26 (Trường Cao đẳng GTVT Trung ương II), a18 (Chào mừng tân sinh viên K14, CĐ Bách khoa Việt Nam), a11/a12/a13 (Chào mừng tân sinh viên cao đẳng ĐCN K26, CĐ Viglacera).
 - Trang con (05/12/2026), mỗi trang không lặp ảnh:
-  - /gioi-thieu: đầu trang a6; giới thiệu a5; ba nhóm đối tượng a10, a29, a9; khối kêu gọi a28.
-  - /chuong-trinh: đầu trang a17; tại trường a19; lộ trình a24; khối kêu gọi a27. Khối "Tại doanh nghiệp" dùng hình minh họa bằng icon vì chưa có ảnh nhà máy.
-  - /hoat-dong: đầu trang c6; thư viện đủ 33 ảnh, lọc theo 5 album; khối kêu gọi a22.
+  - /gioi-thieu: đầu trang a6; giới thiệu a5 (không chú thích); ba thẻ đối tượng là slide: sinh viên và gia đình a10, a13, a25; nhà trường a29, a7, c26; doanh nghiệp a9, a4, s-nha-may (ảnh minh họa); khối kêu gọi a28.
+  - /chuong-trinh: đầu trang a17; tại trường a19; tại doanh nghiệp s-nha-may; bốn ngành s-dien-cong-nghiep, s-cong-nghe-o-to, s-ky-thuat-co-khi, s-cat-got-kim-loai; lộ trình 3 ảnh chồng a24, a25, a26; khối kêu gọi a27. Đã bỏ banner "Chuẩn bị hồ sơ và tìm hiểu chính sách hỗ trợ".
+  - /hoat-dong: đầu trang c6; 3 thẻ lật c7, a5, a12; thư viện đủ 33 ảnh, lọc theo 5 album; khối kêu gọi a22.
   - /huong-dan: đầu trang c4; hồ sơ a25; chính sách a11; khối kêu gọi a15.
   - /lien-he: đầu trang c3; ảnh bên a23, a13.
 - `public/assets/logo-light.png` là bản logo có chữ trắng, sinh từ logo.png (đổi màu phần chữ) để đặt trên nền tối.
 - Chưa dùng ảnh hay icon tải từ mạng. Icon lấy từ gói `lucide-react` (giấy phép ISC). Font Be Vietnam Pro (SIL Open Font License) nạp qua Google Fonts bằng next/font. Trang Hoạt động dùng đủ năm album trong `src/app/(site)/hoat-dong/page.tsx`.
 - Các ảnh minh họa đã dùng từ trước ở `public/assets/` gồm sinh-vien.webp từ a16.JPG, hop-tac.webp từ a4.jpg, tu-van.webp từ c3.jpg, viglacera.webp từ a12.jpg và ha-noi.webp từ a21.JPG.
 - Nếu bổ sung ảnh bên ngoài sau này, ghi URL nguồn, tác giả, giấy phép, tên tệp lưu và trang sử dụng trong mục này.
+
+### Ảnh minh họa tải từ web (07/12/2026)
+Chỉ dùng làm ảnh minh họa, chú thích/alt ghi "Ảnh minh họa", không nói là ảnh hoạt động hay đối tác của V World. Tất cả theo Unsplash License (dùng miễn phí cho mục đích thương mại, không bắt buộc ghi công). Đã chuyển WebP, cạnh dài tối đa 1600px, lưu ở `public/assets/stock/`, khai báo trong `album.json` khóa `stock`.
+
+| Tệp | id | Nguồn | Tác giả | Dùng ở |
+|---|---|---|---|---|
+| nha-may.webp | s-nha-may | https://unsplash.com/photos/WjOWazUPAss | ThisisEngineering | /chuong-trinh (Tại doanh nghiệp), /gioi-thieu (thẻ Doanh nghiệp) |
+| dien-cong-nghiep.webp | s-dien-cong-nghiep | https://unsplash.com/photos/PkHf7BUWbtk | Toolmash Expo | /chuong-trinh (Điện công nghiệp) |
+| cong-nghe-o-to.webp | s-cong-nghe-o-to | https://unsplash.com/photos/bEGTsOCnHro | Kate Ibragimova | /chuong-trinh (Công nghệ ô tô) |
+| ky-thuat-co-khi.webp | s-ky-thuat-co-khi | https://unsplash.com/photos/SRqJ3eli-4I | EnCata PD | /chuong-trinh (Kỹ thuật cơ khí) |
+| cat-got-kim-loai.webp | s-cat-got-kim-loai | https://unsplash.com/photos/eaanLTG7TCU | Sven Daniel | /chuong-trinh (Cắt gọt kim loại) |
 
 ### Bố cục ảnh và biểu tượng theo trang
 

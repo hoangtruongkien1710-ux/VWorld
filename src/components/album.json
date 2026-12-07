@@ -239,5 +239,42 @@
       "caption": "Cùng sinh viên Trường Cao đẳng Viglacera",
       "id": "a3"
     }
+  ],
+  "stock": [
+    {
+      "src": "/assets/stock/nha-may.webp",
+      "width": 1067,
+      "height": 1600,
+      "caption": "Ảnh minh họa: kỹ sư làm việc trong xưởng sản xuất",
+      "id": "s-nha-may"
+    },
+    {
+      "src": "/assets/stock/dien-cong-nghiep.webp",
+      "width": 1600,
+      "height": 1200,
+      "caption": "Ảnh minh họa: kiểm tra tủ điện công nghiệp",
+      "id": "s-dien-cong-nghiep"
+    },
+    {
+      "src": "/assets/stock/cong-nghe-o-to.webp",
+      "width": 1600,
+      "height": 900,
+      "caption": "Ảnh minh họa: kiểm tra động cơ ô tô",
+      "id": "s-cong-nghe-o-to"
+    },
+    {
+      "src": "/assets/stock/ky-thuat-co-khi.webp",
+      "width": 1600,
+      "height": 900,
+      "caption": "Ảnh minh họa: chi tiết cơ khí trên bản vẽ kỹ thuật",
+      "id": "s-ky-thuat-co-khi"
+    },
+    {
+      "src": "/assets/stock/cat-got-kim-loai.webp",
+      "width": 1600,
+      "height": 1067,
+      "caption": "Ảnh minh họa: gia công chi tiết trên máy tiện",
+      "id": "s-cat-got-kim-loai"
+    }
   ]
 }

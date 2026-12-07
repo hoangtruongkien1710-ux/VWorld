@@ -11,8 +11,8 @@ export function SiteHeader() {
   const pathname = usePathname()
   // Mọi trang của website đều mở đầu bằng ảnh nền (hero / PageHero), header nằm đè lên.
   const overHero = true
-  // Trang chủ có hero nền sáng (lớp phủ trắng) nên header dùng chữ tối.
-  const lightHero = pathname === '/'
+  // Mọi trang đều có đầu trang nền sáng (lớp phủ trắng) nên header dùng logo màu, chữ tối.
+  const lightHero = true
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
 

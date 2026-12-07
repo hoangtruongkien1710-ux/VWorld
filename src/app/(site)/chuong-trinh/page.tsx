@@ -1,17 +1,18 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight, BadgeCheck, BookOpen, Car, Cog, Factory, HardHat, MapPin, School, Wrench, Zap } from 'lucide-react'
+import { BadgeCheck, BookOpen, Factory, MapPin, School } from 'lucide-react'
 import { CtaBand, FramedPhoto, PageHero, SectionHead } from '../../../components/blocks'
 import { Reveal } from '../../../components/Reveal'
-import { photo } from '../../../components/photos'
+import { photo, photoList } from '../../../components/photos'
 
 export const metadata: Metadata = { title: 'Sinh viên và Doanh nghiệp', description: 'Mô hình đào tạo kép, ngành học, lộ trình ba năm, trường liên kết và địa bàn thực hành của chương trình Sinh viên và Doanh nghiệp.' }
 
 const majors = [
-  { icon: Zap, name: 'Điện công nghiệp', tag: 'Lĩnh vực trọng điểm' },
-  { icon: Car, name: 'Công nghệ ô tô', tag: 'Lĩnh vực trọng điểm' },
-  { icon: Wrench, name: 'Kỹ thuật cơ khí', tag: 'Lĩnh vực trọng điểm' },
-  { icon: Cog, name: 'Cắt gọt kim loại', tag: 'Trong danh mục đào tạo' },
+  { photo: photo('s-dien-cong-nghiep'), name: 'Điện công nghiệp', tag: 'Lĩnh vực trọng điểm' },
+  { photo: photo('s-cong-nghe-o-to'), name: 'Công nghệ ô tô', tag: 'Lĩnh vực trọng điểm' },
+  { photo: photo('s-ky-thuat-co-khi'), name: 'Kỹ thuật cơ khí', tag: 'Lĩnh vực trọng điểm' },
+  { photo: photo('s-cat-got-kim-loai'), name: 'Cắt gọt kim loại', tag: 'Trong danh mục đào tạo' },
 ]
 
 const years = [
@@ -63,10 +64,7 @@ export default function Program() {
           </Reveal>
           <div className="dual-plus" aria-hidden="true">+</div>
           <Reveal as="article" className="dual-card" delay={0.1}>
-            <div className="dual-visual">
-              <Factory aria-hidden="true" size={56} strokeWidth={1.25} />
-              <HardHat aria-hidden="true" size={36} strokeWidth={1.25} />
-            </div>
+            <FramedPhoto photo={photo('s-nha-may')} className="dual-stock" sizes="(max-width: 900px) 90vw, 560px" />
             <div className="dual-body">
               <span className="dual-icon gold"><Factory aria-hidden="true" size={24} /></span>
               <h3>Tại doanh nghiệp</h3>
@@ -84,12 +82,17 @@ export default function Program() {
           Điện công nghiệp, Công nghệ ô tô và Kỹ thuật cơ khí là ba lĩnh vực trọng điểm. Danh mục đào tạo của chương trình còn có nghề Cắt gọt kim loại.
         </SectionHead>
         <div className="major-grid">
-          {majors.map(({ icon: Icon, name, tag }, i) => <Reveal as="article" className="major-card" key={name} delay={i * 0.07}>
-            <span className="major-icon"><Icon aria-hidden="true" size={30} /></span>
-            <p className="major-tag">{tag}</p>
-            <h3>{name}</h3>
+          {majors.map(({ photo: item, name, tag }, i) => <Reveal as="article" className="major-card" key={name} delay={i * 0.07}>
+            <div className="major-photo">
+              <Image src={item.src} alt={item.caption} fill sizes="(max-width: 560px) 90vw, (max-width: 1100px) 45vw, 280px" />
+            </div>
+            <div className="major-body">
+              <p className="major-tag">{tag}</p>
+              <h3>{name}</h3>
+            </div>
           </Reveal>)}
         </div>
+        <p className="major-note">Ảnh minh họa ngành nghề, nguồn Unsplash.</p>
       </div>
     </section>
 
@@ -106,7 +109,11 @@ export default function Program() {
             </Reveal>)}
           </ol>
         </div>
-        <Reveal className="roadmap-photo" delay={0.15}><FramedPhoto photo={photo('a24')} sizes="(max-width: 900px) 90vw, 520px" /></Reveal>
+        <Reveal className="roadmap-stack" delay={0.15}>
+          {photoList('a24', 'a25', 'a26').map((item, i) => <figure key={item.id} className={`stack-photo stack-${i + 1}`}>
+            <Image src={item.src} alt={item.caption} width={item.width} height={item.height} sizes="(max-width: 900px) 70vw, 360px" />
+          </figure>)}
+        </Reveal>
       </div>
     </section>
 
@@ -129,16 +136,6 @@ export default function Program() {
           </ul>
           <p className="network-note">Vị trí thực hành cụ thể cần đối chiếu với thông tin của từng đợt tiếp nhận.</p>
         </Reveal>
-      </div>
-    </section>
-
-    <section className="section">
-      <div className="wrap next-step">
-        <Reveal>
-          <h2>Chuẩn bị hồ sơ và tìm hiểu chính sách hỗ trợ</h2>
-          <p className="lead">Danh mục giấy tờ, hỗ trợ học phí, ăn ở, đi lại và chế độ khi thực hành theo đề án.</p>
-        </Reveal>
-        <Reveal delay={0.1}><Link className="btn btn-lg" href="/huong-dan">Xem hồ sơ và hỗ trợ<ArrowRight aria-hidden="true" size={20} /></Link></Reveal>
       </div>
     </section>
 

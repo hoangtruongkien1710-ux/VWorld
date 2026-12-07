@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
+import { AutoSlides } from '../../../components/AutoSlides'
 import Link from 'next/link'
-import { ArrowRight, Eye, Factory, GraduationCap, Handshake, Network, School, Sprout, Target, Users } from 'lucide-react'
+import { ArrowRight, Eye, GraduationCap, Handshake, Network, Sprout, Target } from 'lucide-react'
 import { CtaBand, FramedPhoto, PageHero, SectionHead } from '../../../components/blocks'
 import { Reveal } from '../../../components/Reveal'
-import { photo } from '../../../components/photos'
+import { photo, photoList } from '../../../components/photos'
 import { address, company } from '../../../components/site'
 
 export const metadata: Metadata = { title: 'Giới thiệu', description: 'Sứ mệnh, tầm nhìn và vai trò kết nối Nhà trường – Doanh nghiệp – Sinh viên của Công ty Cổ phần V-World Group.' }
@@ -16,9 +16,9 @@ const pillars = [
 ]
 
 const audiences = [
-  { icon: Users, title: 'Sinh viên và gia đình', photo: photo('a10'), text: 'Chương trình giúp gia đình hình dung con sẽ học nghề gì, thực hành ở đâu và được hỗ trợ những khoản nào trong từng giai đoạn. Sinh viên có cơ hội làm quen với công việc trước khi chọn hướng đi lâu dài.' },
-  { icon: School, title: 'Nhà trường', photo: photo('a29'), text: 'V World Group kết nối các trường cao đẳng với đơn vị tiếp nhận thực hành để sinh viên có môi trường vận dụng kiến thức nghề đã học.' },
-  { icon: Factory, title: 'Doanh nghiệp', photo: photo('a9'), text: 'Thông qua tiếp nhận sinh viên thực hành, doanh nghiệp có thời gian hướng dẫn tác phong, theo dõi sự tiến bộ về tay nghề và tiếp cận nhân sự phù hợp cho nhu cầu tuyển dụng.' },
+  { title: 'Sinh viên và gia đình', photos: photoList('a10', 'a13', 'a25'), text: 'Chương trình giúp gia đình hình dung con sẽ học nghề gì, thực hành ở đâu và được hỗ trợ những khoản nào trong từng giai đoạn. Sinh viên có cơ hội làm quen với công việc trước khi chọn hướng đi lâu dài.' },
+  { title: 'Nhà trường', photos: photoList('a29', 'a7', 'c26'), text: 'V World Group kết nối các trường cao đẳng với đơn vị tiếp nhận thực hành để sinh viên có môi trường vận dụng kiến thức nghề đã học.' },
+  { title: 'Doanh nghiệp', photos: photoList('a9', 'a4', 's-nha-may'), text: 'Thông qua tiếp nhận sinh viên thực hành, doanh nghiệp có thời gian hướng dẫn tác phong, theo dõi sự tiến bộ về tay nghề và tiếp cận nhân sự phù hợp cho nhu cầu tuyển dụng.' },
 ]
 
 export default function Company() {
@@ -40,7 +40,7 @@ export default function Company() {
             <div><dt>Chương trình</dt><dd>Sinh viên và Doanh nghiệp</dd></div>
           </dl>
         </Reveal>
-        <Reveal delay={0.1}><FramedPhoto photo={photo('a5')} className="tilt" /></Reveal>
+        <Reveal delay={0.1}><FramedPhoto photo={photo('a5')} className="tilt" caption={false} /></Reveal>
       </div>
     </section>
 
@@ -75,15 +75,11 @@ export default function Company() {
       <div className="wrap">
         <SectionHead eyebrow="Vai trò kết nối" title="V World Group kết nối những ai?" center />
         <div className="audience-grid">
-          {audiences.map(({ icon: Icon, title, text, photo: item }, i) => <Reveal as="article" className="audience-card" key={title} delay={i * 0.08}>
-            <div className="audience-photo">
-              <Image src={item.src} alt={item.caption} width={item.width} height={item.height} sizes="(max-width: 740px) 90vw, 380px" />
-              <span className="audience-icon"><Icon aria-hidden="true" size={22} /></span>
-            </div>
+          {audiences.map(({ title, text, photos }, i) => <Reveal as="article" className="audience-card" key={title} delay={i * 0.08}>
+            <AutoSlides photos={photos} className="audience-photo" label={`Ảnh: ${title}`} sizes="(max-width: 740px) 90vw, 380px" />
             <div className="audience-body">
               <h3>{title}</h3>
               <p>{text}</p>
-              <p className="audience-caption">{item.caption}</p>
             </div>
           </Reveal>)}
         </div>

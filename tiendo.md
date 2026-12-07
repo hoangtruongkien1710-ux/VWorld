@@ -59,3 +59,13 @@ Edge đã xác nhận sáu route HTTP 200 ở 390 px và 1440 px, không tràn n
 - Khối Giới thiệu: tên "V-World Group" cỡ lớn màu xanh, dòng phụ "Cầu nối giữa đào tạo và việc làm".
 - Khối mới "Hoạt động của công ty" ngay sau Giới thiệu: 3 thẻ ảnh thật (c1, c26, a18) + thư viện 6 ảnh có lightbox; dải trường chuyển xuống sau khối này.
 - Kiểm tra: typecheck đạt, build `.next-preview` đạt, 6 trang HTTP 200 tại http://127.0.0.1:3200. Không chụp ảnh kiểm tra. Commit cục bộ, chưa push.
+
+## Sửa giao diện đợt 2 theo file "Sửa giao diện Web.docx" (07/12/2026, Claude)
+- Màu chủ đạo đổi từ `#0120FA` (quá sáng) sang xanh nước biển `#0B45A8`; xanh đậm `#07307f`; tương phản trắng/xanh ~8,6:1.
+- `AutoSlides.tsx` dùng chung (3 giây/ảnh, dừng khi rê chuột/focus, reduced-motion không tự chạy); bỏ `HeroSlider.tsx`.
+- Trang chủ: hero bỏ chú thích và cụm chấm/tạm dừng; tên "V-World Group" nhỏ lại, một dòng; ảnh ghép bỏ nhãn vàng và chú thích; khối Hoạt động đổi tiêu đề "Đồng hành cùng nhà trường và sinh viên", bỏ icon và chú thích, mỗi thẻ là slide 3 ảnh.
+- Mọi trang con: đầu trang lớp phủ trắng, chữ tối, bỏ chú thích ảnh nền; header dùng logo màu, chữ tối ở mọi trang.
+- /gioi-thieu: thẻ đối tượng bỏ icon và chú thích, thành slide 3 ảnh; ảnh giới thiệu bỏ chú thích.
+- /chuong-trinh: ảnh minh họa Unsplash cho "Tại doanh nghiệp" và 4 ngành; lộ trình 3 ảnh xếp chồng; bỏ banner hồ sơ.
+- /hoat-dong: 3 thẻ chủ đề thành thẻ lật ảnh (`FlipCard.tsx`).
+- Kiểm tra: typecheck đạt, build `.next-preview` đạt, 6 trang HTTP 200 tại http://127.0.0.1:3200. Không chụp ảnh kiểm tra. Commit cục bộ, chưa push.
