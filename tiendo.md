@@ -100,3 +100,6 @@ Edge đã xác nhận sáu route HTTP 200 ở 390 px và 1440 px, không tràn n
 
 ## Header điện thoại (08/12/2026, Claude)
 - Dưới 960px: lưới 3 cột, nút menu ☰ bên trái (46×46px), logo giữa, cột phải trống (nút gọi nổi vẫn ở góc dưới). Đo DOM: tâm logo trùng tâm màn hình ở 360px và 414px, không tràn ngang; menu mở/đóng và Esc vẫn hoạt động. Máy tính giữ nguyên.
+
+## Rà soát chữ "học bổng" và "chính quy" (08/12/2026, Claude)
+- Grep toàn bộ mã nguồn, album.json, tài liệu .md và HTML đã build (có dấu, không dấu, "scholarship"): không có chỗ nào nhắc "học bổng" hay "chính quy". Không phải sửa nội dung; đã ghi quy ước vào CLAUDE.md và kinhnghiem.md.
