@@ -4,3 +4,4 @@ node_modules/
 !.env.example
 *.tsbuildinfo
 .next-preview/
+.next-check/

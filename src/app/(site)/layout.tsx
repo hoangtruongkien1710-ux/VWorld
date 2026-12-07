@@ -3,6 +3,7 @@ import { Be_Vietnam_Pro } from 'next/font/google'
 import type { ReactNode } from 'react'
 import { SiteFooter } from '../../components/site'
 import { SiteHeader } from '../../components/SiteHeader'
+import { allowIndexing, siteUrl } from '../../components/siteEnv'
 import '../../components/vworld.css'
 
 const font = Be_Vietnam_Pro({
@@ -15,7 +16,8 @@ const font = Be_Vietnam_Pro({
 export const metadata: Metadata = {
   title: { default: 'V World Group | Sinh viên và Doanh nghiệp', template: '%s | V World Group' },
   description: 'V World Group kết nối trường cao đẳng và doanh nghiệp sản xuất qua chương trình Sinh viên và Doanh nghiệp.',
-  robots: { index: false, follow: false },
+  metadataBase: new URL(siteUrl),
+  robots: allowIndexing ? { index: true, follow: true } : { index: false, follow: false },
   icons: { icon: '/assets/logo.png' },
 }
 
