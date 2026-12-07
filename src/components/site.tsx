@@ -13,7 +13,7 @@ export const navigation = [
 
 export const phone = '0355584522'
 export const phoneDisplay = '0355 584 522'
-export const email = 'hoangtruongkien1710@gmail.com'
+export const email = 'group.vworld@gmail.com'
 export const company = 'Công ty Cổ phần V-World Group'
 export const address = 'Số 02, phường Tiên Du, thành phố Bắc Ninh'
 

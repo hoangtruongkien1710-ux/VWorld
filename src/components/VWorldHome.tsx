@@ -5,7 +5,7 @@ import {
   HandCoins, Handshake, MapPin, MessagesSquare, Phone, School, Wallet, Wrench, Zap,
 } from 'lucide-react'
 import { AutoSlides } from './AutoSlides'
-import { PhotoGallery } from './PhotoGallery'
+import { PhotoCarousel } from './PhotoCarousel'
 import { Reveal } from './Reveal'
 import { photo, photoList } from './photos'
 import { email, phone, phoneDisplay } from './site'
@@ -15,7 +15,16 @@ const aboutMain = photo('a4')
 const aboutSide = photo('a9')
 const timelinePhoto = photo('a19')
 const ctaPhoto = photo('a14')
-const gallery = photoList('c5', 'a12', 'a20', 'a26', 'a3', 'c7')
+const schoolsBg = photo('a15')
+// Slide ảnh lớn: tiêu đề/mô tả chỉ lấy từ thông tin đã biết trong chú thích album.
+const gallery = [
+  { photo: photo('c5'), title: 'Tư vấn hướng nghiệp tại trường THPT', text: 'Giới thiệu chương trình Sinh viên và Doanh nghiệp tới học sinh khối THPT.' },
+  { photo: photo('a12'), title: 'Chào mừng tân sinh viên ĐCN K26', text: 'Cùng tân sinh viên cao đẳng tại Trường Cao đẳng Viglacera.' },
+  { photo: photo('a20'), title: 'Cùng sinh viên Trường CĐ Công nghệ Hà Nội', text: 'Đồng hành cùng sinh viên tại các hoạt động của nhà trường.' },
+  { photo: photo('a26'), title: 'Cùng sinh viên Trường CĐ Bách khoa Việt Nam', text: 'Đồng hành cùng sinh viên tại các hoạt động của nhà trường.' },
+  { photo: photo('c7'), title: 'Tư vấn hướng nghiệp tại trường THPT', text: 'Giúp học sinh tìm hiểu ngành nghề kỹ thuật và con đường học nghề.' },
+  { photo: photo('a3'), title: 'Cùng sinh viên Trường CĐ Viglacera', text: 'Đồng hành cùng sinh viên tại các hoạt động của nhà trường.' },
+]
 
 const activities = [
   { title: 'Tư vấn hướng nghiệp tại trường THPT', photos: photoList('c1', 'c3', 'c6'),
@@ -73,10 +82,10 @@ export default function VWorldHome() {
   return <>
     {/* HERO */}
     <section className="home-hero" aria-labelledby="hero-title">
-      <AutoSlides photos={heroSlides} className="hero-slides" sizes="100vw" priority decorative />
+      <AutoSlides photos={heroSlides} className="hero-slides" sizes="100vw" priority decorative effect="slide" pauseOnHover={false} />
       <div className="wrap home-hero-content">
         <p className="eyebrow"><span />Chương trình Sinh viên và Doanh nghiệp</p>
-        <h1 id="hero-title" className="hero-title">Công ty Cổ phần <span>V-World Group</span></h1>
+        <h1 id="hero-title" className="hero-title"><span>Công ty Cổ phần</span> <span className="hero-title-brand">V-World Group</span></h1>
         <p className="hero-lead">Kết nối sinh viên cao đẳng với doanh nghiệp sản xuất: học chuyên môn tại trường, rèn tay nghề tại nhà máy và tiếp cận công việc sau khi tốt nghiệp.</p>
         <div className="actions">
           <Link className="btn btn-lg" href="/chuong-trinh">Khám phá chương trình<ArrowRight aria-hidden="true" size={20} /></Link>
@@ -129,12 +138,13 @@ export default function VWorldHome() {
             </div>
           </Reveal>)}
         </div>
-        <Reveal className="activity-gallery"><PhotoGallery photos={gallery} /></Reveal>
+        <Reveal className="activity-gallery"><PhotoCarousel slides={gallery} label="Ảnh hoạt động của V World Group" /></Reveal>
       </div>
     </section>
 
     {/* TRƯỜNG */}
     <section className="schools-band" aria-label="Mạng lưới trường">
+      <div className="schools-bg" aria-hidden="true"><Image src={schoolsBg.src} alt="" fill sizes="100vw" /></div>
       <div className="wrap schools-inner">
         <div className="schools-group">
           <p className="schools-label">Trường liên kết theo đề án</p>

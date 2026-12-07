@@ -7,7 +7,7 @@ Giúp học sinh, gia đình và đối tác hiểu vai trò của Công ty Cổ
 - Phát triển mã web trong Web_VWorld. Nguồn nội dung là ../V World Group/V_World_Group_Noi_dung_website.docx. Dùng logo đã gửi và ảnh trong thư mục tư liệu.
 - Lấy tên trường và ngành từ Word. Phân biệt trường liên kết trong đề án với trường xuất hiện trong album.
 - Bỏ nội dung về khoản gia đình phải nộp. Trình bày thời điểm và điều kiện hỗ trợ theo đề án.
-- Liên hệ tạm thời qua 0355584522 và hoangtruongkien1710@gmail.com.
+- Liên hệ tạm thời qua 0355584522 và group.vworld@gmail.com.
 - Áp dụng hướng dẫn trong ../SMEE-Upgrade-V0.9 cho thiết kế, khả năng truy cập, hiệu năng và nghiệm thu.
 
 ## Cấu trúc
@@ -54,7 +54,7 @@ Nguồn ảnh hoạt động nằm trong thư mục `../V World Group/` do chủ
 
 - 33 ảnh album được chuyển sang WebP ở `public/assets/album/`, giữ nguyên tên tệp trước phần mở rộng. Ảnh được xoay đúng theo EXIF và giới hạn cạnh dài ở 1280 px. Bản gốc nằm trong thư mục tư liệu.
 - `src/components/album.json` lưu đường dẫn web, kích thước và chú thích theo album. Khi thêm ảnh, cập nhật tệp này và dùng chú thích dựa trên tư liệu đã xác nhận. Ảnh trong album sinh viên là ảnh hoạt động theo trường ghi trên thư mục, còn danh sách trường liên kết của chương trình lấy theo đề án Word.
-- Trang chủ (sửa đợt 2, 07/12/2026) chọn ảnh theo id trong `src/components/VWorldHome.tsx`, không ảnh nào lặp lại: slide hero a21, a16, a10; khối giới thiệu a4 và a9 (không nhãn, không chú thích); khối Hoạt động của công ty là 3 slide: tư vấn c1, c3, c6; hợp tác c26, a29, a7; sinh viên a18, a11, a22; thư viện c5, a12, a20, a26, a3, c7; lộ trình a19; nền khối kêu gọi a14.
+- Trang chủ (sửa đợt 2, 07/12/2026) chọn ảnh theo id trong `src/components/VWorldHome.tsx`, không ảnh nào lặp lại: slide hero a21, a16, a10; khối giới thiệu a4 và a9 (không nhãn, không chú thích); khối Hoạt động của công ty là 3 slide: tư vấn c1, c3, c6; hợp tác c26, a29, a7; sinh viên a18, a11, a22; slide ảnh lớn (thay lưới, đợt 3) c5, a12, a20, a26, c7, a3; nền dải trường a15 (lớp phủ xanh); lộ trình a19; nền khối kêu gọi a14.
 - Chú thích đã ghi rõ theo chữ đọc được trên băng rôn: c1 (Chương trình tư vấn, hướng nghiệp học sinh THPT năm 2026, Trường THPT Giáp Hải, Bắc Ninh, 22/01/2026), c26 (Trường Cao đẳng GTVT Trung ương II), a18 (Chào mừng tân sinh viên K14, CĐ Bách khoa Việt Nam), a11/a12/a13 (Chào mừng tân sinh viên cao đẳng ĐCN K26, CĐ Viglacera).
 - Trang con (05/12/2026), mỗi trang không lặp ảnh:
   - /gioi-thieu: đầu trang a6; giới thiệu a5 (không chú thích); ba thẻ đối tượng là slide: sinh viên và gia đình a10, a13, a25; nhà trường a29, a7, c26; doanh nghiệp a9, a4, s-nha-may (ảnh minh họa); khối kêu gọi a28.

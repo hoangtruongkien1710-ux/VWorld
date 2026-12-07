@@ -69,3 +69,12 @@ Edge đã xác nhận sáu route HTTP 200 ở 390 px và 1440 px, không tràn n
 - /chuong-trinh: ảnh minh họa Unsplash cho "Tại doanh nghiệp" và 4 ngành; lộ trình 3 ảnh xếp chồng; bỏ banner hồ sơ.
 - /hoat-dong: 3 thẻ chủ đề thành thẻ lật ảnh (`FlipCard.tsx`).
 - Kiểm tra: typecheck đạt, build `.next-preview` đạt, 6 trang HTTP 200 tại http://127.0.0.1:3200. Không chụp ảnh kiểm tra. Commit cục bộ, chưa push.
+
+## Sửa giao diện đợt 3 (07/12/2026, Claude)
+- Email liên hệ đổi thành group.vworld@gmail.com (site.tsx dùng chung cho header, footer, trang Liên hệ, form; tài liệu).
+- Hero trang chủ: 3 ảnh (a21, a16, a10) trượt ngang 3 giây/ảnh, không dừng khi rê chuột.
+- Khối Hoạt động: lưới 6 ảnh đổi thành `PhotoCarousel` (ảnh lớn bo góc, tiêu đề + mô tả trên ảnh, mũi tên, chấm, vuốt, phím ←/→, 5 giây/ảnh, bấm xem lớn).
+- Dải trường: nền ảnh a15 dưới lớp phủ xanh #07307f–#0B45A8 khoảng 86–93%.
+- Mobile hero: "CÔNG TY CỔ PHẦN", "V-WORLD GROUP" và dòng "CHƯƠNG TRÌNH SINH VIÊN VÀ DOANH NGHIỆP" mỗi cụm một dòng; giãn dòng và khoảng cách. Đo bằng script DOM ở 360px: rộng 289/276px trong khung 324px, không tràn ngang.
+- Phát hiện trình duyệt trên máy đang bật giảm chuyển động nên trước đây slide không tự chạy; nay slide luôn tự đổi ảnh, khi giảm chuyển động chỉ mờ dần.
+- Kiểm tra: typecheck đạt, build đạt, 6 trang HTTP 200 tại http://127.0.0.1:3200. Không chụp ảnh. Commit cục bộ, chưa push.
