@@ -27,7 +27,7 @@ Các mục dưới đây đo được. Chưa đạt mục nào thì chưa đư�
 - Kiểm tra: không chụp ảnh kiểm tra. Chỉ chạy `npm run typecheck` và `npm run build`, mở bản xem thử và báo URL; chủ dự án tự kiểm tra bằng mắt.
 
 ## Nội dung và nguồn ảnh của V World Group
-- Lấy nội dung, tên trường và ngành từ `../V World Group/V_World_Group_Noi_dung_website.docx`. Theo yêu cầu của chủ dự án, bỏ nội dung về khoản gia đình phải nộp. Thông tin liên hệ tạm thời là 0355584522 và group.vworld@gmail.com.
+- Lấy nội dung, tên trường và ngành từ `../V World Group/V_World_Group_Noi_dung_website.docx`. Theo yêu cầu của chủ dự án, bỏ nội dung về khoản gia đình phải nộp. Thông tin liên hệ tạm thời là 0972669883 và group.vworld@gmail.com.
 - Ưu tiên ảnh chủ dự án cung cấp theo ba nhóm: sinh viên sau nhập học, hợp tác với cao đẳng/đại học và tư vấn tại THPT. Tên trường trong thư mục ảnh dùng để chú thích hoạt động. Danh sách trường liên kết của chương trình lấy từ bản Word.
 - Có thể dùng ảnh trên mạng làm phần tử giao diện. Khi dùng, ghi nguồn, tác giả và giấy phép nếu có; dùng ảnh hoạt động thực tế của công ty cho các nội dung giới thiệu sự kiện của công ty.
 - Mỗi lần thêm hoặc thay ảnh, cập nhật mục nguồn ảnh trong kehoach.md với thư mục hoặc URL nguồn, tên tệp gốc, tệp dùng trên web và trang/slide sử dụng. Cập nhật album.json nếu thay album. Ghi kết quả thực hiện và kiểm tra vào tiendo.md để AI sau tiếp tục đúng chỗ.

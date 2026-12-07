@@ -7,7 +7,7 @@ Giúp học sinh, gia đình và đối tác hiểu vai trò của Công ty Cổ
 - Phát triển mã web trong Web_VWorld. Nguồn nội dung là ../V World Group/V_World_Group_Noi_dung_website.docx. Dùng logo đã gửi và ảnh trong thư mục tư liệu.
 - Lấy tên trường và ngành từ Word. Phân biệt trường liên kết trong đề án với trường xuất hiện trong album.
 - Bỏ nội dung về khoản gia đình phải nộp. Trình bày thời điểm và điều kiện hỗ trợ theo đề án.
-- Liên hệ tạm thời qua 0355584522 và group.vworld@gmail.com.
+- Liên hệ tạm thời qua 0972669883 và group.vworld@gmail.com.
 - Áp dụng hướng dẫn trong ../SMEE-Upgrade-V0.9 cho thiết kế, khả năng truy cập, hiệu năng và nghiệm thu.
 
 ## Cấu trúc

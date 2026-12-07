@@ -43,7 +43,7 @@ npm run build
 ## Quy tắc bắt buộc
 - Nội dung, tên trường và ngành lấy theo bản Word. **Không** đưa vào khoản tiền gia đình phải nộp. Không tự thêm thành tích, số liệu hay cam kết tuyển dụng.
 - Trường liên kết lấy theo đề án Word. Tên trường ghi trên thư mục ảnh chỉ dùng để chú thích ảnh.
-- Liên hệ tạm thời: 0355584522 · group.vworld@gmail.com.
+- Liên hệ tạm thời: 0972669883 · group.vworld@gmail.com.
 - **Tiêu chuẩn giao diện bắt buộc** (chi tiết trong `kinhnghiem.md`): phong cách A, màu chủ đạo xanh nước biển `#0B45A8` (không dùng tím than, không dùng `#0120FA` quá sáng) + vàng `#ffc23d` cho nút chính + chữ `#0b1233`; dùng biến trong `:root` của `vworld.css`; font Be Vietnam Pro (next/font); icon `lucide-react`; mỗi trang ≥ 3 kiểu khối và ≥ 3 ảnh khác nhau, không lặp ảnh; không cắt ảnh tập thể; chú thích ảnh ghi rõ trường/sự kiện nếu biết chắc; thư viện ảnh dùng `PhotoGallery` (lightbox); menu ☰ dưới 960px; hiệu ứng qua `Reveal`, tắt khi `prefers-reduced-motion`.
 - Ảnh lấy theo tên tệp bằng `photo('a21')` trong `src/components/photos.ts`, không chọn theo vị trí mảng.
 - Không đặt class `.light`, `.blue`, `.grid` cho thành phần mới (là class cũ của trang con, dễ đụng).

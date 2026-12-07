@@ -85,3 +85,6 @@ Edge đã xác nhận sáu route HTTP 200 ở 390 px và 1440 px, không tràn n
 - Khoảng cách: `--section` từ clamp(4rem, 8vw, 7rem) xuống clamp(2.75rem, 5.5vw, 4.5rem) (44px điện thoại, 72px máy tính) cho toàn site; tiêu đề section cách nội dung 28–44px.
 - /hoat-dong: bỏ dòng hướng dẫn và nhãn "Xem mô tả"; thay thẻ lật bằng `RevealCard`: hover/chạm/Enter thì lớp phủ đậm dần và mô tả trượt từ dưới lên (0,5s ease-out); bỏ `FlipCard.tsx`.
 - Kiểm tra: typecheck đạt, build đạt, 6 trang HTTP 200 tại http://127.0.0.1:3200. Không chụp ảnh. Commit cục bộ, chưa push.
+
+## Đổi số điện thoại (08/12/2026, Claude)
+- Số liên hệ đổi thành 0972669883 (hiển thị 0972 669 883) trong `site.tsx`: thanh trên cùng, nút gọi nổi, menu điện thoại, chân trang, khối kêu gọi, trang Liên hệ. Build đạt, 6 trang HTTP 200.
