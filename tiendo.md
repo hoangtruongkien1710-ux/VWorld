@@ -78,3 +78,10 @@ Edge đã xác nhận sáu route HTTP 200 ở 390 px và 1440 px, không tràn n
 - Mobile hero: "CÔNG TY CỔ PHẦN", "V-WORLD GROUP" và dòng "CHƯƠNG TRÌNH SINH VIÊN VÀ DOANH NGHIỆP" mỗi cụm một dòng; giãn dòng và khoảng cách. Đo bằng script DOM ở 360px: rộng 289/276px trong khung 324px, không tràn ngang.
 - Phát hiện trình duyệt trên máy đang bật giảm chuyển động nên trước đây slide không tự chạy; nay slide luôn tự đổi ảnh, khi giảm chuyển động chỉ mờ dần.
 - Kiểm tra: typecheck đạt, build đạt, 6 trang HTTP 200 tại http://127.0.0.1:3200. Không chụp ảnh. Commit cục bộ, chưa push.
+
+## Sửa giao diện đợt 4 (08/12/2026, Claude)
+- /gioi-thieu: khối "Vai trò kết nối" dùng kiểu image box (khung trắng, ảnh 4:3 bo góc vẫn tự đổi 3 ảnh, tiêu đề giữa có gạch vàng, mô tả, hover nổi); khối Sứ mệnh – Tầm nhìn và 3 trụ cột chuyển nền trắng, chữ tối, icon xanh/vàng.
+- /chuong-trinh: bỏ dòng "Ảnh minh họa ngành nghề, nguồn Unsplash" (nguồn vẫn ghi trong kehoach.md); lộ trình dùng 5 ảnh xếp chồng a24, a25, a26, a23, a28, xoay -7° đến +6°, viền trắng, bóng đổ, hover nổi lên. Đo DOM: mỗi ảnh lộ 60–100% ở 1366px, 66–100% ở 390px, không tràn ngang.
+- Khoảng cách: `--section` từ clamp(4rem, 8vw, 7rem) xuống clamp(2.75rem, 5.5vw, 4.5rem) (44px điện thoại, 72px máy tính) cho toàn site; tiêu đề section cách nội dung 28–44px.
+- /hoat-dong: bỏ dòng hướng dẫn và nhãn "Xem mô tả"; thay thẻ lật bằng `RevealCard`: hover/chạm/Enter thì lớp phủ đậm dần và mô tả trượt từ dưới lên (0,5s ease-out); bỏ `FlipCard.tsx`.
+- Kiểm tra: typecheck đạt, build đạt, 6 trang HTTP 200 tại http://127.0.0.1:3200. Không chụp ảnh. Commit cục bộ, chưa push.

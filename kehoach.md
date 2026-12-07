@@ -58,8 +58,8 @@ Nguồn ảnh hoạt động nằm trong thư mục `../V World Group/` do chủ
 - Chú thích đã ghi rõ theo chữ đọc được trên băng rôn: c1 (Chương trình tư vấn, hướng nghiệp học sinh THPT năm 2026, Trường THPT Giáp Hải, Bắc Ninh, 22/01/2026), c26 (Trường Cao đẳng GTVT Trung ương II), a18 (Chào mừng tân sinh viên K14, CĐ Bách khoa Việt Nam), a11/a12/a13 (Chào mừng tân sinh viên cao đẳng ĐCN K26, CĐ Viglacera).
 - Trang con (05/12/2026), mỗi trang không lặp ảnh:
   - /gioi-thieu: đầu trang a6; giới thiệu a5 (không chú thích); ba thẻ đối tượng là slide: sinh viên và gia đình a10, a13, a25; nhà trường a29, a7, c26; doanh nghiệp a9, a4, s-nha-may (ảnh minh họa); khối kêu gọi a28.
-  - /chuong-trinh: đầu trang a17; tại trường a19; tại doanh nghiệp s-nha-may; bốn ngành s-dien-cong-nghiep, s-cong-nghe-o-to, s-ky-thuat-co-khi, s-cat-got-kim-loai; lộ trình 3 ảnh chồng a24, a25, a26; khối kêu gọi a27. Đã bỏ banner "Chuẩn bị hồ sơ và tìm hiểu chính sách hỗ trợ".
-  - /hoat-dong: đầu trang c6; 3 thẻ lật c7, a5, a12; thư viện đủ 33 ảnh, lọc theo 5 album; khối kêu gọi a22.
+  - /chuong-trinh: đầu trang a17; tại trường a19; tại doanh nghiệp s-nha-may; bốn ngành s-dien-cong-nghiep, s-cong-nghe-o-to, s-ky-thuat-co-khi, s-cat-got-kim-loai; lộ trình 5 ảnh chồng a24, a25, a26, a23, a28; khối kêu gọi a27. Đã bỏ banner "Chuẩn bị hồ sơ và tìm hiểu chính sách hỗ trợ".
+  - /hoat-dong: đầu trang c6; 3 thẻ ảnh hiện mô tả khi hover c7, a5, a12; thư viện đủ 33 ảnh, lọc theo 5 album; khối kêu gọi a22.
   - /huong-dan: đầu trang c4; hồ sơ a25; chính sách a11; khối kêu gọi a15.
   - /lien-he: đầu trang c3; ảnh bên a23, a13.
 - `public/assets/logo-light.png` là bản logo có chữ trắng, sinh từ logo.png (đổi màu phần chữ) để đặt trên nền tối.

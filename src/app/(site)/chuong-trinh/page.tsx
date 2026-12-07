@@ -92,7 +92,6 @@ export default function Program() {
             </div>
           </Reveal>)}
         </div>
-        <p className="major-note">Ảnh minh họa ngành nghề, nguồn Unsplash.</p>
       </div>
     </section>
 
@@ -110,7 +109,7 @@ export default function Program() {
           </ol>
         </div>
         <Reveal className="roadmap-stack" delay={0.15}>
-          {photoList('a24', 'a25', 'a26').map((item, i) => <figure key={item.id} className={`stack-photo stack-${i + 1}`}>
+          {photoList('a24', 'a25', 'a26', 'a23', 'a28').map((item, i) => <figure key={item.id} className={`stack-photo stack-${i + 1}`}>
             <Image src={item.src} alt={item.caption} width={item.width} height={item.height} sizes="(max-width: 900px) 70vw, 360px" />
           </figure>)}
         </Reveal>

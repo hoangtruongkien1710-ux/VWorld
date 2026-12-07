@@ -45,18 +45,18 @@ export default function Company() {
     </section>
 
     {/* Sứ mệnh – Tầm nhìn */}
-    <section className="section section-navy">
+    <section className="section mv-section">
       <div className="wrap">
         <div className="mv-grid">
           <Reveal as="article" className="mv-card">
             <span className="mv-icon"><Target aria-hidden="true" size={28} /></span>
-            <p className="eyebrow eyebrow-light"><span />Sứ mệnh</p>
+            <p className="eyebrow"><span />Sứ mệnh</p>
             <h2>Kết nối – Đào tạo – Phát triển</h2>
             <p>Chúng tôi đưa sinh viên đến gần hơn với môi trường doanh nghiệp, giúp người học nâng cao tay nghề và mở rộng cơ hội nghề nghiệp.</p>
           </Reveal>
           <Reveal as="article" className="mv-card" delay={0.1}>
             <span className="mv-icon"><Eye aria-hidden="true" size={28} /></span>
-            <p className="eyebrow eyebrow-light"><span />Tầm nhìn</p>
+            <p className="eyebrow"><span />Tầm nhìn</p>
             <h2>Hệ sinh thái Nhà trường – Doanh nghiệp – Sinh viên</h2>
             <p>V World Group hướng tới trở thành cầu nối uy tín giữa đào tạo và việc làm, góp phần phát triển nguồn nhân lực kỹ thuật chất lượng cao.</p>
           </Reveal>
@@ -75,9 +75,9 @@ export default function Company() {
       <div className="wrap">
         <SectionHead eyebrow="Vai trò kết nối" title="V World Group kết nối những ai?" center />
         <div className="audience-grid">
-          {audiences.map(({ title, text, photos }, i) => <Reveal as="article" className="audience-card" key={title} delay={i * 0.08}>
-            <AutoSlides photos={photos} className="audience-photo" label={`Ảnh: ${title}`} sizes="(max-width: 740px) 90vw, 380px" />
-            <div className="audience-body">
+          {audiences.map(({ title, text, photos }, i) => <Reveal as="article" className="image-box" key={title} delay={i * 0.08}>
+            <AutoSlides photos={photos} className="image-box-media" label={`Ảnh: ${title}`} sizes="(max-width: 740px) 90vw, 380px" />
+            <div className="image-box-body">
               <h3>{title}</h3>
               <p>{text}</p>
             </div>

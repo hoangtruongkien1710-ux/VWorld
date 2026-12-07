@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { AlbumGallery, type Album } from '../../../components/AlbumGallery'
 import { CtaBand, PageHero, SectionHead } from '../../../components/blocks'
-import { FlipCard } from '../../../components/FlipCard'
+import { RevealCard } from '../../../components/RevealCard'
 import { Reveal } from '../../../components/Reveal'
 import { albums, photo } from '../../../components/photos'
 
@@ -29,12 +29,10 @@ export default function Activities() {
 
     <section className="section section-tint">
       <div className="wrap">
-        <SectionHead eyebrow="Ba nhóm hoạt động" title="V World Group đã làm gì?" center>
-          Rê chuột hoặc chạm vào từng thẻ để xem mô tả hoạt động.
-        </SectionHead>
-        <div className="flip-grid">
+        <SectionHead eyebrow="Ba nhóm hoạt động" title="V World Group đã làm gì?" center />
+        <div className="reveal-grid">
           {themes.map(({ photo: item, title, text }, i) => <Reveal key={title} delay={i * 0.08}>
-            <FlipCard photo={item} title={title} text={text} sizes="(max-width: 960px) 90vw, 380px" />
+            <RevealCard photo={item} title={title} text={text} sizes="(max-width: 960px) 90vw, 380px" />
           </Reveal>)}
         </div>
       </div>

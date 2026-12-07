@@ -19,7 +19,7 @@ Next.js 15.4 App Router · TypeScript strict · Payload CMS 3.94.2 · PostgreSQL
   - `VWorldHome.tsx`: trang chủ (hero sáng có `AutoSlides` 3 ảnh, giới thiệu, hoạt động của công ty + thư viện, dải trường, vì sao, 5 bước, lộ trình, CTA).
   - `AutoSlides.tsx` (client): slide ảnh tự chạy dùng chung, 3 giây/ảnh, `effect` fade hoặc slide (hero trượt ngang), dừng khi rê chuột/focus. Vẫn tự chạy khi máy bật giảm chuyển động (chủ dự án yêu cầu) nhưng chỉ mờ dần.
   - `PhotoCarousel.tsx` (client): slide ảnh lớn có tiêu đề trên ảnh, mũi tên, chấm, vuốt, phím ←/→, lightbox (khối Hoạt động trang chủ).
-  - `FlipCard.tsx` (client): thẻ lật ảnh trang Hoạt động (hover, bấm, Enter/Space; reduced-motion thì hiện mờ).
+  - `RevealCard.tsx` (client): thẻ ảnh trang Hoạt động, hover/chạm/Enter thì mô tả trượt nhẹ từ dưới lên (reduced-motion chỉ hiện mờ).
   - `SiteHeader.tsx` (client): header dính, menu ☰, nút gọi nổi. `site.tsx`: menu, liên hệ, footer, PageIntro, Photo.
   - `photos.ts`: lấy ảnh theo id từ `album.json` (ảnh, kích thước, chú thích, id = tên tệp).
   - `PhotoGallery.tsx` (lưới so le + lightbox), `Reveal.tsx` (hiện dần khi cuộn), `SiteIcon.tsx` (ánh xạ Lucide).
@@ -60,7 +60,7 @@ npm run build
 ## Trạng thái (07/12/2026)
 - Đã xong: 6 route trả HTTP 200, build đạt, Payload admin chạy với collection tài khoản quản trị.
 - Giao diện mới phong cách A: **cả 6 trang** + header + footer đã làm lại (05/12/2026). Khối dùng chung cho trang con ở `blocks.tsx` (PageHero, CtaBand, FramedPhoto, SectionHead); `AlbumGallery.tsx` (lọc album), `ContactForm.tsx` (form soạn email, chưa có backend).
-- 07/12/2026: sửa theo file "Sửa giao diện Web.docx" hai đợt. Đợt 3: email group.vworld@gmail.com, hero trượt ngang, slide ảnh lớn thay lưới 6 ảnh, dải trường nền ảnh a15, chữ hero mobile một dòng. Đợt 2: màu `#0B45A8`, đầu trang con nền trắng, slide 3 giây, thẻ lật trang Hoạt động, ảnh minh họa Unsplash ở `public/assets/stock/` (khai báo trong album.json, khóa `stock`, id `s-...`). Đã commit cục bộ, **chưa push** 3 commit (chờ chủ dự án nhắn "push").
+- 07/12/2026: sửa theo file "Sửa giao diện Web.docx" hai đợt. Đợt 4: Giới thiệu dùng image box + khối sứ mệnh nền trắng, khoảng cách section gọn (`--section` 44–72px), lộ trình 5 ảnh xếp chồng, thẻ Hoạt động hiện mô tả từ dưới lên. Đợt 3: email group.vworld@gmail.com, hero trượt ngang, slide ảnh lớn thay lưới 6 ảnh, dải trường nền ảnh a15, chữ hero mobile một dòng. Đợt 2: màu `#0B45A8`, đầu trang con nền trắng, slide 3 giây, thẻ lật trang Hoạt động, ảnh minh họa Unsplash ở `public/assets/stock/` (khai báo trong album.json, khóa `stock`, id `s-...`). Đã commit cục bộ, **chưa push** 4 commit (chờ chủ dự án nhắn "push").
 - Bản xem thử: build ra `.next-preview` (`$env:NEXT_DIST_DIR='.next-preview'; npx next build`) rồi `next start --port 3200`, để không đụng `.next` của dev server khác.
 - `PhotoSlides.tsx`, `MovingPhotoBand.tsx` không còn dùng (chưa xóa được do quyền tệp của tài khoản Codex).
 - GitHub: https://github.com/hoangtruongkien1710-ux/VWorld (nhánh main).
