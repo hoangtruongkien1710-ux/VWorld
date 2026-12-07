@@ -94,3 +94,6 @@ Edge đã xác nhận sáu route HTTP 200 ở 390 px và 1440 px, không tràn n
 - Bỏ chú thích dưới ảnh "Tại trường" (a19).
 - Tiêu đề "Học tại trường, / rèn nghề tại doanh nghiệp" chia 2 dòng cố định (máy tính không ngắt giữa dòng; điện thoại tự xuống dòng).
 - Build đạt, 6 trang HTTP 200 tại http://127.0.0.1:3200. Commit cục bộ, chưa push.
+
+## Hiệu ứng thẻ Hoạt động mềm hơn (08/12/2026, Claude)
+- `RevealCard`: vào 0,8s / ra 0,5s, easing cubic-bezier(.22,.61,.36,1); khung mô tả mở bằng grid-template-rows; mô tả mờ dần + trượt 16px + hết nhòe 2px, trễ 0,12s sau tiêu đề; lớp phủ tối dần 0,75s; ảnh zoom 1,04 trong 1,1s. Giữ hiệu ứng cả khi máy bật giảm chuyển động (theo yêu cầu chủ dự án).

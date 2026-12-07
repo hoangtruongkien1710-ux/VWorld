@@ -445,21 +445,23 @@ main:focus { outline: none; }
 /* Thẻ ảnh hiện mô tả từ dưới lên (trang Hoạt động) */
 .reveal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
 .reveal-card { position: relative; isolation: isolate; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius-lg); box-shadow: var(--shadow); background: var(--navy-950); }
-.reveal-card img { object-fit: cover; transition: transform .8s var(--ease); }
-.reveal-card::after { content: ''; position: absolute; inset: 0; z-index: 0; background: linear-gradient(0deg, rgb(7 30 80 / .9) 0%, rgb(7 30 80 / .3) 40%, transparent 65%); transition: opacity .5s ease-out; }
-.reveal-card::before { content: ''; position: absolute; inset: 0; z-index: 0; background: linear-gradient(0deg, rgb(7 30 80 / .94) 0%, rgb(7 30 80 / .7) 55%, rgb(7 30 80 / .25) 100%); opacity: 0; transition: opacity .5s ease-out; }
+/* Hiệu ứng mềm: vào 0,8s, ra 0,5s; tiêu đề lên trước, mô tả trễ 0,12s; chỉ dùng transition nên rê chuột qua lại vẫn đảo chiều mượt.
+   Giữ cả khi máy bật giảm chuyển động (chủ dự án yêu cầu; chuyển động rất nhỏ). */
+.reveal-card { --rc-ease: cubic-bezier(.22, .61, .36, 1); }
+.reveal-card img { object-fit: cover; will-change: transform; transition: transform .6s var(--rc-ease) !important; }
+.reveal-card::after { content: ''; position: absolute; inset: 0; z-index: 0; background: linear-gradient(0deg, rgb(7 30 80 / .9) 0%, rgb(7 30 80 / .3) 40%, transparent 65%); }
+.reveal-card::before { content: ''; position: absolute; inset: 0; z-index: 0; background: linear-gradient(0deg, rgb(7 30 80 / .94) 0%, rgb(7 30 80 / .72) 55%, rgb(7 30 80 / .28) 100%); opacity: 0; transition: opacity .5s var(--rc-ease) !important; }
 .reveal-card-body { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 1.5rem 1.5rem 1.6rem; color: #fff; }
 .reveal-card-body h3 { margin: 0; color: #fff; font-size: 1.35rem; }
-.reveal-card-body h3::after { content: ''; display: block; width: 2.5rem; height: 3px; margin-top: .65rem; border-radius: 3px; background: var(--gold); }
-.reveal-card-text { max-height: 0; margin: 0; overflow: hidden; color: #eef3fa; line-height: 1.65; opacity: 0; transform: translateY(18px); transition: max-height .5s ease-out, opacity .45s ease-out, transform .5s ease-out, margin .5s ease-out; }
-.reveal-card[data-open='true'] .reveal-card-text, .reveal-card:focus-within .reveal-card-text { max-height: 14em; margin-top: .9rem; opacity: 1; transform: none; }
-.reveal-card[data-open='true']::before, .reveal-card:focus-within::before { opacity: 1; }
-.reveal-card[data-open='true'] img, .reveal-card:focus-within img { transform: scale(1.05); }
-@media (hover: hover) {
-  .reveal-card:hover .reveal-card-text { max-height: 14em; margin-top: .9rem; opacity: 1; transform: none; }
-  .reveal-card:hover::before { opacity: 1; }
-  .reveal-card:hover img { transform: scale(1.05); }
-}
+.reveal-card-body h3::after { content: ''; display: block; width: 2.5rem; height: 3px; margin-top: .65rem; border-radius: 3px; background: var(--gold); transform-origin: left; transition: width .5s var(--rc-ease) !important; }
+.reveal-card-desc { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s var(--rc-ease) !important; }
+.reveal-card-text { min-height: 0; margin: 0; overflow: hidden; color: #eef3fa; line-height: 1.65; opacity: 0; transform: translateY(16px); filter: blur(2px); will-change: transform, opacity;
+  transition: opacity .35s var(--rc-ease), transform .5s var(--rc-ease), filter .35s ease, padding .5s var(--rc-ease) !important; }
+:is(.reveal-card[data-open='true'], .reveal-card:focus-within) .reveal-card-desc { grid-template-rows: 1fr; transition: grid-template-rows .8s var(--rc-ease) !important; }
+:is(.reveal-card[data-open='true'], .reveal-card:focus-within) .reveal-card-text { padding-top: .9rem; opacity: 1; transform: none; filter: none; transition: opacity .8s var(--rc-ease) .12s, transform .9s var(--rc-ease) .12s, filter .7s ease .12s, padding .8s var(--rc-ease) !important; }
+:is(.reveal-card[data-open='true'], .reveal-card:focus-within)::before { opacity: 1; transition: opacity .75s var(--rc-ease) !important; }
+:is(.reveal-card[data-open='true'], .reveal-card:focus-within) img { transform: scale(1.04); transition: transform 1.1s var(--rc-ease) !important; }
+:is(.reveal-card[data-open='true'], .reveal-card:focus-within) .reveal-card-body h3::after { width: 3.5rem; transition: width .8s var(--rc-ease) !important; }
 .reveal-card-toggle { position: absolute; inset: 0; z-index: 2; padding: 0; border: 0; border-radius: inherit; background: transparent; cursor: pointer; }
 .reveal-card-toggle:focus-visible { outline: 3px solid var(--gold); outline-offset: -5px; }
 .theme-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
@@ -706,8 +708,6 @@ address { font-style: normal; }
   .auto-slides.is-slide .auto-slide, .auto-slides.is-slide .auto-slide[data-pos] { transform: none; opacity: 0; }
   .auto-slides.is-slide .auto-slide[data-pos='active'] { opacity: 1; }
   .hero-slides .auto-slide img, .hero-slides .auto-slide[data-active='true'] img { transform: none; transition: none; }
-  .reveal-card-text { transform: none !important; }
-  .reveal-card-text, .reveal-card::before { transition: opacity .4s linear !important; }
   .auto-slide { transition: opacity .6s linear !important; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -717,4 +717,12 @@ address { font-style: normal; }
   .marquee { mask-image: none; }
   .moving-track { animation: none; }
   .motion-toggle { display: none; }
+}
+
+@media (hover: hover) {
+  .reveal-card:hover .reveal-card-desc { grid-template-rows: 1fr; transition: grid-template-rows .8s var(--rc-ease) !important; }
+  .reveal-card:hover .reveal-card-text { padding-top: .9rem; opacity: 1; transform: none; filter: none; transition: opacity .8s var(--rc-ease) .12s, transform .9s var(--rc-ease) .12s, filter .7s ease .12s, padding .8s var(--rc-ease) !important; }
+  .reveal-card:hover::before { opacity: 1; transition: opacity .75s var(--rc-ease) !important; }
+  .reveal-card:hover img { transform: scale(1.04); transition: transform 1.1s var(--rc-ease) !important; }
+  .reveal-card:hover .reveal-card-body h3::after { width: 3.5rem; transition: width .8s var(--rc-ease) !important; }
 }
