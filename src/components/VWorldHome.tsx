@@ -4,19 +4,27 @@ import {
   ArrowRight, BadgeCheck, Building2, Bus, Car, ClipboardList, Cog, Factory, GraduationCap,
   HandCoins, Handshake, MapPin, MessagesSquare, Phone, School, Wallet, Wrench, Zap,
 } from 'lucide-react'
+import { HeroSlider } from './HeroSlider'
 import { PhotoGallery } from './PhotoGallery'
 import { Reveal } from './Reveal'
 import { photo, photoList } from './photos'
 import { email, phone, phoneDisplay } from './site'
 
-const hero = photo('a21')
+const heroSlides = photoList('a21', 'a16', 'a10')
 const aboutMain = photo('a4')
-const aboutSide = photo('c26')
-const timelinePhoto = photo('a18')
+const aboutSide = photo('a9')
+const timelinePhoto = photo('a19')
 const ctaPhoto = photo('a14')
-const gallery = photoList('c1', 'a16', 'a7', 'a12', 'c5', 'a20', 'a26', 'a3', 'c7')
+const gallery = photoList('c5', 'a12', 'a20', 'a26', 'a3', 'c7')
 
-const headline = ['Kết', 'nối', 'đào', 'tạo', 'với', 'doanh', 'nghiệp']
+const activities = [
+  { icon: MessagesSquare, title: 'Tư vấn hướng nghiệp tại trường THPT', photo: photo('c1'),
+    text: 'Giới thiệu chương trình Sinh viên và Doanh nghiệp tới học sinh khối THPT, như Chương trình tư vấn, hướng nghiệp năm 2026 tại Trường THPT Giáp Hải, Bắc Ninh.' },
+  { icon: Handshake, title: 'Hợp tác với nhà trường', photo: photo('c26'),
+    text: 'Làm việc với các trường cao đẳng, đại học, trong đó có Trường Cao đẳng GTVT Trung ương II, về đào tạo và tiếp nhận sinh viên thực hành.' },
+  { icon: GraduationCap, title: 'Đồng hành cùng sinh viên', photo: photo('a18'),
+    text: 'Có mặt tại lễ chào mừng tân sinh viên K14 Trường CĐ Bách khoa Việt Nam, tân sinh viên ĐCN K26 Trường CĐ Viglacera và cùng sinh viên Trường CĐ Công nghệ Hà Nội.' },
+]
 
 const linkedSchools = [
   'Trường Cao đẳng nghề số 1 – Bộ Quốc phòng',
@@ -65,43 +73,14 @@ export default function VWorldHome() {
   return <>
     {/* HERO */}
     <section className="home-hero" aria-labelledby="hero-title">
-      <div className="home-hero-media" aria-hidden="true">
-        <Image src={hero.src} alt="" fill priority sizes="100vw" />
-      </div>
+      <HeroSlider photos={heroSlides} />
       <div className="wrap home-hero-content">
-        <p className="eyebrow eyebrow-light"><span />Chương trình Sinh viên và Doanh nghiệp</p>
-        <h1 id="hero-title" className="hero-title" aria-label={headline.join(' ')}>
-          {headline.map((word, i) => <span key={i} aria-hidden="true" style={{ animationDelay: `${0.15 + i * 0.07}s` }}>{word} </span>)}
-        </h1>
-        <p className="hero-lead">Học chuyên môn tại trường cao đẳng, rèn tay nghề tại nhà máy và tiếp cận công việc sau khi tốt nghiệp. Dành cho người trẻ từ 18 đến 27 tuổi.</p>
+        <p className="eyebrow"><span />Chương trình Sinh viên và Doanh nghiệp</p>
+        <h1 id="hero-title" className="hero-title">Công ty Cổ phần <span>V-World Group</span></h1>
+        <p className="hero-lead">Kết nối sinh viên cao đẳng với doanh nghiệp sản xuất: học chuyên môn tại trường, rèn tay nghề tại nhà máy và tiếp cận công việc sau khi tốt nghiệp.</p>
         <div className="actions">
-          <Link className="btn btn-gold btn-lg" href="/lien-he">Nhận tư vấn<ArrowRight aria-hidden="true" size={20} /></Link>
-          <Link className="btn btn-ghost btn-lg" href="/chuong-trinh">Khám phá chương trình</Link>
-        </div>
-        <ul className="hero-facts">
-          <li><strong>18–27</strong><span>độ tuổi tham gia</span></li>
-          <li><strong>3 năm</strong><span>lộ trình đào tạo kép</span></li>
-          <li><strong>4 ngành</strong><span>kỹ thuật trọng điểm</span></li>
-        </ul>
-      </div>
-      <p className="hero-credit">{hero.caption}</p>
-    </section>
-
-    {/* TRƯỜNG */}
-    <section className="schools-band" aria-label="Mạng lưới trường">
-      <div className="wrap schools-inner">
-        <div className="schools-group">
-          <p className="schools-label">Trường liên kết theo đề án</p>
-          <ul>{linkedSchools.map(name => <li key={name}><BadgeCheck aria-hidden="true" size={18} />{name}</li>)}</ul>
-        </div>
-        <div className="schools-group schools-marquee-wrap">
-          <p className="schools-label">Trường đã cùng tổ chức hoạt động</p>
-          <div className="marquee">
-            <ul className="marquee-track">
-              {[...activitySchools, ...activitySchools].map((name, i) =>
-                <li key={i} aria-hidden={i >= activitySchools.length ? true : undefined}><School aria-hidden="true" size={18} />{name}</li>)}
-            </ul>
-          </div>
+          <Link className="btn btn-lg" href="/chuong-trinh">Khám phá chương trình<ArrowRight aria-hidden="true" size={20} /></Link>
+          <Link className="btn btn-outline-blue btn-lg" href="/lien-he">Nhận tư vấn</Link>
         </div>
       </div>
     </section>
@@ -120,8 +99,9 @@ export default function VWorldHome() {
           <div className="about-badge"><Handshake aria-hidden="true" size={22} /><span>Nhà trường<br />Doanh nghiệp<br />Sinh viên</span></div>
         </Reveal>
         <Reveal delay={0.1}>
-          <p className="eyebrow"><span />Về V World Group</p>
-          <h2>Cầu nối giữa <em>đào tạo</em> và <em>việc làm</em></h2>
+          <p className="eyebrow"><span />Về chúng tôi</p>
+          <h2 className="company-name">V-World Group</h2>
+          <p className="company-tagline">Cầu nối giữa <em>đào tạo</em> và <em>việc làm</em></p>
           <p className="lead">Từ Bắc Ninh, V World Group cùng các trường nghề và doanh nghiệp tiếp nhận xây dựng lộ trình để người trẻ học chuyên môn tại trường, rèn tay nghề tại nhà máy và tiếp cận công việc sau khi tốt nghiệp.</p>
           <div className="mission">
             <p><strong>Sứ mệnh</strong>Kết nối – Đào tạo – Phát triển. Đưa sinh viên đến gần hơn với môi trường doanh nghiệp.</p>
@@ -129,6 +109,52 @@ export default function VWorldHome() {
           </div>
           <Link className="link-arrow" href="/gioi-thieu">Tìm hiểu về công ty<ArrowRight aria-hidden="true" size={18} /></Link>
         </Reveal>
+      </div>
+    </section>
+
+    {/* HOẠT ĐỘNG CỦA CÔNG TY */}
+    <section className="section section-tint">
+      <div className="wrap">
+        <Reveal className="section-head split-head">
+          <div>
+            <p className="eyebrow"><span />Hoạt động của công ty</p>
+            <h2>Có mặt cùng học sinh, nhà trường và sinh viên</h2>
+          </div>
+          <Link className="link-arrow" href="/hoat-dong">Xem toàn bộ thư viện<ArrowRight aria-hidden="true" size={18} /></Link>
+        </Reveal>
+        <div className="activity-cards">
+          {activities.map(({ icon: Icon, title, text, photo: item }, i) => <Reveal as="article" className="activity-card" key={title} delay={i * 0.08}>
+            <figure>
+              <Image src={item.src} alt={item.caption} width={item.width} height={item.height} sizes="(max-width: 900px) 90vw, 380px" />
+              <figcaption>{item.caption}</figcaption>
+            </figure>
+            <div className="activity-body">
+              <span className="reason-icon"><Icon aria-hidden="true" size={24} /></span>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          </Reveal>)}
+        </div>
+        <Reveal className="activity-gallery"><PhotoGallery photos={gallery} /></Reveal>
+      </div>
+    </section>
+
+    {/* TRƯỜNG */}
+    <section className="schools-band" aria-label="Mạng lưới trường">
+      <div className="wrap schools-inner">
+        <div className="schools-group">
+          <p className="schools-label">Trường liên kết theo đề án</p>
+          <ul>{linkedSchools.map(name => <li key={name}><BadgeCheck aria-hidden="true" size={18} />{name}</li>)}</ul>
+        </div>
+        <div className="schools-group schools-marquee-wrap">
+          <p className="schools-label">Trường đã cùng tổ chức hoạt động</p>
+          <div className="marquee">
+            <ul className="marquee-track">
+              {[...activitySchools, ...activitySchools].map((name, i) =>
+                <li key={i} aria-hidden={i >= activitySchools.length ? true : undefined}><School aria-hidden="true" size={18} />{name}</li>)}
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -198,20 +224,6 @@ export default function VWorldHome() {
             <figcaption>{timelinePhoto.caption}</figcaption>
           </figure>
         </Reveal>
-      </div>
-    </section>
-
-    {/* HOẠT ĐỘNG */}
-    <section className="section section-tint">
-      <div className="wrap">
-        <Reveal className="section-head split-head">
-          <div>
-            <p className="eyebrow"><span />Hoạt động thực tế</p>
-            <h2>Hình ảnh thật từ các trường và sinh viên</h2>
-          </div>
-          <Link className="link-arrow" href="/hoat-dong">Xem toàn bộ thư viện<ArrowRight aria-hidden="true" size={18} /></Link>
-        </Reveal>
-        <Reveal><PhotoGallery photos={gallery} /></Reveal>
       </div>
     </section>
 

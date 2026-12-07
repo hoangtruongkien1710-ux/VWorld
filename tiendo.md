@@ -51,3 +51,11 @@ Edge đã xác nhận sáu route HTTP 200 ở 390 px và 1440 px, không tràn n
 - /lien-he: form chọn Tư vấn/Hợp tác, bấm gửi mở ứng dụng email với nội dung soạn sẵn (chưa có backend, không lưu dữ liệu), thẻ liên hệ, 2 ảnh, bản đồ Google lớn.
 - Kiểm tra: typecheck đạt, build đạt, 6 trang HTTP 200 ở http://127.0.0.1:3200, không tràn ngang ở 390px, bộ lọc album hoạt động. Không chụp ảnh kiểm tra.
 - Còn trống: mã số thuế, Zalo, Facebook, logo trường, lời nhận xét thật, ảnh tại nhà máy, backend nhận form liên hệ.
+
+## Sửa giao diện theo file "Sửa giao diện Web.docx" (07/12/2026, Claude)
+- Màu chủ đạo toàn site đổi từ navy sang `#0120FA` qua token trong `:root` của `vworld.css` (header, footer, khối nền đậm, nút, icon, dòng thời gian, mọi trang con). Màu cứng rgb navy cũ đã đổi theo tông mới; tiêu đề dùng `--ink`.
+- Hero trang chủ: nền sáng, `HeroSlider` 3 ảnh (a21, a16, a10) chuyển mờ 6 giây, lớp phủ trắng, chữ tối; chú thích ảnh, chấm chuyển, nút tạm dừng; không tự chạy khi `prefers-reduced-motion`. Header trang chủ dùng logo màu và chữ tối khi ở trên hero (`.hero-light`).
+- Tiêu đề hero: "Công ty Cổ phần V-World Group" (thay "kết nối đào tạo với doanh nghiệp"); bỏ dải "18–27 / 3 năm / 4 ngành"; giữ eyebrow, 1 đoạn mô tả, 2 nút.
+- Khối Giới thiệu: tên "V-World Group" cỡ lớn màu xanh, dòng phụ "Cầu nối giữa đào tạo và việc làm".
+- Khối mới "Hoạt động của công ty" ngay sau Giới thiệu: 3 thẻ ảnh thật (c1, c26, a18) + thư viện 6 ảnh có lightbox; dải trường chuyển xuống sau khối này.
+- Kiểm tra: typecheck đạt, build `.next-preview` đạt, 6 trang HTTP 200 tại http://127.0.0.1:3200. Không chụp ảnh kiểm tra. Commit cục bộ, chưa push.

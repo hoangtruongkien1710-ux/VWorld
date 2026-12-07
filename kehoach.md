@@ -38,7 +38,7 @@ Nền dự án là Next.js App Router, TypeScript strict, Payload CMS và Postgr
 - /huong-dan trình bày hồ sơ và chính sách hỗ trợ.
 - /lien-he cung cấp kênh gọi và email cho tư vấn hoặc hợp tác.
 
-Dùng màu xanh nước biển theo logo, nền trắng và xanh nhạt, thanh điều hướng và chân trang nhất quán trên toàn bộ website.
+Dùng màu chủ đạo xanh `#0120FA` (chốt 07/12/2026), nền trắng và xanh nhạt, thanh điều hướng và chân trang nhất quán trên toàn bộ website.
 
 ## Nguồn ảnh và quy ước thay ảnh
 
@@ -54,7 +54,7 @@ Nguồn ảnh hoạt động nằm trong thư mục `../V World Group/` do chủ
 
 - 33 ảnh album được chuyển sang WebP ở `public/assets/album/`, giữ nguyên tên tệp trước phần mở rộng. Ảnh được xoay đúng theo EXIF và giới hạn cạnh dài ở 1280 px. Bản gốc nằm trong thư mục tư liệu.
 - `src/components/album.json` lưu đường dẫn web, kích thước và chú thích theo album. Khi thêm ảnh, cập nhật tệp này và dùng chú thích dựa trên tư liệu đã xác nhận. Ảnh trong album sinh viên là ảnh hoạt động theo trường ghi trên thư mục, còn danh sách trường liên kết của chương trình lấy theo đề án Word.
-- Trang chủ (bản phong cách A, 04/12/2026) chọn ảnh theo id trong `src/components/VWorldHome.tsx`, không ảnh nào lặp lại: hero a21; khối giới thiệu a4 và c26; lộ trình a18; thư viện c1, a16, a7, a12, c5, a20, a26, a3, c7; nền khối kêu gọi a14.
+- Trang chủ (sửa 07/12/2026) chọn ảnh theo id trong `src/components/VWorldHome.tsx`, không ảnh nào lặp lại: slider hero a21, a16, a10; khối giới thiệu a4 và a9; khối Hoạt động của công ty c1 (tư vấn THPT Giáp Hải), c26 (hợp tác CĐ GTVT Trung ương II), a18 (tân sinh viên K14 CĐ Bách khoa Việt Nam); thư viện c5, a12, a20, a26, a3, c7; lộ trình a19; nền khối kêu gọi a14.
 - Chú thích đã ghi rõ theo chữ đọc được trên băng rôn: c1 (Chương trình tư vấn, hướng nghiệp học sinh THPT năm 2026, Trường THPT Giáp Hải, Bắc Ninh, 22/01/2026), c26 (Trường Cao đẳng GTVT Trung ương II), a18 (Chào mừng tân sinh viên K14, CĐ Bách khoa Việt Nam), a11/a12/a13 (Chào mừng tân sinh viên cao đẳng ĐCN K26, CĐ Viglacera).
 - Trang con (05/12/2026), mỗi trang không lặp ảnh:
   - /gioi-thieu: đầu trang a6; giới thiệu a5; ba nhóm đối tượng a10, a29, a9; khối kêu gọi a28.

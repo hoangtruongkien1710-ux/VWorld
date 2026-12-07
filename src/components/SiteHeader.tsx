@@ -9,8 +9,10 @@ import { email, navigation, phone, phoneDisplay } from './site'
 
 export function SiteHeader() {
   const pathname = usePathname()
-  // Mọi trang của website đều mở đầu bằng ảnh nền tối (hero / PageHero).
+  // Mọi trang của website đều mở đầu bằng ảnh nền (hero / PageHero), header nằm đè lên.
   const overHero = true
+  // Trang chủ có hero nền sáng (lớp phủ trắng) nên header dùng chữ tối.
+  const lightHero = pathname === '/'
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
 
@@ -36,7 +38,7 @@ export function SiteHeader() {
 
   return <>
     <a className="skip" href="#main">Đến nội dung chính</a>
-    <header className={`site-header${transparent ? ' is-transparent' : ' is-solid'}${overHero ? ' over-hero' : ''}`}>
+    <header className={`site-header${transparent ? ' is-transparent' : ' is-solid'}${overHero ? ' over-hero' : ''}${lightHero ? ' hero-light' : ''}`}>
       <div className="topbar">
         <div className="wrap topbar-inner">
           <span>Chương trình Sinh viên và Doanh nghiệp · Bắc Ninh</span>

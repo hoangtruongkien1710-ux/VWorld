@@ -16,7 +16,8 @@ Next.js 15.4 App Router · TypeScript strict · Payload CMS 3.94.2 · PostgreSQL
 - `src/app/(site)/`: website. `page.tsx` là trang chủ, các route `gioi-thieu`, `chuong-trinh`, `hoat-dong`, `huong-dan`, `lien-he`, `layout.tsx` dùng chung.
 - `src/app/(payload)/`: Payload admin (`/admin`) và API (`/api`). Không sửa tay `importMap.js`.
 - `src/components/`:
-  - `VWorldHome.tsx`: trang chủ (hero, dải trường, giới thiệu, vì sao, 5 bước, lộ trình, thư viện, CTA).
+  - `VWorldHome.tsx`: trang chủ (hero sáng có `HeroSlider` 3 ảnh, giới thiệu, hoạt động của công ty + thư viện, dải trường, vì sao, 5 bước, lộ trình, CTA).
+  - `HeroSlider.tsx` (client): slider ảnh nền hero, chấm chuyển, nút tạm dừng, tôn trọng reduced-motion.
   - `SiteHeader.tsx` (client): header dính, menu ☰, nút gọi nổi. `site.tsx`: menu, liên hệ, footer, PageIntro, Photo.
   - `photos.ts`: lấy ảnh theo id từ `album.json` (ảnh, kích thước, chú thích, id = tên tệp).
   - `PhotoGallery.tsx` (lưới so le + lightbox), `Reveal.tsx` (hiện dần khi cuộn), `SiteIcon.tsx` (ánh xạ Lucide).
@@ -41,7 +42,7 @@ npm run build
 - Nội dung, tên trường và ngành lấy theo bản Word. **Không** đưa vào khoản tiền gia đình phải nộp. Không tự thêm thành tích, số liệu hay cam kết tuyển dụng.
 - Trường liên kết lấy theo đề án Word. Tên trường ghi trên thư mục ảnh chỉ dùng để chú thích ảnh.
 - Liên hệ tạm thời: 0355584522 · hoangtruongkien1710@gmail.com.
-- **Tiêu chuẩn giao diện bắt buộc** (chi tiết trong `kinhnghiem.md`): phong cách A, navy `#0a2547` + xanh logo `#1f5fae` + vàng ấm `#e8a838` cho nút chính; dùng biến trong `:root` của `vworld.css`; font Be Vietnam Pro (next/font); icon `lucide-react`; mỗi trang ≥ 3 kiểu khối và ≥ 3 ảnh khác nhau, không lặp ảnh; không cắt ảnh tập thể; chú thích ảnh ghi rõ trường/sự kiện nếu biết chắc; thư viện ảnh dùng `PhotoGallery` (lightbox); menu ☰ dưới 960px; hiệu ứng qua `Reveal`, tắt khi `prefers-reduced-motion`.
+- **Tiêu chuẩn giao diện bắt buộc** (chi tiết trong `kinhnghiem.md`): phong cách A, màu chủ đạo xanh `#0120FA` (không dùng navy/tím than) + vàng `#ffc23d` cho nút chính + chữ `#0b1233`; dùng biến trong `:root` của `vworld.css`; font Be Vietnam Pro (next/font); icon `lucide-react`; mỗi trang ≥ 3 kiểu khối và ≥ 3 ảnh khác nhau, không lặp ảnh; không cắt ảnh tập thể; chú thích ảnh ghi rõ trường/sự kiện nếu biết chắc; thư viện ảnh dùng `PhotoGallery` (lightbox); menu ☰ dưới 960px; hiệu ứng qua `Reveal`, tắt khi `prefers-reduced-motion`.
 - Ảnh lấy theo tên tệp bằng `photo('a21')` trong `src/components/photos.ts`, không chọn theo vị trí mảng.
 - Không đặt class `.light`, `.blue`, `.grid` cho thành phần mới (là class cũ của trang con, dễ đụng).
 - Thay ảnh thì đồng thời: chuyển sang WebP, cạnh dài tối đa 1280px, xoay theo EXIF, cập nhật `album.json` và bảng nguồn ảnh trong `kehoach.md`.
@@ -54,9 +55,10 @@ npm run build
 - Đọc file này trước. Chỉ mở `kehoach.md`/`tiendo.md` khi cần chi tiết.
 - Không đọc `node_modules/`, `.next/`, ảnh, `package-lock.json`. Tìm bằng grep thay vì đọc cả file lớn.
 
-## Trạng thái (04/12/2026)
+## Trạng thái (07/12/2026)
 - Đã xong: 6 route trả HTTP 200, build đạt, Payload admin chạy với collection tài khoản quản trị.
 - Giao diện mới phong cách A: **cả 6 trang** + header + footer đã làm lại (05/12/2026). Khối dùng chung cho trang con ở `blocks.tsx` (PageHero, CtaBand, FramedPhoto, SectionHead); `AlbumGallery.tsx` (lọc album), `ContactForm.tsx` (form soạn email, chưa có backend).
+- 07/12/2026: sửa theo file "Sửa giao diện Web.docx" (màu #0120FA toàn site, hero sáng có slider, khối Hoạt động sau Giới thiệu, tên công ty lớn). Đã commit cục bộ, **chưa push** (chờ chủ dự án duyệt).
 - Bản xem thử: build ra `.next-preview` (`$env:NEXT_DIST_DIR='.next-preview'; npx next build`) rồi `next start --port 3200`, để không đụng `.next` của dev server khác.
 - `PhotoSlides.tsx`, `MovingPhotoBand.tsx` không còn dùng (chưa xóa được do quyền tệp của tài khoản Codex).
 - GitHub: https://github.com/hoangtruongkien1710-ux/VWorld (nhánh main).
