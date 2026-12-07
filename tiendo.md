@@ -88,3 +88,9 @@ Edge đã xác nhận sáu route HTTP 200 ở 390 px và 1440 px, không tràn n
 
 ## Đổi số điện thoại (08/12/2026, Claude)
 - Số liên hệ đổi thành 0972669883 (hiển thị 0972 669 883) trong `site.tsx`: thanh trên cùng, nút gọi nổi, menu điện thoại, chân trang, khối kêu gọi, trang Liên hệ. Build đạt, 6 trang HTTP 200.
+
+## Sửa trang Chương trình đợt 5 (08/12/2026, Claude)
+- "Tại doanh nghiệp" dùng ảnh chủ dự án gửi (`public/assets/anh-nha-may.webp`, album.json id `anh-nha-may`), không chú thích, alt trung tính; khung 4:3 giữ đủ người. Ảnh có watermark Báo Lao Động và logo Jabil trên áo: cần chủ dự án xác nhận quyền sử dụng.
+- Bỏ chú thích dưới ảnh "Tại trường" (a19).
+- Tiêu đề "Học tại trường, / rèn nghề tại doanh nghiệp" chia 2 dòng cố định (máy tính không ngắt giữa dòng; điện thoại tự xuống dòng).
+- Build đạt, 6 trang HTTP 200 tại http://127.0.0.1:3200. Commit cục bộ, chưa push.

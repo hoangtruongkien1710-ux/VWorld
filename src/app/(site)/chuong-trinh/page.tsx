@@ -50,12 +50,12 @@ export default function Program() {
     {/* Mô hình đào tạo kép */}
     <section className="section">
       <div className="wrap">
-        <SectionHead eyebrow="Mô hình đào tạo kép" title="Học tại trường, rèn nghề tại doanh nghiệp" center>
+        <SectionHead eyebrow="Mô hình đào tạo kép" title={<span className="title-lines"><span>Học tại trường,</span> <span>rèn nghề tại doanh nghiệp</span></span>} center>
           Mô hình đào tạo kép kết hợp hai địa điểm học tập để người học vừa có nền tảng chuyên môn vừa quen với công việc thực tế.
         </SectionHead>
         <div className="dual">
           <Reveal as="article" className="dual-card">
-            <FramedPhoto photo={photo('a19')} sizes="(max-width: 900px) 90vw, 560px" />
+            <FramedPhoto photo={photo('a19')} sizes="(max-width: 900px) 90vw, 560px" caption={false} />
             <div className="dual-body">
               <span className="dual-icon"><BookOpen aria-hidden="true" size={24} /></span>
               <h3>Tại trường</h3>
@@ -64,7 +64,7 @@ export default function Program() {
           </Reveal>
           <div className="dual-plus" aria-hidden="true">+</div>
           <Reveal as="article" className="dual-card" delay={0.1}>
-            <FramedPhoto photo={photo('s-nha-may')} className="dual-stock" sizes="(max-width: 900px) 90vw, 560px" />
+            <FramedPhoto photo={photo('anh-nha-may')} className="dual-stock" sizes="(max-width: 900px) 90vw, 560px" caption={false} />
             <div className="dual-body">
               <span className="dual-icon gold"><Factory aria-hidden="true" size={24} /></span>
               <h3>Tại doanh nghiệp</h3>

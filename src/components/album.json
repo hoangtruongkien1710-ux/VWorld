@@ -242,6 +242,13 @@
   ],
   "stock": [
     {
+      "src": "/assets/anh-nha-may.webp",
+      "width": 998,
+      "height": 561,
+      "caption": "Kỹ sư trao đổi công việc trong xưởng sản xuất điện tử",
+      "id": "anh-nha-may"
+    },
+    {
       "src": "/assets/stock/nha-may.webp",
       "width": 1067,
       "height": 1600,
