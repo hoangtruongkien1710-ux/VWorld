@@ -97,3 +97,6 @@ Edge đã xác nhận sáu route HTTP 200 ở 390 px và 1440 px, không tràn n
 
 ## Hiệu ứng thẻ Hoạt động mềm hơn (08/12/2026, Claude)
 - `RevealCard`: vào 0,8s / ra 0,5s, easing cubic-bezier(.22,.61,.36,1); khung mô tả mở bằng grid-template-rows; mô tả mờ dần + trượt 16px + hết nhòe 2px, trễ 0,12s sau tiêu đề; lớp phủ tối dần 0,75s; ảnh zoom 1,04 trong 1,1s. Giữ hiệu ứng cả khi máy bật giảm chuyển động (theo yêu cầu chủ dự án).
+
+## Header điện thoại (08/12/2026, Claude)
+- Dưới 960px: lưới 3 cột, nút menu ☰ bên trái (46×46px), logo giữa, cột phải trống (nút gọi nổi vẫn ở góc dưới). Đo DOM: tâm logo trùng tâm màn hình ở 360px và 414px, không tràn ngang; menu mở/đóng và Esc vẫn hoạt động. Máy tính giữ nguyên.
