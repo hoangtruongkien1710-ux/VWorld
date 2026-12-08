@@ -116,7 +116,7 @@ export function mailBody(purpose: Purpose, values: FormValues) {
 export const mailSubject = (purpose: Purpose, name: string) =>
   purpose === 'hop-tac' ? `[Website] Trao đổi hợp tác - ${name}` : `[Website] Đăng ký tư vấn - ${name}`
 
-/** (Dùng sau, khi kích hoạt gửi form) Dữ liệu gửi sang Google Apps Script (docs/google-sheet/Code.gs). Khóa phải khớp FIELDS trong Code.gs. */
+/** Dữ liệu gửi sang Google Apps Script (docs/google-sheet/Code.gs). Khóa phải khớp FIELDS trong Code.gs. */
 export function sheetPayload(values: FormValues, page: string) {
   return {
     hoTen: values.name,

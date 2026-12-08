@@ -21,24 +21,32 @@ const FAILED = `Chưa gửi được đăng ký, bạn vui lòng thử lại sau
 type SendResult = { status: 'sent' | 'inactive' | 'error'; errors?: FormErrors; message?: string }
 
 /**
- * Gửi đăng ký đi. HIỆN CHƯA KÍCH HOẠT (chủ dự án ưu tiên xong giao diện trước, 08/12/2026):
- * không gửi dữ liệu đi đâu, chỉ trả 'inactive' để form báo thật "đang được kích hoạt".
- * Sau này cắm route máy chủ (dự kiến POST /dang-ky/gui → Google Apps Script → Google Sheet, xem
- * docs/google-sheet/ và bản route mẫu trong commit e79b80b) bằng cách thay thân hàm này, ví dụ:
- *   const response = await fetch('/dang-ky/gui', { method: 'POST', headers: { 'Content-Type': 'application/json' },
- *     body: JSON.stringify({ ...input, trang: window.location.pathname }) })
- *   → 'sent' khi { ok: true }, trả `errors` khi máy chủ báo lỗi từng ô, 'error' khi lỗi mạng.
+ * Gửi đăng ký tới route máy chủ POST /dang-ky/gui, route chuyển tiếp sang Google Apps Script để ghi vào
+ * Google Sheet (docs/google-sheet/). Máy chủ chưa đặt GOOGLE_SCRIPT_URL thì trả 503 'not-configured',
+ * form báo thật "đang được kích hoạt". Không mailto, không email, không ghi log dữ liệu cá nhân.
  */
 async function sendRegistration(input: Record<string, unknown>): Promise<SendResult> {
-  void input
-  return { status: 'inactive' }
+  try {
+    const response = await fetch('/dang-ky/gui', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...input, trang: window.location.pathname }),
+    })
+    const result = await response.json().catch(() => ({})) as { ok?: boolean; errors?: FormErrors; error?: string; reason?: string }
+    if (response.ok && result.ok) return { status: 'sent' }
+    if (result.errors) return { status: 'error', errors: result.errors }
+    if (result.reason === 'not-configured') return { status: 'inactive' }
+    return { status: 'error', message: result.error }
+  } catch {
+    return { status: 'error' }
+  }
 }
 
 /**
  * Form Liên hệ: đăng ký tham gia chương trình hoặc trao đổi hợp tác.
  * Kiểm tra dữ liệu ngay trên trình duyệt (lỗi tiếng Việt cạnh từng ô, focus ô lỗi đầu tiên).
- * Đăng ký tham gia: sau khi hợp lệ gọi `sendRegistration` (hiện chưa kích hoạt, không gửi dữ liệu, không mailto,
- *   không ghi log) và báo thật "Chức năng gửi đăng ký đang được kích hoạt…" kèm nút gọi điện.
+ * Đăng ký tham gia: sau khi hợp lệ gọi `sendRegistration` (→ /dang-ky/gui → Apps Script → Google Sheet).
+ *   Thành công: "Đã gửi đăng ký, Công ty sẽ liên hệ với bạn sớm". Lỗi: thông báo kèm nút gọi điện.
  * Hợp tác: mở ứng dụng email của người dùng với nội dung soạn sẵn (mailto) như trước.
  */
 export function ContactForm({ initialPurpose = 'tu-van' }: { initialPurpose?: Purpose }) {

@@ -79,13 +79,16 @@ Sau khi bật:
 
 Trên máy dev, nếu không đặt `SITE_INDEXING` thì website luôn ở chế độ `noindex`.
 
-## Form đăng ký (chưa kích hoạt gửi)
-- Hiện form "Đăng ký tham gia" ở `/lien-he` chỉ có giao diện và kiểm tra dữ liệu. Bấm gửi thì form báo "Chức năng gửi đăng ký đang được kích hoạt, vui lòng gọi 0972 669 883 để được tư vấn". Form không gửi dữ liệu đi đâu và không dùng email/SMTP.
-- Kế hoạch (làm sau, khi chủ dự án yêu cầu):
-  - Thêm route `POST /dang-ky/gui`, đặt ngoài `/api` và `/admin` vì Nginx chặn hai đường dẫn đó. Không cần sửa Nginx: khối `location /` đã chuyển tiếp `X-Real-IP`.
-  - Route gửi tiếp sang Google Apps Script, Apps Script ghi vào Google Sheet. Mã và hướng dẫn ở `docs/google-sheet/`.
-  - Khi đó thêm `GOOGLE_SCRIPT_URL` (và `GOOGLE_SCRIPT_SECRET` nếu dùng) vào `/home/vworld/config/app.env`, rồi chạy `systemctl restart vworld`.
-- Phần "Hợp tác" của form vẫn mở ứng dụng email (mailto).
+## Form đăng ký → Google Sheet
+- Form "Đăng ký tham gia" ở `/lien-he` gửi tới `POST /dang-ky/gui`. Máy chủ chuyển dữ liệu sang Google Apps Script, Apps Script ghi vào Google Sheet của công ty. Website không gửi email, không lưu dữ liệu.
+- `/dang-ky/gui` nằm ngoài `/api` và `/admin`, nên Nginx không chặn và không cần sửa Nginx. Khối `location /` đã chuyển tiếp `X-Real-IP`, dùng để giới hạn 5 lần/giờ theo IP.
+- **Khi cập nhật VPS lần tới:**
+  1. Thêm `GOOGLE_SCRIPT_URL=<link /exec chủ dự án gửi>` vào `/home/vworld/config/app.env`. Không ghi link vào Git.
+  2. Chạy `vworld-deploy` (hoặc `systemctl restart vworld` nếu code đã mới).
+  3. Thử gửi một đăng ký, rồi xóa dòng thử trong Sheet.
+- Chưa đặt biến thì form báo "Chức năng gửi đăng ký đang được kích hoạt, vui lòng gọi 0972 669 883".
+- Lỗi chỉ ghi mã lỗi vào `journalctl -u vworld`, không ghi dữ liệu người đăng ký. Hướng dẫn Apps Script ở `docs/google-sheet/README.md`.
+- Phần "Hợp tác" vẫn mở ứng dụng email (mailto).
 
 ## Sao lưu và khôi phục
 Sao lưu thủ công:

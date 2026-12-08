@@ -1,8 +1,8 @@
 # Lưu form đăng ký vào Google Sheet
 
-> **Trạng thái 08/12/2026: CHƯA kích hoạt.** Chủ dự án ưu tiên hoàn thiện giao diện trước. Form hiện chỉ kiểm tra dữ liệu và báo "đang được kích hoạt"; website chưa có route `/dang-ky/gui` (bản mẫu ở commit e79b80b). Tài liệu này dành cho bước sau.
+> **Trạng thái 08/12/2026:** đã bật trên máy dev (link trong `.env.local`, không commit). Trên VPS chưa đặt `GOOGLE_SCRIPT_URL`; sẽ đặt khi cập nhật VPS.
 
-Kế hoạch: form "Đăng ký tham gia" trên trang `/lien-he` lưu vào Google Sheet của công ty, không gửi email.
+form "Đăng ký tham gia" trên trang `/lien-he` lưu vào Google Sheet của công ty, không gửi email.
 
 Luồng: trình duyệt → `POST /dang-ky/gui` (máy chủ website) → Google Apps Script (ứng dụng web, mã ở `Code.gs` cùng thư mục) → trang tính "Đăng ký".
 

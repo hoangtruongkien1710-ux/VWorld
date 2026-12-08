@@ -239,3 +239,9 @@ Edge đã xác nhận sáu route HTTP 200 ở 390 px và 1440 px, không tràn n
   - Form đăng ký chỉ còn giao diện và kiểm tra trên trình duyệt. Bấm gửi thì form báo "Chức năng gửi đăng ký đang được kích hoạt, vui lòng gọi 0972 669 883 để được tư vấn", kèm nút gọi; không gửi dữ liệu đi đâu.
   - Đã tạm gỡ route `/dang-ky/gui` (bản mẫu và kết quả thử với Apps Script giả nằm ở commit e79b80b). Hàm `sendRegistration` trong `ContactForm.tsx` là chỗ để nối lại.
   - Giữ `docs/google-sheet/` cho bước sau.
+- Bật form Google Sheet (08/12/2026, theo tin nhắn chủ dự án kèm link Apps Script):
+  - Khôi phục route `/dang-ky/gui`; `sendRegistration` gọi route này.
+  - Link nằm trong `.env.local`, đã gitignore, không commit.
+  - Gửi thử 1 đăng ký mẫu (tên "Dòng thử website - xin xóa"): Apps Script trả `{"ok":true}`. Chủ dự án cần xóa dòng này trong Sheet.
+  - VPS chưa cập nhật.
+- Thêm Facebook và YouTube ở chân trang và trang Liên hệ (commit 91eb9fb).
