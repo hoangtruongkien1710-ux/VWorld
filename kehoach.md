@@ -37,7 +37,7 @@ Nền dự án là Next.js App Router, TypeScript strict, Payload CMS và Postgr
 - /hoat-dong trình bày ảnh tư vấn, hợp tác và đồng hành cùng sinh viên, kèm mục Tin tức & sự kiện (bài nổi bật + 3 thẻ) dẫn tới /tin-tuc.
 - /tin-tuc (danh sách, xem thêm), /tin-tuc/danh-muc/[slug] (3 danh mục), /tin-tuc/[slug] (bài chi tiết, cột danh mục, bài liên quan). Dữ liệu mẫu `src/data/news.ts`. Không có trong menu/footer.
 - /huong-dan trình bày hồ sơ và chính sách hỗ trợ.
-- /lien-he cung cấp kênh gọi và email, form đăng ký (ghi vào Google Sheet qua `/dang-ky/gui`) và form hợp tác (mailto).
+- /lien-he cung cấp kênh gọi và email, form đăng ký (giao diện + kiểm tra; gửi vào Google Sheet làm sau) và form hợp tác (mailto).
 
 Dùng màu chủ đạo xanh nước biển `#0B45A8` (chốt 07/12/2026), nền trắng và xanh nhạt, thanh điều hướng và chân trang nhất quán trên toàn bộ website.
 

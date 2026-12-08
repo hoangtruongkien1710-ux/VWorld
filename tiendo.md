@@ -235,3 +235,7 @@ Edge đã xác nhận sáu route HTTP 200 ở 390 px và 1440 px, không tràn n
     - ô bẫy: 200 giả;
     - gửi từ tên miền khác: 403;
     - lần thứ 6 trong giờ: 429.
+- Chỉ đạo bổ sung (ưu tiên giao diện):
+  - Form đăng ký chỉ còn giao diện và kiểm tra trên trình duyệt. Bấm gửi thì form báo "Chức năng gửi đăng ký đang được kích hoạt, vui lòng gọi 0972 669 883 để được tư vấn", kèm nút gọi; không gửi dữ liệu đi đâu.
+  - Đã tạm gỡ route `/dang-ky/gui` (bản mẫu và kết quả thử với Apps Script giả nằm ở commit e79b80b). Hàm `sendRegistration` trong `ContactForm.tsx` là chỗ để nối lại.
+  - Giữ `docs/google-sheet/` cho bước sau.

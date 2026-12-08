@@ -18,15 +18,30 @@ type Status = 'idle' | 'sending' | 'sent' | 'error' | 'inactive'
 const INACTIVE = `Chức năng gửi đăng ký đang được kích hoạt, vui lòng gọi ${phoneDisplay} để được tư vấn.`
 const FAILED = `Chưa gửi được đăng ký, bạn vui lòng thử lại sau ít phút hoặc gọi ${phoneDisplay} để được tư vấn.`
 
+type SendResult = { status: 'sent' | 'inactive' | 'error'; errors?: FormErrors; message?: string }
+
+/**
+ * Gửi đăng ký đi. HIỆN CHƯA KÍCH HOẠT (chủ dự án ưu tiên xong giao diện trước, 08/12/2026):
+ * không gửi dữ liệu đi đâu, chỉ trả 'inactive' để form báo thật "đang được kích hoạt".
+ * Sau này cắm route máy chủ (dự kiến POST /dang-ky/gui → Google Apps Script → Google Sheet, xem
+ * docs/google-sheet/ và bản route mẫu trong commit e79b80b) bằng cách thay thân hàm này, ví dụ:
+ *   const response = await fetch('/dang-ky/gui', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+ *     body: JSON.stringify({ ...input, trang: window.location.pathname }) })
+ *   → 'sent' khi { ok: true }, trả `errors` khi máy chủ báo lỗi từng ô, 'error' khi lỗi mạng.
+ */
+async function sendRegistration(input: Record<string, unknown>): Promise<SendResult> {
+  void input
+  return { status: 'inactive' }
+}
+
 /**
  * Form Liên hệ: đăng ký tham gia chương trình hoặc trao đổi hợp tác.
  * Kiểm tra dữ liệu ngay trên trình duyệt (lỗi tiếng Việt cạnh từng ô, focus ô lỗi đầu tiên).
- * Đăng ký tham gia: gửi tới /dang-ky/gui (máy chủ) → Google Apps Script → Google Sheet. Không gửi email, không mailto.
- *   `sheetReady` = máy chủ đã đặt GOOGLE_SCRIPT_URL. Chưa đặt thì báo thật "đang được kích hoạt" kèm số điện thoại.
+ * Đăng ký tham gia: sau khi hợp lệ gọi `sendRegistration` (hiện chưa kích hoạt, không gửi dữ liệu, không mailto,
+ *   không ghi log) và báo thật "Chức năng gửi đăng ký đang được kích hoạt…" kèm nút gọi điện.
  * Hợp tác: mở ứng dụng email của người dùng với nội dung soạn sẵn (mailto) như trước.
- * Trang web không lưu thông tin form.
  */
-export function ContactForm({ initialPurpose = 'tu-van', sheetReady = false }: { initialPurpose?: Purpose; sheetReady?: boolean }) {
+export function ContactForm({ initialPurpose = 'tu-van' }: { initialPurpose?: Purpose }) {
   const [purpose, setPurpose] = useState<Purpose>(initialPurpose)
   const [errors, setErrors] = useState<FormErrors>({})
   const [status, setStatus] = useState<Status>('idle')
@@ -58,21 +73,11 @@ export function ContactForm({ initialPurpose = 'tu-van', sheetReady = false }: {
       window.location.href = `mailto:${email}?subject=${encodeURIComponent(mailSubject(purpose, values.name))}&body=${encodeURIComponent(mailBody(purpose, values))}`
       return
     }
-    if (!sheetReady) {
-      setStatus('inactive')
-      setNotice(INACTIVE)
-      return
-    }
     busy.current = true
     setStatus('sending')
     try {
-      const response = await fetch('/dang-ky/gui', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...input, trang: window.location.pathname }),
-      })
-      const result = await response.json().catch(() => ({})) as { ok?: boolean; errors?: FormErrors; error?: string; reason?: string }
-      if (response.ok && result.ok) {
+      const result = await sendRegistration(input)
+      if (result.status === 'sent') {
         setStatus('sent')
         form.reset()
         return
@@ -84,8 +89,8 @@ export function ContactForm({ initialPurpose = 'tu-van', sheetReady = false }: {
         if (key) form.querySelector<HTMLElement>(`[name="${key}"]`)?.focus()
         return
       }
-      setStatus(result.reason === 'not-configured' ? 'inactive' : 'error')
-      setNotice(result.reason === 'not-configured' ? INACTIVE : result.error ?? FAILED)
+      setStatus(result.status)
+      setNotice(result.message ?? (result.status === 'inactive' ? INACTIVE : FAILED))
     } catch {
       setStatus('error')
       setNotice(FAILED)
@@ -174,10 +179,8 @@ export function ContactForm({ initialPurpose = 'tu-van', sheetReady = false }: {
         : null}
     </div>
     <p className="form-note">
-      {purpose === 'hop-tac'
-        ? `Nút gửi sẽ mở ứng dụng email trên máy bạn với nội dung soạn sẵn tới ${email}.`
-        : `Thông tin đăng ký được chuyển tới bộ phận tư vấn của ${company}.`}
-      {' '}Thông tin chỉ dùng để liên hệ tư vấn chương trình, không chia sẻ cho bên khác.
+      {purpose === 'hop-tac' ? `Nút gửi sẽ mở ứng dụng email trên máy bạn với nội dung soạn sẵn tới ${email}. ` : null}
+      Thông tin chỉ dùng để liên hệ tư vấn chương trình, không chia sẻ cho bên khác.
     </p>
   </form>
 }

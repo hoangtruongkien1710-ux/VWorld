@@ -44,5 +44,5 @@ Các mục dưới đây đo được. Chưa đạt mục nào thì chưa đư�
 - Nút CTA (gọi điện, gửi email) gọn: cao khoảng 42px, rộng theo chữ, đặt cạnh nhau hoặc căn giữa.
 - Không ghi "Đông Anh".
 - Tin tức hiện là dữ liệu mẫu (`src/data/news.ts`), chỉ lấy từ ảnh và sự kiện thật. Không hiện ngày khi chưa biết chắc. Tin tức nằm trong trang Hoạt động, không nằm trong menu hay footer.
-- Form đăng ký lưu vào Google Sheet qua Apps Script (`docs/google-sheet/`), không gửi email. Chưa cấu hình thì báo thật, không giả vờ thành công.
+- Form đăng ký hiện chỉ có giao diện và kiểm tra. Khi bấm gửi, form báo thật là chức năng đang được kích hoạt, kèm số điện thoại. Không giả vờ thành công, không gửi email. Sau này gửi tiếp qua Apps Script vào Google Sheet (`docs/google-sheet/`).
 - Thẻ "V World Group đã làm gì?" chạy slide 3 ảnh/thẻ, mỗi thẻ lệch nhau 0,6 giây. Trong cùng một trang, ảnh slide không trùng ảnh bìa tin tức.

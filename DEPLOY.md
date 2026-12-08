@@ -17,7 +17,7 @@ File này không chứa bí mật. Mật khẩu CSDL và `PAYLOAD_SECRET` chỉ 
 | Node.js | 24.22.3, bản chính thức từ nodejs.org (đã kiểm SHA256), cài ở `/opt/node`, liên kết vào `/usr/local/bin` |
 | PostgreSQL | 16 (gói Ubuntu), chỉ nghe `127.0.0.1:5432`; DB `vworld`, role `vworld` |
 | Code | `/home/vworld/app` (clone từ GitHub, nhánh `main`), chạy bằng user `vworld` (không có sudo) |
-| Biến môi trường | `/home/vworld/config/app.env`: `DATABASE_URI`, `PAYLOAD_SECRET`, `NODE_ENV`, `SITE_URL`, `SITE_INDEXING`; form đăng ký: `GOOGLE_SCRIPT_URL`, `GOOGLE_SCRIPT_SECRET` (tùy chọn, chưa đặt) |
+| Biến môi trường | `/home/vworld/config/app.env`: `DATABASE_URI`, `PAYLOAD_SECRET`, `NODE_ENV`, `SITE_URL`, `SITE_INDEXING`; sau này thêm `GOOGLE_SCRIPT_URL`, `GOOGLE_SCRIPT_SECRET` khi kích hoạt form đăng ký |
 | Dịch vụ | systemd `vworld.service`: `next start` tại `127.0.0.1:3000`, `Restart=always`, tự bật khi khởi động máy |
 | Nginx | `/etc/nginx/sites-available/vworld`: cổng 80 → 127.0.0.1:3000, gzip, cache `/_next/static`, chặn `/admin` `/api`, upload tối đa 20MB |
 | Tường lửa | ufw: chỉ mở 22, 80, 443 |
@@ -79,15 +79,12 @@ Sau khi bật:
 
 Trên máy dev, nếu không đặt `SITE_INDEXING` thì website luôn ở chế độ `noindex`.
 
-## Form đăng ký → Google Sheet
-- Form "Đăng ký tham gia" ở `/lien-he` gửi tới `POST /dang-ky/gui`. Máy chủ chuyển dữ liệu sang Google Apps Script, Apps Script ghi vào Google Sheet của công ty. Website không gửi email và không lưu dữ liệu.
-- Đường dẫn `/dang-ky/gui` cố ý nằm ngoài `/api` và `/admin`, vì Nginx chặn hai đường dẫn đó. Không cần sửa Nginx: khối `location /` đã chuyển tiếp `X-Real-IP` để giới hạn 5 lần/giờ theo IP.
-- Bật chức năng này:
-  1. Chủ dự án tạo Sheet và Apps Script theo `docs/google-sheet/README.md` (mã ở `docs/google-sheet/Code.gs`), lấy URL kết thúc `/exec`.
-  2. Thêm `GOOGLE_SCRIPT_URL=...` (và `GOOGLE_SCRIPT_SECRET=...` nếu có đặt SECRET) vào `/home/vworld/config/app.env`.
-  3. Chạy `systemctl restart vworld`, không cần build lại.
-- Chưa đặt `GOOGLE_SCRIPT_URL` thì form báo "Chức năng gửi đăng ký đang được kích hoạt, vui lòng gọi 0972 669 883". Form không giả vờ thành công.
-- Lỗi gửi chỉ ghi mã lỗi vào `journalctl -u vworld`, không ghi dữ liệu người đăng ký.
+## Form đăng ký (chưa kích hoạt gửi)
+- Hiện form "Đăng ký tham gia" ở `/lien-he` chỉ có giao diện và kiểm tra dữ liệu. Bấm gửi thì form báo "Chức năng gửi đăng ký đang được kích hoạt, vui lòng gọi 0972 669 883 để được tư vấn". Form không gửi dữ liệu đi đâu và không dùng email/SMTP.
+- Kế hoạch (làm sau, khi chủ dự án yêu cầu):
+  - Thêm route `POST /dang-ky/gui`, đặt ngoài `/api` và `/admin` vì Nginx chặn hai đường dẫn đó. Không cần sửa Nginx: khối `location /` đã chuyển tiếp `X-Real-IP`.
+  - Route gửi tiếp sang Google Apps Script, Apps Script ghi vào Google Sheet. Mã và hướng dẫn ở `docs/google-sheet/`.
+  - Khi đó thêm `GOOGLE_SCRIPT_URL` (và `GOOGLE_SCRIPT_SECRET` nếu dùng) vào `/home/vworld/config/app.env`, rồi chạy `systemctl restart vworld`.
 - Phần "Hợp tác" của form vẫn mở ứng dụng email (mailto).
 
 ## Sao lưu và khôi phục
@@ -110,4 +107,4 @@ Máy dev kết nối bằng khóa `vworld-deploy` (ed25519). Để thu hồi quy
 - 08/12/2026: cài lần đầu.
   - Đã chạy: cập nhật Ubuntu và khởi động lại, swap, ufw, fail2ban, Node 24.22.3, PostgreSQL 16, Nginx, systemd, sao lưu.
   - Payload dùng migration (`src/migrations`) thay cho chế độ push của môi trường dev.
-- 08/12/2026 (đợt 6, chưa deploy): thêm form đăng ký ghi vào Google Sheet qua `/dang-ky/gui` và mục Tin tức (`/tin-tuc`, dữ liệu mẫu).
+- 08/12/2026 (đợt 6, chưa deploy): thêm giao diện form đăng ký (chưa gửi) và mục Tin tức (`/tin-tuc`, dữ liệu mẫu).

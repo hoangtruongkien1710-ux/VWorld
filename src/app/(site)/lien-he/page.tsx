@@ -3,7 +3,6 @@ import Image from 'next/image'
 import { Mail, MapPin, Phone } from 'lucide-react'
 import { PageHero } from '../../../components/blocks'
 import { ContactForm } from '../../../components/ContactForm'
-import { sheetConfigured } from '../../../components/sheetConfig'
 import { Reveal } from '../../../components/Reveal'
 import { photo } from '../../../components/photos'
 import { address, company, email, phone, phoneDisplay } from '../../../components/site'
@@ -25,7 +24,7 @@ export default async function Contact({ searchParams }: { searchParams: Promise<
         <Reveal className="contact-main">
           <p className="eyebrow"><span />{cooperation ? 'Trao đổi hợp tác' : 'Form đăng ký'}</p>
           <h2>{cooperation ? 'Cho biết tên đơn vị và nhu cầu phối hợp' : 'Đăng ký tham gia chương trình Sinh viên và Doanh nghiệp'}</h2>
-          <ContactForm initialPurpose={cooperation ? 'hop-tac' : 'tu-van'} sheetReady={sheetConfigured()} />
+          <ContactForm initialPurpose={cooperation ? 'hop-tac' : 'tu-van'} />
         </Reveal>
 
         <Reveal as="div" className="contact-side" delay={0.1}>
