@@ -14,7 +14,7 @@ import { address, company, email, phone, phoneDisplay } from '../../../component
 
 export const metadata: Metadata = {
   title: 'Chương trình Sinh viên và Doanh nghiệp',
-  description: 'Chương trình Sinh viên và Doanh nghiệp dành cho hệ cao đẳng “Danh hiệu Kỹ sư thực hành”: đối tượng 18–30 tuổi, 4 ngành nghề, 30% lý thuyết tại trường – 70% thực hành tại doanh nghiệp, toàn khóa 03 năm.',
+  description: 'Chương trình Sinh viên và Doanh nghiệp “Danh hiệu Kỹ sư thực hành” (hệ cao đẳng nghề): đối tượng 18–30 tuổi, 4 ngành nghề, 30% lý thuyết tại trường – 70% thực hành tại doanh nghiệp, toàn khóa 03 năm.',
 }
 
 /* Nội dung lấy nguyên theo tài liệu chương trình công ty gửi (file Word 08/12/2026). Không thêm số liệu, cam kết. */
@@ -84,8 +84,7 @@ export default function Program() {
           </nav>
           <p className="eyebrow"><span />Chương trình đào tạo</p>
           <h1 id="page-title" className="prog-title">
-            <span>Chương trình Sinh viên và Doanh nghiệp</span>{' '}
-            <span>dành cho hệ cao đẳng</span>{' '}
+            <span className="prog-title-main">Chương trình Sinh viên và Doanh nghiệp</span>{' '}
             <span className="prog-title-accent">“Danh hiệu Kỹ sư thực hành”</span>
           </h1>
           <p className="page-hero-lead">Mô hình học nghề thực chiến (vừa học vừa làm): đào tạo hệ cao đẳng nghề gắn liền với doanh nghiệp.</p>
@@ -95,8 +94,8 @@ export default function Program() {
           </div>
         </div>
         <div className="prog-hero-visual">
-          <AutoSlides photos={photoList('a18', 'thuchanh4', 'hoc1')} className="prog-hero-photo" priority effect="slide" pauseOnHover={false}
-            label="Ảnh chương trình Sinh viên và Doanh nghiệp" sizes="(max-width: 960px) 90vw, 580px" />
+          <AutoSlides photos={photoList('a18', 'thuchanh4', 'hoc1')} className="prog-hero-photo" priority effect="slide" pauseOnHover={false} controls
+            label="Ảnh chương trình Sinh viên và Doanh nghiệp" sizes="(max-width: 960px) 120vw, 760px" />
         </div>
       </div>
     </section>
@@ -133,7 +132,7 @@ export default function Program() {
         </Reveal>
         <Reveal className="prog-intro-media" delay={0.1}>
           <AutoSlides photos={photoList('a12', 'a24', 'a20')} className="prog-intro-main" interval={3500}
-            label="Ảnh lễ khai giảng của sinh viên chương trình" sizes="(max-width: 960px) 85vw, 480px" />
+            label="Ảnh lễ khai giảng của sinh viên chương trình" sizes="(max-width: 960px) 110vw, 640px" />
           <AutoSlides photos={photoList('ht-cong-nghe-cao-ha-noi', 'ht-gtvt-tw2', 'ht-viet-han-2')} className="prog-intro-side" interval={4000}
             label="Ảnh hợp tác với các trường" sizes="(max-width: 960px) 50vw, 260px" />
         </Reveal>
@@ -147,7 +146,7 @@ export default function Program() {
         <div className="audience-grid">
           {audience.map(({ icon: Icon, photo: item, title, items }, i) => <Reveal as="article" className="image-box prog-audience" key={title} delay={i * 0.08}>
             <div className="prog-audience-media">
-              <Image src={item.src} alt={item.caption} fill sizes="(max-width: 1080px) 90vw, 380px" />
+              <Image src={item.src} alt={item.caption} fill quality={85} sizes="(max-width: 1080px) 90vw, 380px" />
               <span className="prog-audience-icon"><Icon aria-hidden="true" size={22} /></span>
             </div>
             <div className="image-box-body">
@@ -167,7 +166,7 @@ export default function Program() {
         <div className="major-grid">
           {majors.map(({ photo: item, name }, i) => <Reveal as="article" className="major-card prog-major" key={name} delay={i * 0.07}>
             <div className="major-photo">
-              <Image src={item.src} alt={item.caption} fill sizes="(max-width: 740px) 90vw, (max-width: 1080px) 45vw, 290px" />
+              <Image src={item.src} alt={item.caption} fill quality={85} sizes="(max-width: 740px) 90vw, (max-width: 1080px) 45vw, 290px" />
             </div>
             <div className="major-body">
               <p className="major-tag">Ngành 0{i + 1}</p>
@@ -192,7 +191,7 @@ export default function Program() {
         </Reveal>
         <div className="dual">
           <Reveal as="article" className="dual-card">
-            <AutoSlides photos={photoList('hoc2', 'hoc6', 'hoc9', 'hoc4')} className="dual-slides" label="Ảnh sinh viên học tại trường" sizes="(max-width: 960px) 90vw, 560px" />
+            <AutoSlides photos={photoList('hoc2', 'hoc6', 'hoc9', 'hoc4')} className="dual-slides" controls label="Ảnh sinh viên học tại trường" sizes="(max-width: 960px) 120vw, 720px" />
             <div className="dual-body">
               <span className="dual-icon"><BookOpen aria-hidden="true" size={24} /></span>
               <p className="dual-share">30%</p>
@@ -205,7 +204,7 @@ export default function Program() {
           </Reveal>
           <div className="dual-plus" aria-hidden="true">+</div>
           <Reveal as="article" className="dual-card" delay={0.1}>
-            <AutoSlides photos={photoList('thuchanh2', 'thuchanh10', 'thuchanh1', 'thuchanh9')} className="dual-slides" label="Ảnh sinh viên thực hành tại doanh nghiệp" sizes="(max-width: 960px) 90vw, 560px" />
+            <AutoSlides photos={photoList('thuchanh2', 'thuchanh10', 'thuchanh1', 'thuchanh9')} className="dual-slides" controls label="Ảnh sinh viên thực hành tại doanh nghiệp" sizes="(max-width: 960px) 120vw, 720px" />
             <div className="dual-body">
               <span className="dual-icon gold"><Factory aria-hidden="true" size={24} /></span>
               <p className="dual-share gold">70%</p>
@@ -235,7 +234,7 @@ export default function Program() {
         </div>
         <Reveal className="roadmap-stack" delay={0.15}>
           {photoList('a25', 'a26', 'a23', 'a28', 'a27').map((item, i) => <figure key={item.id} className={`stack-photo stack-${i + 1}`}>
-            <Image src={item.src} alt={item.caption} width={item.width} height={item.height} sizes="(max-width: 900px) 70vw, 360px" />
+            <Image src={item.src} alt={item.caption} width={item.width} height={item.height} quality={85} sizes="(max-width: 900px) 70vw, 400px" />
           </figure>)}
         </Reveal>
       </div>
@@ -257,8 +256,8 @@ export default function Program() {
           </ul>
         </div>
         <Reveal className="prog-career-media" delay={0.12}>
-          <AutoSlides photos={photoList('thuchanh6', 'thuchanh8', 'thuchanh7')} className="prog-career-photo" interval={3500}
-            label="Ảnh sinh viên chương trình" sizes="(max-width: 960px) 90vw, 500px" />
+          <AutoSlides photos={photoList('thuchanh6', 'thuchanh8', 'thuchanh7')} className="prog-career-photo" interval={3500} controls
+            label="Ảnh sinh viên chương trình" sizes="(max-width: 960px) 120vw, 640px" />
         </Reveal>
       </div>
     </section>
@@ -295,7 +294,7 @@ export default function Program() {
 
     {/* Liên hệ tư vấn và đăng ký */}
     <section className="cta prog-contact" aria-labelledby="prog-contact-title">
-      <div className="cta-media" aria-hidden="true"><Image src={photo('a17').src} alt="" fill sizes="100vw" /></div>
+      <div className="cta-media" aria-hidden="true"><Image src={photo('a17').src} alt="" fill quality={80} sizes="100vw" /></div>
       <Reveal className="wrap cta-inner">
         <div>
           <p className="eyebrow eyebrow-light"><span />Liên hệ tư vấn và đăng ký</p>

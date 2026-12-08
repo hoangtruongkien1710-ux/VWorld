@@ -46,43 +46,43 @@
   "partners": [
     {
       "src": "/assets/album/a29.webp",
-      "width": 1280,
-      "height": 960,
+      "width": 2048,
+      "height": 1536,
       "caption": "Hoạt động hợp tác với các trường cao đẳng, đại học",
       "id": "a29"
     },
     {
       "src": "/assets/album/a4.webp",
-      "width": 1280,
-      "height": 960,
+      "width": 2048,
+      "height": 1536,
       "caption": "Hoạt động hợp tác với các trường cao đẳng, đại học",
       "id": "a4"
     },
     {
       "src": "/assets/album/a5.webp",
-      "width": 1280,
-      "height": 960,
+      "width": 2048,
+      "height": 1536,
       "caption": "Hoạt động hợp tác với các trường cao đẳng, đại học",
       "id": "a5"
     },
     {
       "src": "/assets/album/a6.webp",
-      "width": 1280,
-      "height": 960,
+      "width": 2048,
+      "height": 1536,
       "caption": "Hoạt động hợp tác với các trường cao đẳng, đại học",
       "id": "a6"
     },
     {
       "src": "/assets/album/a7.webp",
-      "width": 1280,
-      "height": 960,
+      "width": 2048,
+      "height": 1536,
       "caption": "Hoạt động hợp tác với các trường cao đẳng, đại học",
       "id": "a7"
     },
     {
       "src": "/assets/album/a9.webp",
-      "width": 1280,
-      "height": 960,
+      "width": 2048,
+      "height": 1536,
       "caption": "Hoạt động hợp tác với các trường cao đẳng, đại học",
       "id": "a9"
     },
@@ -95,36 +95,36 @@
     },
     {
       "src": "/assets/album/ht-cong-nghe-cao-ha-noi.webp",
-      "width": 1280,
-      "height": 960,
+      "width": 2048,
+      "height": 1536,
       "caption": "Làm việc tại Trường Cao đẳng Công nghệ cao Hà Nội",
       "id": "ht-cong-nghe-cao-ha-noi"
     },
     {
       "src": "/assets/album/ht-gtvt-tw2.webp",
-      "width": 1280,
-      "height": 960,
+      "width": 2048,
+      "height": 1536,
       "caption": "Chương trình trao đổi hợp tác tại Trường Cao đẳng GTVT Trung ương II",
       "id": "ht-gtvt-tw2"
     },
     {
       "src": "/assets/album/ht-viet-han.webp",
-      "width": 1280,
-      "height": 960,
+      "width": 2048,
+      "height": 1536,
       "caption": "Làm việc với Trường Cao đẳng nghề Việt Nam – Hàn Quốc thành phố Hà Nội",
       "id": "ht-viet-han"
     },
     {
       "src": "/assets/album/ht-viet-han-2.webp",
-      "width": 1280,
-      "height": 720,
+      "width": 2048,
+      "height": 1152,
       "caption": "Thăm Trường Cao đẳng nghề Việt Nam – Hàn Quốc thành phố Hà Nội",
       "id": "ht-viet-han-2"
     },
     {
       "src": "/assets/album/ht-kinh-te-du-lich-ha-noi.webp",
-      "width": 1280,
-      "height": 960,
+      "width": 2048,
+      "height": 1536,
       "caption": "Giới thiệu chương trình tại Trường Trung cấp Kinh tế và Du lịch Hà Nội",
       "id": "ht-kinh-te-du-lich-ha-noi"
     }
@@ -132,57 +132,57 @@
   "bachKhoa": [
     {
       "src": "/assets/album/a16.webp",
-      "width": 1280,
-      "height": 853,
+      "width": 2048,
+      "height": 1365,
       "caption": "Lễ khai giảng của sinh viên chương trình Sinh viên và Doanh nghiệp tại Trường Cao đẳng Bách khoa Việt Nam",
       "id": "a16"
     },
     {
       "src": "/assets/album/a15.webp",
-      "width": 1280,
-      "height": 853,
+      "width": 2048,
+      "height": 1365,
       "caption": "Lễ khai giảng của sinh viên chương trình Sinh viên và Doanh nghiệp tại Trường Cao đẳng Bách khoa Việt Nam",
       "id": "a15"
     },
     {
       "src": "/assets/album/a17.webp",
-      "width": 1280,
-      "height": 853,
+      "width": 2048,
+      "height": 1365,
       "caption": "Lễ khai giảng của sinh viên chương trình Sinh viên và Doanh nghiệp tại Trường Cao đẳng Bách khoa Việt Nam",
       "id": "a17"
     },
     {
       "src": "/assets/album/a18.webp",
-      "width": 1280,
-      "height": 960,
+      "width": 2048,
+      "height": 1536,
       "caption": "Chào mừng tân sinh viên K14, Trường Cao đẳng Bách khoa Việt Nam",
       "id": "a18"
     },
     {
       "src": "/assets/album/a19.webp",
-      "width": 1280,
-      "height": 960,
+      "width": 2048,
+      "height": 1536,
       "caption": "Lễ khai giảng của sinh viên chương trình Sinh viên và Doanh nghiệp tại Trường Cao đẳng Bách khoa Việt Nam",
       "id": "a19"
     },
     {
       "src": "/assets/album/a24.webp",
-      "width": 1280,
-      "height": 720,
+      "width": 2048,
+      "height": 1152,
       "caption": "Lễ khai giảng của sinh viên chương trình Sinh viên và Doanh nghiệp tại Trường Cao đẳng Bách khoa Việt Nam",
       "id": "a24"
     },
     {
       "src": "/assets/album/a25.webp",
-      "width": 1280,
-      "height": 720,
+      "width": 2048,
+      "height": 1152,
       "caption": "Lễ khai giảng của sinh viên chương trình Sinh viên và Doanh nghiệp tại Trường Cao đẳng Bách khoa Việt Nam",
       "id": "a25"
     },
     {
       "src": "/assets/album/a26.webp",
-      "width": 1280,
-      "height": 720,
+      "width": 2048,
+      "height": 1152,
       "caption": "Lễ khai giảng của sinh viên chương trình Sinh viên và Doanh nghiệp tại Trường Cao đẳng Bách khoa Việt Nam",
       "id": "a26"
     }
@@ -190,43 +190,43 @@
   "haNoi": [
     {
       "src": "/assets/album/a21.webp",
-      "width": 1280,
-      "height": 960,
+      "width": 2048,
+      "height": 1536,
       "caption": "Lễ khai giảng của sinh viên chương trình Sinh viên và Doanh nghiệp tại Trường Cao đẳng Công nghệ Hà Nội",
       "id": "a21"
     },
     {
       "src": "/assets/album/a20.webp",
-      "width": 1280,
-      "height": 960,
+      "width": 2048,
+      "height": 1536,
       "caption": "Lễ khai giảng của sinh viên chương trình Sinh viên và Doanh nghiệp tại Trường Cao đẳng Công nghệ Hà Nội",
       "id": "a20"
     },
     {
       "src": "/assets/album/a22.webp",
-      "width": 1280,
-      "height": 960,
+      "width": 2048,
+      "height": 1536,
       "caption": "Lễ khai giảng của sinh viên chương trình Sinh viên và Doanh nghiệp tại Trường Cao đẳng Công nghệ Hà Nội",
       "id": "a22"
     },
     {
       "src": "/assets/album/a23.webp",
-      "width": 1280,
-      "height": 960,
+      "width": 2048,
+      "height": 1536,
       "caption": "Lễ khai giảng của sinh viên chương trình Sinh viên và Doanh nghiệp tại Trường Cao đẳng Công nghệ Hà Nội",
       "id": "a23"
     },
     {
       "src": "/assets/album/a27.webp",
-      "width": 1280,
-      "height": 960,
+      "width": 2048,
+      "height": 1536,
       "caption": "Lễ khai giảng của sinh viên chương trình Sinh viên và Doanh nghiệp tại Trường Cao đẳng Công nghệ Hà Nội",
       "id": "a27"
     },
     {
       "src": "/assets/album/a28.webp",
-      "width": 1280,
-      "height": 960,
+      "width": 2048,
+      "height": 1536,
       "caption": "Lễ khai giảng của sinh viên chương trình Sinh viên và Doanh nghiệp tại Trường Cao đẳng Công nghệ Hà Nội",
       "id": "a28"
     }
@@ -234,43 +234,43 @@
   "viglacera": [
     {
       "src": "/assets/album/a12.webp",
-      "width": 1280,
-      "height": 801,
+      "width": 2048,
+      "height": 1281,
       "caption": "Chào mừng tân sinh viên cao đẳng ĐCN K26, Trường Cao đẳng Viglacera",
       "id": "a12"
     },
     {
       "src": "/assets/album/a10.webp",
-      "width": 1280,
-      "height": 960,
+      "width": 2048,
+      "height": 1536,
       "caption": "Lễ khai giảng của sinh viên chương trình Sinh viên và Doanh nghiệp tại Trường Cao đẳng Viglacera",
       "id": "a10"
     },
     {
       "src": "/assets/album/a11.webp",
-      "width": 1280,
-      "height": 773,
+      "width": 2048,
+      "height": 1237,
       "caption": "Chào mừng tân sinh viên cao đẳng ĐCN K26, Trường Cao đẳng Viglacera",
       "id": "a11"
     },
     {
       "src": "/assets/album/a13.webp",
-      "width": 1280,
-      "height": 896,
+      "width": 2048,
+      "height": 1434,
       "caption": "Chào mừng tân sinh viên cao đẳng ĐCN K26, Trường Cao đẳng Viglacera",
       "id": "a13"
     },
     {
       "src": "/assets/album/a14.webp",
-      "width": 1280,
-      "height": 824,
+      "width": 1286,
+      "height": 828,
       "caption": "Lễ khai giảng của sinh viên chương trình Sinh viên và Doanh nghiệp tại Trường Cao đẳng Viglacera",
       "id": "a14"
     },
     {
       "src": "/assets/album/a3.webp",
-      "width": 1280,
-      "height": 960,
+      "width": 2048,
+      "height": 1536,
       "caption": "Lễ khai giảng của sinh viên chương trình Sinh viên và Doanh nghiệp tại Trường Cao đẳng Viglacera",
       "id": "a3"
     }
@@ -278,64 +278,64 @@
   "hocTaiTruong": [
     {
       "src": "/assets/album/hoc1.webp",
-      "width": 1280,
-      "height": 720,
+      "width": 2048,
+      "height": 1152,
       "caption": "Sinh viên học tập, làm việc nhóm tại trường",
       "id": "hoc1"
     },
     {
       "src": "/assets/album/hoc2.webp",
-      "width": 1280,
-      "height": 720,
+      "width": 2048,
+      "height": 1152,
       "caption": "Sinh viên học tập, làm việc nhóm tại trường",
       "id": "hoc2"
     },
     {
       "src": "/assets/album/hoc3.webp",
-      "width": 1280,
-      "height": 720,
+      "width": 2048,
+      "height": 1152,
       "caption": "Sinh viên học tập, làm việc nhóm tại trường",
       "id": "hoc3"
     },
     {
       "src": "/assets/album/hoc4.webp",
-      "width": 1280,
-      "height": 720,
+      "width": 2048,
+      "height": 1152,
       "caption": "Sinh viên học tập, làm việc nhóm tại trường",
       "id": "hoc4"
     },
     {
       "src": "/assets/album/hoc5.webp",
-      "width": 1280,
-      "height": 720,
+      "width": 2048,
+      "height": 1152,
       "caption": "Sinh viên học tập, làm việc nhóm tại trường",
       "id": "hoc5"
     },
     {
       "src": "/assets/album/hoc6.webp",
-      "width": 1280,
-      "height": 720,
+      "width": 2048,
+      "height": 1152,
       "caption": "Sinh viên học tập, làm việc nhóm tại trường",
       "id": "hoc6"
     },
     {
       "src": "/assets/album/hoc7.webp",
-      "width": 1280,
-      "height": 720,
+      "width": 2048,
+      "height": 1152,
       "caption": "Sinh viên học tập, làm việc nhóm tại trường",
       "id": "hoc7"
     },
     {
       "src": "/assets/album/hoc8.webp",
-      "width": 1280,
-      "height": 720,
+      "width": 2048,
+      "height": 1152,
       "caption": "Sinh viên học tập, làm việc nhóm tại trường",
       "id": "hoc8"
     },
     {
       "src": "/assets/album/hoc9.webp",
-      "width": 1280,
-      "height": 720,
+      "width": 2048,
+      "height": 1152,
       "caption": "Sinh viên học tập, làm việc nhóm tại trường",
       "id": "hoc9"
     }
@@ -343,71 +343,71 @@
   "thucHanh": [
     {
       "src": "/assets/album/thuchanh1.webp",
-      "width": 1280,
-      "height": 960,
+      "width": 2048,
+      "height": 1536,
       "caption": "Sinh viên tham quan khu sản xuất tại doanh nghiệp",
       "id": "thuchanh1"
     },
     {
       "src": "/assets/album/thuchanh2.webp",
-      "width": 1280,
-      "height": 960,
+      "width": 2048,
+      "height": 1536,
       "caption": "Sinh viên được hướng dẫn tại dây chuyền sản xuất",
       "id": "thuchanh2"
     },
     {
       "src": "/assets/album/thuchanh3.webp",
-      "width": 1280,
-      "height": 960,
+      "width": 2048,
+      "height": 1536,
       "caption": "Sinh viên được hướng dẫn tại dây chuyền sản xuất",
       "id": "thuchanh3"
     },
     {
       "src": "/assets/album/thuchanh4.webp",
-      "width": 1280,
-      "height": 960,
+      "width": 2048,
+      "height": 1536,
       "caption": "Sinh viên trước nhà xưởng doanh nghiệp tiếp nhận thực hành",
       "id": "thuchanh4"
     },
     {
       "src": "/assets/album/thuchanh5.webp",
-      "width": 1280,
-      "height": 720,
+      "width": 2048,
+      "height": 1152,
       "caption": "Sinh viên trước nhà xưởng doanh nghiệp tiếp nhận thực hành",
       "id": "thuchanh5"
     },
     {
       "src": "/assets/album/thuchanh6.webp",
-      "width": 1280,
-      "height": 960,
+      "width": 2048,
+      "height": 1536,
       "caption": "Sinh viên tập trung trước khi đến doanh nghiệp thực hành",
       "id": "thuchanh6"
     },
     {
       "src": "/assets/album/thuchanh7.webp",
-      "width": 1280,
-      "height": 908,
+      "width": 2048,
+      "height": 1453,
       "caption": "Sinh viên tập trung trước khi đến doanh nghiệp thực hành",
       "id": "thuchanh7"
     },
     {
       "src": "/assets/album/thuchanh8.webp",
-      "width": 1280,
-      "height": 921,
+      "width": 2048,
+      "height": 1473,
       "caption": "Sinh viên tập trung trước khi đến doanh nghiệp thực hành",
       "id": "thuchanh8"
     },
     {
       "src": "/assets/album/thuchanh9.webp",
-      "width": 1280,
-      "height": 893,
+      "width": 2048,
+      "height": 1429,
       "caption": "Sinh viên tham quan khu sản xuất tại doanh nghiệp",
       "id": "thuchanh9"
     },
     {
       "src": "/assets/album/thuchanh10.webp",
-      "width": 1280,
-      "height": 960,
+      "width": 2048,
+      "height": 1536,
       "caption": "Sinh viên được hướng dẫn tại xưởng sản xuất",
       "id": "thuchanh10"
     }
@@ -457,8 +457,8 @@
     },
     {
       "src": "/assets/stock/han-dien-lanh.webp",
-      "width": 1280,
-      "height": 897,
+      "width": 2048,
+      "height": 1435,
       "caption": "Thợ hàn làm việc với tia lửa hàn trong xưởng",
       "id": "s-han-dien-lanh"
     }

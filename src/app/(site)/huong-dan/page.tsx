@@ -7,7 +7,7 @@ import { CtaBand, FramedPhoto, PageHero, SectionHead } from '../../../components
 import { Reveal } from '../../../components/Reveal'
 import { photo } from '../../../components/photos'
 
-export const metadata: Metadata = { title: 'Hồ sơ và hỗ trợ', description: 'Các bước tham gia, danh mục hồ sơ, thời điểm và điều kiện hỗ trợ học phí, ăn ở, đi lại và chế độ thực hành theo đề án.' }
+export const metadata: Metadata = { title: 'Hồ sơ và hỗ trợ', description: 'Các bước tham gia, danh mục hồ sơ, thời điểm nhận hỗ trợ, ăn ở, đi lại và chế độ thực hành theo đề án.' }
 
 const steps = [
   { icon: MessagesSquare, title: 'Tìm hiểu và tư vấn', text: 'Bắt đầu từ ngành muốn học và địa bàn có thể thực hành.' },
@@ -29,7 +29,7 @@ const documents = [
 ]
 
 const faqs = [
-  { icon: HandCoins, q: 'Học phí được hỗ trợ khi nào?', a: ['Chương trình xây dựng phương án hỗ trợ học phí từ hai nguồn. Đề án nêu tỷ lệ 70% từ chính sách hỗ trợ của Nhà nước và 30% do doanh nghiệp tham gia chi trả.', 'Khi nhập học, sinh viên làm thủ tục như sinh viên hệ thông thường. Theo kế hoạch của chương trình, công ty trao các khoản hỗ trợ đã thông báo sau mỗi học kỳ.'] },
+  { icon: HandCoins, q: 'Các khoản hỗ trợ được trao khi nào?', a: ['Khi nhập học, sinh viên làm thủ tục như sinh viên hệ thông thường. Theo kế hoạch của chương trình, công ty trao các khoản hỗ trợ đã thông báo sau mỗi học kỳ.'] },
   { icon: Utensils, q: 'Ăn ở trong thời gian học tại trường thế nào?', a: ['Sinh viên ở ký túc xá của trường. Hỗ trợ tiền ăn tính theo ngày thực học, trừ Chủ nhật và các ngày lễ, Tết.'] },
   { icon: Bus, q: 'Khi thực hành tại doanh nghiệp, ăn ở và đi lại ra sao?', a: ['Doanh nghiệp hỗ trợ suất ăn trưa hoặc ăn ca tại nhà ăn công ty.', 'Phương án đi lại và chỗ ở gồm xe đưa đón, ký túc xá nội bộ hoặc khoản hỗ trợ bằng tiền, tùy cách bố trí của đơn vị tiếp nhận.'] },
   { icon: Wallet, q: 'Tiền thực hành được trả như thế nào?', a: ['Doanh nghiệp hoặc nhà máy chi trả tiền thực hành trực tiếp vào tài khoản sinh viên. Mức chi trả phụ thuộc vị trí, thời gian thực tế và chính sách của đơn vị tiếp nhận.'] },

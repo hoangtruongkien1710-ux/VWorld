@@ -49,7 +49,10 @@ npm run build
 - **Tiêu chuẩn giao diện bắt buộc** (chi tiết trong `kinhnghiem.md`): phong cách A, màu chủ đạo xanh nước biển `#0B45A8` (không dùng tím than, không dùng `#0120FA` quá sáng) + vàng `#ffc23d` cho nút chính + chữ `#0b1233`; dùng biến trong `:root` của `vworld.css`; font Be Vietnam Pro (next/font); icon `lucide-react`; mỗi trang ≥ 3 kiểu khối và ≥ 3 ảnh khác nhau, không lặp ảnh; không cắt ảnh tập thể; chú thích ảnh ghi rõ trường/sự kiện nếu biết chắc; thư viện ảnh dùng `PhotoGallery` (lightbox); dưới 960px menu là 6 nút hiện sẵn (không dùng ☰); hiệu ứng qua `Reveal`, tắt khi `prefers-reduced-motion`.
 - Ảnh lấy theo tên tệp bằng `photo('a21')` trong `src/components/photos.ts`, không chọn theo vị trí mảng.
 - Không đặt class `.light`, `.blue`, `.grid` cho thành phần mới (là class cũ của trang con, dễ đụng).
-- Thay ảnh thì đồng thời: chuyển sang WebP, cạnh dài tối đa 1280px, xoay theo EXIF, cập nhật `album.json` và bảng nguồn ảnh trong `kehoach.md`.
+- **Không có thông tin hỗ trợ học phí 70% Nhà nước / 30% doanh nghiệp** (chủ dự án bỏ 08/12/2026). Tỉ lệ 30/70 trên website chỉ là lý thuyết tại trường / thực hành tại doanh nghiệp.
+- Cỡ nút chuẩn (08/12/2026): `.btn` cao 44px, `.btn-lg` 46px chữ 15px trên máy tính; dưới 740px nút cao 42px chữ 14px, rộng theo nội dung (không kéo hết chiều ngang).
+- Slide ảnh: `AutoSlides` có `controls` (hàng nút nhỏ dưới ảnh: trước/chấm/sau/tạm dừng), `quality` mặc định 85.
+- Thay ảnh thì đồng thời: chuyển sang WebP, cạnh dài tối đa 2048px (từ 08/12/2026, để ảnh lớn không mờ; ảnh gốc nhỏ hơn thì giữ nguyên cỡ), xoay theo EXIF, cập nhật `album.json` và bảng nguồn ảnh trong `kehoach.md`.
 - Ảnh lấy từ bên ngoài phải ghi nguồn, tác giả, giấy phép trong `kehoach.md`. Staging luôn giữ noindex.
 - Không chụp ảnh kiểm tra; chỉ chạy typecheck/build và báo URL xem thử, người dùng tự kiểm tra bằng mắt. Sau đó ghi kết quả vào `tiendo.md` và cập nhật mục Trạng thái bên dưới.
 - Nếu `next build` báo `PageNotFoundError /_not-found`: xóa `.next` rồi build lại (cache cũ).

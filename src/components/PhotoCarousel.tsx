@@ -51,7 +51,7 @@ export function PhotoCarousel({ slides, label, interval = 5000 }: { slides: Caro
           aria-label={`${i + 1} / ${count}: ${slide.title}`} aria-hidden={i !== index}>
           <button type="button" className="carousel-open" tabIndex={i === index ? 0 : -1}
             onClick={() => setOpen(i)} aria-label={`Xem ảnh lớn: ${slide.title}`}>
-            <Image src={slide.photo.src} alt={slide.photo.caption} fill sizes="(max-width: 1240px) 90vw, 1200px" loading={i === 0 ? 'eager' : 'lazy'} />
+            <Image src={slide.photo.src} alt={slide.photo.caption} fill quality={85} sizes="(max-width: 1240px) 90vw, 1200px" loading={i === 0 ? 'eager' : 'lazy'} />
           </button>
           <div className="carousel-text">
             <h3>{slide.title}</h3>

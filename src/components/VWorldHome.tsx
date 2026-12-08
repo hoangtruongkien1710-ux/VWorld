@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import {
   ArrowRight, BadgeCheck, Building2, Bus, Car, ClipboardList, Cog, Factory, GraduationCap,
-  Flame, HandCoins, Handshake, MapPin, MessagesSquare, Phone, School, Wallet, Zap,
+  Flame, Handshake, MapPin, MessagesSquare, Phone, School, Wallet, Zap,
 } from 'lucide-react'
 import { AutoSlides } from './AutoSlides'
 import { PhotoCarousel } from './PhotoCarousel'
@@ -66,7 +66,6 @@ const activitySchools = [
 
 const reasons = [
   { icon: School, title: 'Vừa học vừa làm', text: 'Hệ cao đẳng nghề: 30% lý thuyết tại trường, 70% thực hành và trải nghiệm thực tế tại doanh nghiệp.' },
-  { icon: HandCoins, title: 'Hỗ trợ học phí theo đề án', text: 'Đề án nêu tỷ lệ 70% từ chính sách hỗ trợ của Nhà nước và 30% do doanh nghiệp tham gia chi trả.' },
   { icon: Bus, title: 'Ăn ở, đi lại được bố trí', text: 'Ở ký túc xá khi học tại trường. Khi thực hành có suất ăn ca, xe đưa đón hoặc hỗ trợ chỗ ở tùy đơn vị.' },
   { icon: Wallet, title: 'Tiền thực hành vào tài khoản', text: 'Doanh nghiệp chi trả tiền thực hành trực tiếp vào tài khoản sinh viên theo vị trí và thời gian thực tế.' },
 ]

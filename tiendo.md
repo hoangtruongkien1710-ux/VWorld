@@ -162,6 +162,31 @@ Edge đã xác nhận sáu route HTTP 200 ở 390 px và 1440 px, không tràn n
 - Kiểm tra:
   - typecheck và build đạt; 6 trang trả 200 tại http://127.0.0.1:3200.
   - Đo DOM ở 360px: không tràn ngang; "CÔNG TY CỔ PHẦN" nằm trên 1 dòng; dải thông số 2×2.
-- Còn chờ xác nhận:
-  - Thẻ "Hỗ trợ học phí theo đề án 70% Nhà nước / 30% doanh nghiệp" (bản Word cũ) không có trong tài liệu mới.
-  - Chú thích ảnh sinh viên tập trung với vali (thuchanh6–8).
+- Chủ dự án đã xác nhận: bỏ thẻ hỗ trợ học phí 70/30; chú thích thuchanh6–8 đúng; trường liên kết và địa bàn giữ theo đề án cũ.
+
+## Chỉnh sau góp ý (08/12/2026 tối, Claude)
+- Đã bỏ nội dung hỗ trợ học phí 70% Nhà nước / 30% doanh nghiệp:
+  - trang chủ: thẻ lý do, nay còn 3 thẻ xếp 3 cột;
+  - trang Hồ sơ: câu hỏi FAQ đổi thành "Các khoản hỗ trợ được trao khi nào?";
+  - trang Hồ sơ: mô tả meta.
+- Đầu trang Chương trình:
+  - Bỏ "dành cho hệ cao đẳng" trong tiêu đề.
+  - "“Danh hiệu Kỹ sư thực hành”" thành dòng phụ nhỏ: 15px trên điện thoại, 20px trên máy tính 1280px.
+  - Tăng line-height tiêu đề lên 1.24 (đo: bước dòng 29px với chữ 23.8px ở 360px, 47px với chữ 38.4px ở 1280px), không còn chồng dấu.
+  - Tăng line-height tiêu đề trang chủ lên 1.16.
+- Nút bấm nhỏ lại:
+  - máy tính: 44px (`.btn`) và 46px (`.btn-lg`), chữ 15px;
+  - điện thoại: cao 42px, chữ 14px, rộng theo nội dung, 2 nút đứng cạnh nhau.
+- Ảnh mờ, nguyên nhân:
+  - ảnh xuất ở cạnh dài 1280px trong khi slide lớn hiển thị tới 1200px trên màn hình mật độ điểm ảnh cao;
+  - chất lượng nén next/image mặc định là 75;
+  - `sizes` quá nhỏ cho ảnh 16:9 bị cắt vào khung 4:3;
+  - ảnh lớn bị xoay nghiêng.
+- Ảnh mờ, cách sửa:
+  - Xuất lại toàn bộ 57 ảnh album từ ảnh gốc, cạnh dài tới 2048px, chất lượng WebP 84; ảnh Hàn tải lại 2048px.
+  - `quality` 85 cho slide và ảnh trang Chương trình.
+  - Tăng `sizes`.
+  - Bỏ xoay ở ảnh hero trang chủ và ảnh phụ phần giới thiệu.
+  - Ảnh gốc nhỏ không thể nét hơn: c1, c3, c4, c5, c6, c7, c26 (khoảng 1280px) và a14 (1286px).
+- `AutoSlides` có thêm hàng nút nhỏ dưới ảnh (trước / chấm vị trí / sau / tạm dừng, nút 30px, chấm 24px). Bật ở 4 slide trang Chương trình: hero, Học tại trường, Thực tập tại nhà máy, Cơ hội sau tốt nghiệp. Đã thử bấm nút sau, chấm 3 và tạm dừng: đều hoạt động.
+- Kiểm tra: typecheck và build đạt, 6 trang trả 200; không tràn ngang ở 360px.

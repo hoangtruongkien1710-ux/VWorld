@@ -100,3 +100,5 @@ Trang chủ dùng slide ảnh có điều khiển, khối ảnh kèm giới thi�
 - /chuong-trinh: hero slide a18, thuchanh4, hoc1; giới thiệu a12, a24, a20 + ảnh phụ ht-cong-nghe-cao-ha-noi, ht-gtvt-tw2, ht-viet-han-2; đối tượng hoc3, thuchanh5, hoc8; 4 ngành s-dien-cong-nghiep, s-cat-got-kim-loai, s-cong-nghe-o-to, s-han-dien-lanh; tại trường hoc2, hoc6, hoc9, hoc4; tại doanh nghiệp thuchanh2, thuchanh10, thuchanh1, thuchanh9; lộ trình a25, a26, a23, a28, a27; sau tốt nghiệp thuchanh6, thuchanh8, thuchanh7; slide lớn a22, thuchanh3, ht-viet-han, hoc7, a11, ht-kinh-te-du-lich-ha-noi; liên hệ nền a17.
 - /gioi-thieu: thẻ Doanh nghiệp a9, thuchanh1, a4.
 - /hoat-dong: 5 thẻ c7, ht-gtvt-tw2, a12, hoc5, thuchanh8; thư viện 7 album (thêm "Sinh viên học tại trường", "Thực hành tại doanh nghiệp").
+
+- 08/12/2026 tối: xuất lại toàn bộ ảnh album từ ảnh gốc, cạnh dài tối đa 2048px, WebP chất lượng 84. Ảnh gốc nhỏ hơn 1600px giữ nguyên cỡ: c1, c3, c4, c5, c6, c7, c26, a14. han-dien-lanh.webp tải lại 2048×1435.
