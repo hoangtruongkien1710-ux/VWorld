@@ -18,10 +18,13 @@ export const PHRASES = [
   // Tên công ty không tách dòng (chủ dự án yêu cầu 08/12/2026), cả dạng có gạch nối.
   'V World Group', 'V-World Group', 'V World', 'V-World',
   'pháp lý', 'giấy chứng nhận', 'đăng ký',
+  // Địa danh trong địa chỉ không tách dòng (chủ dự án yêu cầu 08/12/2026).
+  'TP. Bắc Ninh', 'TP.Bắc Ninh', 'Bắc Ninh', 'Phường Tiên Du', 'Tiên Du', 'TDP. Duệ Bao', 'Duệ Bao', 'Hà Nội',
 ]
 // Cụm dài đứng trước để khớp trọn "V World Group" thay vì chỉ "V World".
 const sorted = [...PHRASES].sort((a, b) => b.length - a.length)
-const regex = new RegExp(`(?<![\\p{L}])(?:${sorted.join('|')})(?![\\p{L}])`, 'giu')
+const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+const regex = new RegExp(`(?<![\\p{L}])(?:${sorted.map(escape).join('|')})(?![\\p{L}])`, 'giu')
 const SKIP = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'INPUT', 'OPTION', 'SELECT', 'NOSCRIPT'])
 
 function fix(root: Node) {

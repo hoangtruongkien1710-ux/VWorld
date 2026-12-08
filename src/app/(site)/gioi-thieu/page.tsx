@@ -24,7 +24,7 @@ const audiences = [
 export default function Company() {
   return <>
     <PageHero title="Giới thiệu V World Group" eyebrow="Về công ty" photo={photo('a6')}>
-      Công ty Cổ phần V-World Group kết nối sinh viên cao đẳng với doanh nghiệp sản xuất thông qua chương trình “Sinh viên và Doanh nghiệp”.
+      Công ty Cổ phần V-World Group kết nối sinh viên với doanh nghiệp thông qua chương trình “Sinh viên và Doanh nghiệp”.
     </PageHero>
 
     {/* Giới thiệu */}
