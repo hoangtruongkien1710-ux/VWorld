@@ -38,7 +38,7 @@ export function SiteHeader() {
     <header className={`site-header${transparent ? ' is-transparent' : ' is-solid'}${overHero ? ' over-hero' : ''}${lightHero ? ' hero-light' : ''}${navHidden ? ' nav-hidden' : ''}`}>
       <div className="topbar">
         <div className="wrap topbar-inner">
-          <span>Chương trình Sinh viên và Doanh nghiệp · Bắc Ninh</span>
+          <span>Chương trình Sinh viên và Doanh nghiệp</span>
           <div>
             <a href={`tel:${phone}`}><Phone aria-hidden="true" size={15} />{phoneDisplay}</a>
             <a href={`mailto:${email}`}><Mail aria-hidden="true" size={15} />{email}</a>
