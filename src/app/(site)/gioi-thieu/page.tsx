@@ -32,8 +32,8 @@ export default function Company() {
       <div className="wrap split-feature">
         <Reveal>
           <p className="eyebrow"><span />Chúng tôi là ai</p>
-          <h2>Cùng xây dựng <em>lộ trình nghề</em></h2>
-          <p className="lead">V World Group kết nối trường nghề và doanh nghiệp để người trẻ học tại trường, rèn tay nghề tại nhà máy.</p>
+          <h2>Công ty Cổ phần <em>V-World Group</em></h2>
+          <p className="lead">Đơn vị tiên phong trong lĩnh vực cung ứng nhân lực chất lượng cao và đào tạo gắn liền thực tiễn doanh nghiệp — Kiến tạo giải pháp nhân sự toàn diện, bền vững cho các tập đoàn sản xuất và người lao động.</p>
           <dl className="facts-list">
             <div><dt>Tên công ty</dt><dd>{company}</dd></div>
             <div><dt>Địa chỉ</dt><dd>{address}</dd></div>
