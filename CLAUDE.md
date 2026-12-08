@@ -51,7 +51,11 @@ npm run build
 - Không đặt class `.light`, `.blue`, `.grid` cho thành phần mới (là class cũ của trang con, dễ đụng).
 - **Không có thông tin hỗ trợ học phí 70% Nhà nước / 30% doanh nghiệp** (chủ dự án bỏ 08/12/2026). Tỉ lệ 30/70 trên website chỉ là lý thuyết tại trường / thực hành tại doanh nghiệp.
 - Cỡ nút chuẩn (08/12/2026): `.btn` cao 44px, `.btn-lg` 46px chữ 15px trên máy tính; dưới 740px nút cao 42px chữ 14px, rộng theo nội dung (không kéo hết chiều ngang).
-- Slide ảnh: `AutoSlides` có `controls` (hàng nút nhỏ dưới ảnh: trước/chấm/sau/tạm dừng), `quality` mặc định 85.
+- Slide ảnh: `AutoSlides` có `controls` (hàng nút nhỏ dưới ảnh: trước/chấm/sau), `quality` mặc định 85. **Không có nút tạm dừng/phát** (chủ dự án bỏ 08/12/2026); rê chuột/focus vẫn tạm dừng.
+- **Từ ghép không bị ngắt dòng** (08/12/2026): `KeepPhrases.tsx` (gắn trong layout) thay dấu cách trong các từ ghép ở `PHRASES` (đào tạo, sinh viên, doanh nghiệp, sản xuất, thực hành…) bằng dấu cách không ngắt sau khi trang hiện. Thêm từ mới vào `PHRASES`. CSS `text-wrap: pretty` cho đoạn văn, `balance` cho tiêu đề.
+- **Không ghi "Đông Anh"** ở bất kỳ đâu (chủ dự án bỏ 08/12/2026). Tên trường chính thức giữ nguyên, ví dụ "Trường Cao đẳng nghề Việt Nam – Hàn Quốc thành phố Hà Nội".
+- **Tin tức & sự kiện là dữ liệu MẪU** ở `src/data/news.ts` (một file, có dòng `// MOCK DATA`). Chỉ viết theo hoạt động và ảnh thật, không bịa trích dẫn, tên, số liệu, thành tích. Ngày chỉ ghi khi biết chắc (hiện chỉ bài THPT Giáp Hải 22/01/2026), còn lại để trống và không hiện. Tin tức là mục con của Hoạt động: **không đưa vào menu chính, menu điện thoại hay footer**. Lối vào là mục "Tin tức & sự kiện" trên `/hoat-dong`. Breadcrumb ghi Hoạt động > Tin tức & sự kiện; menu tô "Hoạt động" khi ở `/tin-tuc`.
+- **Form đăng ký** (`ContactForm.tsx`, `registration.ts`): gửi tới `POST /dang-ky/gui` (`src/app/dang-ky/gui/route.ts`), rồi máy chủ chuyển sang Google Apps Script, Apps Script ghi vào Google Sheet. **Không dùng email/SMTP, không mailto cho đăng ký.** Biến chỉ máy chủ: `GOOGLE_SCRIPT_URL`, `GOOGLE_SCRIPT_SECRET`; không commit URL. Chưa có URL thì form báo thật "đang được kích hoạt, gọi 0972 669 883". Mã Apps Script và hướng dẫn ở `docs/google-sheet/`. Phần Hợp tác vẫn là mailto.
 - Thay ảnh thì đồng thời: chuyển sang WebP, cạnh dài tối đa 2048px (từ 08/12/2026, để ảnh lớn không mờ; ảnh gốc nhỏ hơn thì giữ nguyên cỡ), xoay theo EXIF, cập nhật `album.json` và bảng nguồn ảnh trong `kehoach.md`.
 - Ảnh lấy từ bên ngoài phải ghi nguồn, tác giả, giấy phép trong `kehoach.md`. Staging luôn giữ noindex.
 - Không chụp ảnh kiểm tra; chỉ chạy typecheck/build và báo URL xem thử, người dùng tự kiểm tra bằng mắt. Sau đó ghi kết quả vào `tiendo.md` và cập nhật mục Trạng thái bên dưới.
@@ -64,12 +68,12 @@ npm run build
 
 ## Trạng thái (07/12/2026)
 - Đã xong: 6 route trả HTTP 200, build đạt, Payload admin chạy với collection tài khoản quản trị.
-- Giao diện mới phong cách A: **cả 6 trang** + header + footer đã làm lại (05/12/2026). Khối dùng chung cho trang con ở `blocks.tsx` (PageHero, CtaBand, FramedPhoto, SectionHead); `AlbumGallery.tsx` (lọc album), `ContactForm.tsx` (form soạn email, chưa có backend).
+- Giao diện mới phong cách A: **cả 6 trang** + header + footer đã làm lại (05/12/2026). Khối dùng chung cho trang con ở `blocks.tsx` (PageHero, CtaBand, FramedPhoto, SectionHead); `AlbumGallery.tsx` (lọc album), `ContactForm.tsx` (đăng ký → Google Sheet qua `/dang-ky/gui`, hợp tác → mailto). Tin tức: `news.tsx`, `NewsMore.tsx`, dữ liệu mẫu `src/data/news.ts`, route `src/app/(site)/tin-tuc/`.
 - 07/12/2026: sửa theo file "Sửa giao diện Web.docx" hai đợt. Đợt 4: Giới thiệu dùng image box + khối sứ mệnh nền trắng, khoảng cách section gọn (`--section` 44–72px), lộ trình 5 ảnh xếp chồng, thẻ Hoạt động hiện mô tả từ dưới lên. Đợt 3: email group.vworld@gmail.com, hero trượt ngang, slide ảnh lớn thay lưới 6 ảnh, dải trường nền ảnh a15, chữ hero mobile một dòng. Đợt 2: màu `#0B45A8`, đầu trang con nền trắng, slide 3 giây, thẻ lật trang Hoạt động, ảnh minh họa Unsplash ở `public/assets/stock/` (khai báo trong album.json, khóa `stock`, id `s-...`). Đã commit cục bộ, **chưa push** các commit đợt 1–5 + đổi số điện thoại 0972669883 (chờ chủ dự án nhắn "push").
 - Bản xem thử: build ra `.next-preview` (`$env:NEXT_DIST_DIR='.next-preview'; npx next build`) rồi `next start --port 3200`, để không đụng `.next` của dev server khác.
 - `PhotoSlides.tsx`, `MovingPhotoBand.tsx` không còn dùng (chưa xóa được do quyền tệp của tài khoản Codex).
 - GitHub: https://github.com/hoangtruongkien1710-ux/VWorld (nhánh main).
-- Chờ chủ dự án cung cấp: mã số thuế, Zalo, Facebook, logo trường đối tác, lời nhận xét thật của sinh viên/phụ huynh.
+- Chờ chủ dự án cung cấp: URL Apps Script (`/exec`) cho form đăng ký, mã số thuế, Zalo, Facebook, logo trường đối tác, lời nhận xét thật của sinh viên/phụ huynh.
 - Chưa làm:
   - Đưa nội dung vào Payload (block, Global thương hiệu, draft/publish, phân quyền).
   - SEO.

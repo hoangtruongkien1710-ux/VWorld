@@ -36,3 +36,13 @@ Các mục dưới đây đo được. Chưa đạt mục nào thì chưa đư�
 - Ưu tiên ảnh chủ dự án cung cấp theo ba nhóm: sinh viên sau nhập học, hợp tác với cao đẳng/đại học và tư vấn tại THPT. Tên trường trong thư mục ảnh dùng để chú thích hoạt động. Danh sách trường liên kết của chương trình lấy từ bản Word.
 - Có thể dùng ảnh trên mạng làm phần tử giao diện. Khi dùng, ghi nguồn, tác giả và giấy phép nếu có; dùng ảnh hoạt động thực tế của công ty cho các nội dung giới thiệu sự kiện của công ty.
 - Mỗi lần thêm hoặc thay ảnh, cập nhật mục nguồn ảnh trong kehoach.md với thư mục hoặc URL nguồn, tên tệp gốc, tệp dùng trên web và trang/slide sử dụng. Cập nhật album.json nếu thay album. Ghi kết quả thực hiện và kiểm tra vào tiendo.md để AI sau tiếp tục đúng chỗ.
+
+## Quy ước thêm từ đợt 6 (08/12/2026)
+- Từ ghép tiếng Việt không được tách hai dòng, ví dụ "đào tạo", "sinh viên", "doanh nghiệp", "sản xuất". Dùng `KeepPhrases` (danh sách `PHRASES`). Không chèn `&nbsp;` tay vào từng chỗ.
+- Tiêu đề hai vế có thể dùng `.title-lines` (mỗi vế một `span`). Vế đầu không xuống dòng, ví dụ "Học đi đôi với hành," trên điện thoại.
+- Slide không có nút tạm dừng/phát. Chỉ dùng mũi tên và chấm; rê chuột hoặc focus thì dừng.
+- Nút CTA (gọi điện, gửi email) gọn: cao khoảng 42px, rộng theo chữ, đặt cạnh nhau hoặc căn giữa.
+- Không ghi "Đông Anh".
+- Tin tức hiện là dữ liệu mẫu (`src/data/news.ts`), chỉ lấy từ ảnh và sự kiện thật. Không hiện ngày khi chưa biết chắc. Tin tức nằm trong trang Hoạt động, không nằm trong menu hay footer.
+- Form đăng ký lưu vào Google Sheet qua Apps Script (`docs/google-sheet/`), không gửi email. Chưa cấu hình thì báo thật, không giả vờ thành công.
+- Thẻ "V World Group đã làm gì?" chạy slide 3 ảnh/thẻ, mỗi thẻ lệch nhau 0,6 giây. Trong cùng một trang, ảnh slide không trùng ảnh bìa tin tức.

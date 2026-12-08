@@ -190,3 +190,48 @@ Edge đã xác nhận sáu route HTTP 200 ở 390 px và 1440 px, không tràn n
   - Ảnh gốc nhỏ không thể nét hơn: c1, c3, c4, c5, c6, c7, c26 (khoảng 1280px) và a14 (1286px).
 - `AutoSlides` có thêm hàng nút nhỏ dưới ảnh (trước / chấm vị trí / sau / tạm dừng, nút 30px, chấm 24px). Bật ở 4 slide trang Chương trình: hero, Học tại trường, Thực tập tại nhà máy, Cơ hội sau tốt nghiệp. Đã thử bấm nút sau, chấm 3 và tạm dừng: đều hoạt động.
 - Kiểm tra: typecheck và build đạt, 6 trang trả 200; không tràn ngang ở 360px.
+
+## Sửa theo file Word đợt 6 (08/12/2026 tối, Claude)
+1. Hero trang chủ:
+   - Dòng nhấn đổi thành "Kết nối sinh viên với doanh nghiệp".
+   - Đoạn mô tả lấy nguyên văn "Đơn vị tiên phong… và người lao động."
+   - Mô tả meta không dùng câu cũ nên giữ nguyên.
+2. Bỏ link "Xem toàn bộ thư viện" ở khối Hoạt động trang chủ.
+3. Bỏ "Đông Anh" ở trang chủ, trang Chương trình và tệp mẫu cũ `index.html`. Grep toàn repo không còn kết quả.
+4. Tiêu đề lộ trình dùng `.title-lines`: "Học đi đôi với hành," nằm 1 dòng ở 360/390/414px (đã đo).
+5. Nút CTA cuối trang:
+   - Gọn: cao 42px trên điện thoại, rộng theo chữ.
+   - Gọi điện và email nằm cạnh nhau, căn giữa.
+6. `KeepPhrases.tsx` giữ từ ghép không bị ngắt dòng, thêm `text-wrap: pretty` cho đoạn văn.
+   - Đo trên 6 trang + tin tức: không còn từ ghép trong danh sách dùng dấu cách thường.
+   - Không tràn ngang ở 360/390/414/1280px.
+   - HTML do máy chủ trả về vẫn dùng dấu cách thường. Dấu cách không ngắt được thay sau khi trang hiện.
+7. Bỏ nút tạm dừng/phát ở mọi slide. Rê chuột hoặc focus vẫn tạm dừng.
+8. Trang Hoạt động:
+   - 5 thẻ "V World Group đã làm gì?" chạy slide 3 ảnh mỗi thẻ (`RevealCard` dùng `AutoSlides`), lệch nhau 0,6 giây, dừng khi rê chuột hoặc mở mô tả.
+   - Bỏ tiêu đề và đoạn chữ của thư viện, chỉ giữ một h2 ẩn cho trình đọc màn hình.
+9. Tin tức & sự kiện:
+   - Mục trên trang Hoạt động: 1 bài nổi bật, 3 thẻ (mỗi danh mục 1 bài), chip danh mục và "Xem tất cả tin tức".
+   - Trang `/tin-tuc`: hiện 6 bài, nút "Xem thêm bài viết".
+   - Trang `/tin-tuc/danh-muc/[slug]`.
+   - Trang `/tin-tuc/[slug]`: breadcrumb, slide ảnh, nội dung có tiêu đề phụ và ảnh có chú thích, cột phải dính gồm 3 danh mục kèm số bài và "Bài mới nhất", 3 bài liên quan.
+   - Có metadata, canonical, JSON-LD Article và sitemap.
+   - 11 bài mẫu trong `src/data/news.ts`. Chỉ bài THPT Giáp Hải có ngày (22/01/2026), các bài khác không hiện ngày.
+   - Sau chỉ đạo bổ sung: tin tức không có trong menu hay footer. Breadcrumb ghi Hoạt động > Tin tức & sự kiện, menu tô "Hoạt động".
+10. Form đăng ký:
+    - Có 10 trường, trường cao đẳng và ngành là danh sách chọn, kèm lựa chọn "Cần tư vấn thêm".
+    - Có ô đồng ý liên hệ, báo lỗi tiếng Việt cạnh từng ô và focus vào ô lỗi đầu tiên. Máy tính 2 cột, điện thoại 1 cột.
+    - Ban đầu làm theo SMTP, sau đó đổi sang Google Sheet theo chỉ đạo mới: `POST /dang-ky/gui` → Apps Script (`GOOGLE_SCRIPT_URL`, `GOOGLE_SCRIPT_SECRET`) → Sheet. Đã gỡ nodemailer.
+    - Chống spam: ô bẫy, giới hạn 5 lần/giờ mỗi IP, chặn gửi từ tên miền khác.
+    - Chưa có URL thì form báo "đang được kích hoạt, gọi 0972 669 883".
+    - Mã Apps Script và hướng dẫn ở `docs/google-sheet/`.
+- Kiểm tra:
+  - typecheck và build đạt.
+  - 6 trang, `/tin-tuc`, trang danh mục và trang bài đều trả 200; slug sai trả 404.
+  - Thử route với Apps Script giả trên máy (POST, chuyển hướng 302, trả `{"ok":true}`):
+    - chưa cấu hình: 503;
+    - dữ liệu sai: 400 kèm lỗi;
+    - hợp lệ: 200, và Apps Script giả nhận đúng 12 khóa;
+    - ô bẫy: 200 giả;
+    - gửi từ tên miền khác: 403;
+    - lần thứ 6 trong giờ: 429.
