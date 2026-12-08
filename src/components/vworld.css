@@ -970,3 +970,21 @@ address { font-style: normal; }
 .social-links a:hover { background: rgb(255 255 255 / .1); border-color: var(--gold); }
 .social-links svg { color: var(--gold); }
 .footer-social { margin-top: 1.1rem; }
+.news-list { display: grid; gap: .55rem; margin: 0; padding: 1.1rem 1.25rem; border-radius: var(--radius); background: var(--surface); list-style: none; }
+.news-list li { position: relative; padding-left: 1.6rem; line-height: 1.7; }
+.news-list li::before { content: ''; position: absolute; left: .2rem; top: .62em; width: .55rem; height: .55rem; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px rgb(255 194 61 / .25); }
+.news-highlight { margin: .4rem 0 !important; padding: .9rem 1.25rem; border-left: 4px solid var(--gold); border-radius: 0 var(--radius) var(--radius) 0; background: var(--blue-50); color: var(--blue); font-size: clamp(1.05rem, 1.8vw, 1.25rem); font-weight: 700; line-height: 1.5; }
+.news-content h2 { padding-top: .4rem; }
+.social-links-light a { border-color: var(--line); background: #fff; color: var(--ink); }
+.social-links-light a:hover { background: var(--blue-50); border-color: var(--blue); }
+.social-links-light svg { color: var(--blue); }
+/* Màn hình gửi thành công: giữ chiều cao form cũ, nội dung đặt ở cuối khối (chỗ nút Gửi) để không phải cuộn. */
+.form-success { display: grid; align-content: end; }
+.form-success-body { display: grid; justify-items: center; gap: .75rem; text-align: center; }
+.form-success-title:focus { outline: none; }
+.form-success-follow { margin-top: .4rem !important; color: var(--muted); font-size: var(--fs-sm); }
+.form-success a[href^='tel'] { color: var(--blue); font-weight: 700; white-space: nowrap; }
+.footer-legal { display: flex; align-items: flex-start; gap: .55rem; margin-top: 1rem; color: #fff; font-size: var(--fs-sm); line-height: 1.5; text-decoration: underline; text-underline-offset: 3px; }
+.footer-legal svg { flex: none; margin-top: .1rem; color: var(--gold); }
+.footer-legal:hover { color: var(--gold); }
+.form-success .social-links-light svg { color: var(--blue); }

@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { CirclePlay, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
+import { CirclePlay, FileText, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 
 export const navigation = [
   ['/', 'Trang chủ'],
@@ -19,6 +19,8 @@ export const address = 'Số 2 TDP. Duệ Bao, Phường Tiên Du, TP. Bắc Nin
 // Kênh chính thức công ty gửi 08/12/2026. lucide-react 1.x không có icon thương hiệu nên dùng icon chung + chữ.
 export const facebookUrl = 'https://www.facebook.com/profile.php?id=61597186807092'
 export const youtubeUrl = 'https://youtu.be/-M_fQlM50Qs'
+/** Giấy chứng nhận đăng ký doanh nghiệp (Google Drive, công ty gửi 08/12/2026). */
+export const businessLicenseUrl = 'https://drive.google.com/file/d/1xh4p5UUtySAni57e7f4YHHNGVtwm3EQS/view'
 
 /** Liên kết Facebook, YouTube của công ty: mở tab mới, có nhãn tiếng Việt. */
 export function SocialLinks({ className }: { className?: string }) {
@@ -54,6 +56,10 @@ export function SiteFooter() {
           <a href={`mailto:${email}`}><Mail aria-hidden="true" size={18} />{email}</a>
         </address>
         <SocialLinks className="footer-social" />
+        <a className="footer-legal" href={businessLicenseUrl} target="_blank" rel="noopener noreferrer"
+          aria-label="Giấy chứng nhận đăng ký doanh nghiệp của V World Group (mở tab mới)">
+          <FileText aria-hidden="true" size={18} /><span>Pháp lý doanh nghiệp: Giấy chứng nhận đăng ký doanh nghiệp</span>
+        </a>
       </div>
       <div className="footer-map">
         <iframe title={`Bản đồ: ${address}`} loading="lazy" referrerPolicy="no-referrer-when-downgrade"

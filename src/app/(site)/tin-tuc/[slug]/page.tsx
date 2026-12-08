@@ -77,11 +77,15 @@ export default async function NewsDetail({ params }: Props) {
             : <div className="news-cover-single"><FramedPhoto photo={slides[0] ?? cover} sizes="(max-width: 960px) 92vw, 760px" /></div>}
           <p className="news-lead">{post.excerpt}</p>
           <div className="news-content">
-            {post.content.map((block, i) => block.type === 'h2'
-              ? <h2 key={i}>{block.text}</h2>
-              : block.type === 'image'
-                ? <FramedPhoto key={i} photo={photo(block.id)} sizes="(max-width: 960px) 92vw, 760px" />
-                : <p key={i}>{block.text}</p>)}
+            {post.content.map((block, i) => {
+              switch (block.type) {
+                case 'h2': return <h2 key={i}>{block.text}</h2>
+                case 'image': return <FramedPhoto key={i} photo={photo(block.id)} sizes="(max-width: 960px) 92vw, 760px" />
+                case 'list': return <ul key={i} className="news-list">{block.items.map(item => <li key={item}>{item}</li>)}</ul>
+                case 'highlight': return <p key={i} className="news-highlight">{block.text}</p>
+                default: return <p key={i}>{block.text}</p>
+              }
+            })}
           </div>
         </article>
         <NewsSidebar current={post.category} exclude={post.slug} />

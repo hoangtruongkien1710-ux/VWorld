@@ -1,8 +1,8 @@
 'use client'
 
-import { useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { CheckCircle2, Phone, Send } from 'lucide-react'
-import { company, email, phone, phoneDisplay } from './site'
+import { company, email, phone, phoneDisplay, SocialLinks } from './site'
 import {
   collegeOptions, genderOptions, mailBody, mailSubject, majorOptions, validate,
   type FormErrors, type FormValues, type Purpose,
@@ -55,6 +55,12 @@ export function ContactForm({ initialPurpose = 'tu-van' }: { initialPurpose?: Pu
   const [status, setStatus] = useState<Status>('idle')
   const [notice, setNotice] = useState('')
   const busy = useRef(false)
+  // Giữ chiều cao khối khi đổi form ↔ màn hình thành công để trang không giật, không tự cuộn đi chỗ khác.
+  const [lockedHeight, setLockedHeight] = useState<number>()
+  const successRef = useRef<HTMLParagraphElement>(null)
+  useEffect(() => {
+    if (status === 'sent') successRef.current?.focus({ preventScroll: true })
+  }, [status])
 
   function readForm(form: HTMLFormElement) {
     const data = new FormData(form)
@@ -86,6 +92,7 @@ export function ContactForm({ initialPurpose = 'tu-van' }: { initialPurpose?: Pu
     try {
       const result = await sendRegistration(input)
       if (result.status === 'sent') {
+        setLockedHeight(form.offsetHeight)
         setStatus('sent')
         form.reset()
         return
@@ -119,11 +126,17 @@ export function ContactForm({ initialPurpose = 'tu-van' }: { initialPurpose?: Pu
   </div>
 
   if (status === 'sent') {
-    return <div className="contact-form form-success" role="status">
-      <CheckCircle2 aria-hidden="true" size={40} />
-      <p className="form-success-title">Đã gửi đăng ký, Công ty sẽ liên hệ với bạn sớm.</p>
-      <p>Cảm ơn bạn đã gửi thông tin cho {company}.</p>
-      <button type="button" className="btn btn-outline-blue" onClick={() => setStatus('idle')}>Gửi thêm thông tin khác</button>
+    // Màn hình thành công đứng yên tại chỗ (cùng chiều cao với form vừa gửi, nội dung nằm ở vị trí nút Gửi),
+    // chỉ quay lại form khi người dùng bấm "Gửi thêm thông tin khác".
+    return <div className="contact-form form-success" role="status" style={lockedHeight ? { minHeight: lockedHeight } : undefined}>
+      <div className="form-success-body">
+        <CheckCircle2 aria-hidden="true" size={40} />
+        <p className="form-success-title" ref={successRef} tabIndex={-1}>Đã gửi đăng ký, Công ty sẽ liên hệ với bạn sớm.</p>
+        <p>Cảm ơn bạn đã gửi thông tin cho {company}. Cần trao đổi ngay, bạn gọi <a href={`tel:${phone}`}>{phoneDisplay}</a>.</p>
+        <p className="form-success-follow">Theo dõi V World Group:</p>
+        <SocialLinks className="social-links-light" />
+        <button type="button" className="btn btn-outline-blue" onClick={() => { setStatus('idle'); setLockedHeight(undefined) }}>Gửi thêm thông tin khác</button>
+      </div>
     </div>
   }
 

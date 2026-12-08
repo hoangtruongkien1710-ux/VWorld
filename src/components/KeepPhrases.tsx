@@ -15,8 +15,13 @@ export const PHRASES = [
   'phát triển', 'kết nối', 'tốt nghiệp', 'thực hành', 'nhà trường', 'nhà máy', 'việc làm', 'tay nghề',
   'cao đẳng', 'hợp tác', 'tư vấn', 'học sinh', 'nhân lực', 'chương trình', 'hoạt động', 'giới thiệu',
   'liên hệ', 'kỹ sư', 'khai giảng', 'tuyển dụng', 'lao động', 'hướng nghiệp',
+  // Tên công ty không tách dòng (chủ dự án yêu cầu 08/12/2026), cả dạng có gạch nối.
+  'V World Group', 'V-World Group', 'V World', 'V-World',
+  'pháp lý', 'giấy chứng nhận', 'đăng ký',
 ]
-const regex = new RegExp(`(?<![\\p{L}])(?:${PHRASES.join('|')})(?![\\p{L}])`, 'giu')
+// Cụm dài đứng trước để khớp trọn "V World Group" thay vì chỉ "V World".
+const sorted = [...PHRASES].sort((a, b) => b.length - a.length)
+const regex = new RegExp(`(?<![\\p{L}])(?:${sorted.join('|')})(?![\\p{L}])`, 'giu')
 const SKIP = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'INPUT', 'OPTION', 'SELECT', 'NOSCRIPT'])
 
 function fix(root: Node) {
@@ -28,8 +33,9 @@ function fix(root: Node) {
   }
   for (const node of nodes) {
     const value = node.nodeValue ?? ''
-    if (!value.includes(' ') || (node.parentElement && SKIP.has(node.parentElement.tagName))) continue
-    const next = value.replace(regex, match => match.replace(/ /g, ' '))
+    if ((!value.includes(' ') && !value.includes('-')) || (node.parentElement && SKIP.has(node.parentElement.tagName))) continue
+    // Dấu cách → dấu cách không ngắt (U+00A0); sau gạch nối thêm U+2060 để không ngắt ở "V-".
+    const next = value.replace(regex, match => match.replace(/ /g, ' ').replace(/-(?!⁠)/g, '-⁠'))
     if (next !== value) node.nodeValue = next
   }
 }
