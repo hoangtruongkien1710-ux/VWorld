@@ -963,3 +963,10 @@ address { font-style: normal; }
 .form-success svg { color: #1b8a4b; }
 .form-success p { margin: 0; }
 .form-success-title { font-size: 1.2rem; font-weight: 700; }
+
+/* Facebook, YouTube (08/12/2026) */
+.social-links { display: flex; flex-wrap: wrap; gap: .6rem; }
+.social-links a { display: inline-flex; align-items: center; gap: .45rem; min-height: 40px; padding: .45rem .95rem; border: 1px solid rgb(255 255 255 / .3); border-radius: 999px; color: #fff; font-size: var(--fs-sm); font-weight: 600; text-decoration: none; transition: background .2s, border-color .2s; }
+.social-links a:hover { background: rgb(255 255 255 / .1); border-color: var(--gold); }
+.social-links svg { color: var(--gold); }
+.footer-social { margin-top: 1.1rem; }

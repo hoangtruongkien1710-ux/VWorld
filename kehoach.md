@@ -103,3 +103,6 @@ Trang chủ dùng slide ảnh có điều khiển, khối ảnh kèm giới thi�
 - /hoat-dong (đợt 6): 5 thẻ chạy slide c7/c4/c5, ht-viet-han/ht-cong-nghe-cao-ha-noi/c26, a12/a10/a21, hoc5/hoc2/hoc7, thuchanh8/thuchanh2/thuchanh9; tin tức bìa c1, ht-gtvt-tw2, a16, thuchanh6; thư viện 7 album (thêm "Sinh viên học tại trường", "Thực hành tại doanh nghiệp").
 
 - 08/12/2026 tối: xuất lại toàn bộ ảnh album từ ảnh gốc, cạnh dài tối đa 2048px, WebP chất lượng 84. Ảnh gốc nhỏ hơn 1600px giữ nguyên cỡ: c1, c3, c4, c5, c6, c7, c26, a14. han-dien-lanh.webp tải lại 2048×1435.
+
+## Mạng xã hội (08/12/2026)
+- Facebook https://www.facebook.com/profile.php?id=61597186807092 và YouTube https://youtu.be/-M_fQlM50Qs (video "Chương trình Sinh viên và Doanh nghiệp") do công ty cung cấp, khai báo ở `src/components/site.tsx` (`facebookUrl`, `youtubeUrl`, `SocialLinks`). Hiện ở chân trang (mọi trang) và khối liên hệ trang /lien-he, mở tab mới. Chưa nhúng video (chờ chủ dự án đồng ý).

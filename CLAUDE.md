@@ -73,7 +73,7 @@ npm run build
 - Bản xem thử: build ra `.next-preview` (`$env:NEXT_DIST_DIR='.next-preview'; npx next build`) rồi `next start --port 3200`, để không đụng `.next` của dev server khác.
 - `PhotoSlides.tsx`, `MovingPhotoBand.tsx` không còn dùng (chưa xóa được do quyền tệp của tài khoản Codex).
 - GitHub: https://github.com/hoangtruongkien1710-ux/VWorld (nhánh main).
-- Chờ chủ dự án cung cấp: URL Apps Script (`/exec`) cho form đăng ký, mã số thuế, Zalo, Facebook, logo trường đối tác, lời nhận xét thật của sinh viên/phụ huynh.
+- Đã có Facebook và YouTube (08/12/2026, `site.tsx`). Chờ chủ dự án cung cấp: mã số thuế, Zalo, logo trường đối tác, lời nhận xét thật của sinh viên/phụ huynh.
 - Chưa làm:
   - Đưa nội dung vào Payload (block, Global thương hiệu, draft/publish, phân quyền).
   - SEO.

@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { Mail, MapPin, Phone } from 'lucide-react'
+import { CirclePlay, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 
 export const navigation = [
   ['/', 'Trang chủ'],
@@ -16,6 +16,21 @@ export const phoneDisplay = '0972 669 883'
 export const email = 'group.vworld@gmail.com'
 export const company = 'Công ty Cổ phần V-World Group'
 export const address = 'Số 2 TDP. Duệ Bao, Phường Tiên Du, TP. Bắc Ninh'
+// Kênh chính thức công ty gửi 08/12/2026. lucide-react 1.x không có icon thương hiệu nên dùng icon chung + chữ.
+export const facebookUrl = 'https://www.facebook.com/profile.php?id=61597186807092'
+export const youtubeUrl = 'https://youtu.be/-M_fQlM50Qs'
+
+/** Liên kết Facebook, YouTube của công ty: mở tab mới, có nhãn tiếng Việt. */
+export function SocialLinks({ className }: { className?: string }) {
+  return <div className={`social-links${className ? ` ${className}` : ''}`}>
+    <a href={facebookUrl} target="_blank" rel="noopener noreferrer" aria-label="Facebook của V World Group (mở tab mới)">
+      <MessageCircle aria-hidden="true" size={18} />Facebook
+    </a>
+    <a href={youtubeUrl} target="_blank" rel="noopener noreferrer" aria-label="Video V World Group trên YouTube (mở tab mới)">
+      <CirclePlay aria-hidden="true" size={18} />YouTube
+    </a>
+  </div>
+}
 
 export function SiteFooter() {
   const mapQuery = encodeURIComponent(`${address}`)
@@ -38,6 +53,7 @@ export function SiteFooter() {
           <a href={`tel:${phone}`}><Phone aria-hidden="true" size={18} />{phoneDisplay}</a>
           <a href={`mailto:${email}`}><Mail aria-hidden="true" size={18} />{email}</a>
         </address>
+        <SocialLinks className="footer-social" />
       </div>
       <div className="footer-map">
         <iframe title={`Bản đồ: ${address}`} loading="lazy" referrerPolicy="no-referrer-when-downgrade"
