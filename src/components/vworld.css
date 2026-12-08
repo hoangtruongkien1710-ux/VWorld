@@ -988,3 +988,14 @@ address { font-style: normal; }
 .footer-legal svg { flex: none; margin-top: .1rem; color: var(--gold); }
 .footer-legal:hover { color: var(--gold); }
 .form-success .social-links-light svg { color: var(--blue); }
+/* Thẻ "V World Group đã làm gì?" khung ngang (chủ dự án yêu cầu 08/12/2026): 2 thẻ/hàng, tỉ lệ 3:2; điện thoại 4:3. */
+@media (min-width: 1081px) {
+  .reveal-grid > * { flex-basis: calc((100% - 1.5rem) / 2); }
+  .reveal-card { aspect-ratio: 3 / 2; }
+}
+.reveal-card .auto-slide img { object-position: center 40%; }
+/* Điện thoại: thẻ giữ khung ngang 4:3 nhưng tự cao thêm khi mở mô tả dài (không cắt chữ). */
+@media (max-width: 1080px) {
+  .reveal-card { display: flex; flex-direction: column; justify-content: flex-end; overflow: visible; clip-path: inset(0 round var(--radius-lg)); }
+  .reveal-card-body { position: relative; }
+}

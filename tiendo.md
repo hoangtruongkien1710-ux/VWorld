@@ -245,3 +245,12 @@ Edge đã xác nhận sáu route HTTP 200 ở 390 px và 1440 px, không tràn n
   - Gửi thử 1 đăng ký mẫu (tên "Dòng thử website - xin xóa"): Apps Script trả `{"ok":true}`. Chủ dự án cần xóa dòng này trong Sheet.
   - VPS chưa cập nhật.
 - Thêm Facebook và YouTube ở chân trang và trang Liên hệ (commit 91eb9fb).
+- Yêu cầu bổ sung tối 08/12/2026:
+  - Viết lại 11 bài tin mẫu: có danh sách, câu nhấn, lời mời gọi 0972 669 883; thời gian đọc tự tính.
+  - "V World Group" và "V-World Group" không tách dòng (KeepPhrases).
+  - Gửi form thành công: màn hình thành công đứng yên, giữ chiều cao khối, có Facebook/YouTube bên dưới.
+  - Chân trang có link Giấy chứng nhận đăng ký doanh nghiệp (Google Drive).
+  - Thẻ "V World Group đã làm gì?": bỏ ảnh c7 (mờ) ở thẻ Tư vấn, thay bằng c4/c5/c3.
+    - Thẻ chuyển sang khung ngang: máy tính 2 thẻ/hàng, tỉ lệ 3:2; điện thoại 4:3, thẻ tự cao thêm khi mở mô tả dài.
+    - Cả 5 ảnh gốc của thẻ Tư vấn đều là ảnh ngang. c4 là ảnh rất rộng (1280×591) nên bị cắt hai bên.
+    - Tệp c7 vẫn giữ trong album.

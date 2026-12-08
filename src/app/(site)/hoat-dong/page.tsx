@@ -22,7 +22,7 @@ const albumList: Album[] = [
 ]
 
 const themes = [
-  { photos: photoList('c7', 'c4', 'c5'), title: 'Tư vấn hướng nghiệp', text: 'Giới thiệu chương trình cho học sinh khối THPT, trong đó có Chương trình tư vấn, hướng nghiệp năm 2026 tại Trường THPT Giáp Hải, Bắc Ninh.' },
+  { photos: photoList('c4', 'c5', 'c3'), title: 'Tư vấn hướng nghiệp', text: 'Giới thiệu chương trình cho học sinh khối THPT, trong đó có Chương trình tư vấn, hướng nghiệp năm 2026 tại Trường THPT Giáp Hải, Bắc Ninh.' },
   { photos: photoList('ht-viet-han', 'ht-cong-nghe-cao-ha-noi', 'c26'), title: 'Hợp tác với nhà trường', text: 'Làm việc với các trường cao đẳng, trung cấp như Trường Cao đẳng GTVT Trung ương II, Trường Cao đẳng nghề Việt Nam – Hàn Quốc thành phố Hà Nội, Trường Cao đẳng Công nghệ cao Hà Nội về đào tạo và tiếp nhận sinh viên thực hành.' },
   { photos: photoList('a12', 'a10', 'a21'), title: 'Lễ khai giảng cùng sinh viên', text: 'Có mặt trong lễ khai giảng của sinh viên chương trình Sinh viên và Doanh nghiệp tại Trường CĐ Bách khoa Việt Nam, CĐ Công nghệ Hà Nội và CĐ Viglacera.' },
   { photos: photoList('hoc5', 'hoc2', 'hoc7'), title: 'Sinh viên học tại trường', text: 'Sinh viên học lý thuyết, làm việc nhóm tại trường: phần 30% lý thuyết của chương trình.' },
@@ -44,7 +44,7 @@ export default function Activities() {
         <SectionHead eyebrow="Năm nhóm hoạt động" title="V World Group đã làm gì?" center />
         <div className="reveal-grid">
           {themes.map(({ photos, title, text }, i) => <Reveal key={title} delay={i * 0.08}>
-            <RevealCard photos={photos} title={title} text={text} startDelay={i * 600} sizes="(max-width: 960px) 90vw, 380px" />
+            <RevealCard photos={photos} title={title} text={text} startDelay={i * 600} sizes="(max-width: 960px) 90vw, 600px" />
           </Reveal>)}
         </div>
       </div>
