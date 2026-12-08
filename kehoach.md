@@ -13,7 +13,7 @@ Giúp học sinh, gia đình và đối tác hiểu vai trò của Công ty Cổ
 ## Cấu trúc
 1. Trang chủ dùng logo, ảnh sinh viên, giới thiệu ngắn và nút xem chương trình hoặc liên hệ.
 2. Về công ty trình bày vai trò kết nối, sứ mệnh, tầm nhìn và hoạt động hợp tác.
-3. Chương trình Sinh viên và Doanh nghiệp nêu độ tuổi 18–27, các ngành trong Word, lộ trình ba năm và cam kết sau tốt nghiệp.
+3. Chương trình Sinh viên và Doanh nghiệp theo tài liệu công ty gửi 08/12/2026: độ tuổi 18–30, 4 ngành (Điện công nghiệp; Cơ khí cắt gọt kim loại; Công nghệ lắp ráp và sửa chữa ô tô; Hàn / Điện lạnh), 30% lý thuyết – 70% thực hành, toàn khóa 03 năm, cơ hội sau tốt nghiệp.
 4. Trường và hoạt động giới thiệu mạng lưới theo Word, dùng ảnh tư vấn THPT, hợp tác và sinh viên sau nhập học với chú thích đúng ngữ cảnh.
 5. Hướng dẫn tham gia gồm hồ sơ, hỗ trợ, ăn ở, đi lại, thực hành và liên hệ.
 
@@ -47,10 +47,15 @@ Nguồn ảnh hoạt động nằm trong thư mục `../V World Group/` do chủ
 | Nhóm ảnh | Thư mục nguồn, tính từ F:/Web_Kien | Tệp gốc |
 |---|---|---|
 | Tư vấn THPT | V World Group/Tư vấn tại trường Trung học phổ thông | c1.jpg, c3.jpg, c4.jpg, c5.jpg, c6.jpg, c7.jpg |
-| Hợp tác | V World Group/Ảnh hợp tác các trường Cao đẳng, Đại học | a29.jpg, a4.jpg, a5.jpg, a6.jpg, a7.jpg, a9.jpg, c26.jpg |
-| Sinh viên Bách khoa Việt Nam | V World Group/Ảnh cùng sinh viên/Trường Cao đẳng Bách khoa Việt Nam | a15.JPG, a16.JPG, a17.JPG, a18.JPG, a19.JPG, a24.JPG, a25.JPG, a26.JPG |
-| Sinh viên Công nghệ Hà Nội | V World Group/Ảnh cùng sinh viên/Trường Cao đẳng công nghệ Hà Nội | a20.JPG, a21.JPG, a22.JPG, a23.JPG, a27.JPG, a28.JPG |
-| Sinh viên Viglacera | V World Group/Ảnh cùng sinh viên/Trường Cao đẳng Viglacera | a3.jpg, a10.jpg, a11.jpg, a12.jpg, a13.jpg, a14.jpg |
+| Hợp tác | V World Group/Ảnh hợp tác các trường Cao đẳng, Đại học | a29.jpg, a4.jpg, a5.jpg, a6.jpg, a7.jpg, a9.jpg, c26.jpg; bổ sung 08/12: 5 ảnh đặt tên theo trường → ht-cong-nghe-cao-ha-noi, ht-gtvt-tw2, ht-viet-han, ht-viet-han-2, ht-kinh-te-du-lich-ha-noi |
+| Lễ khai giảng: Bách khoa Việt Nam | V World Group/Ảnh cùng sinh viên_lễ khai giảng/Trường Cao đẳng Bách khoa Việt Nam | a15.JPG, a16.JPG, a17.JPG, a18.JPG, a19.JPG, a24.JPG, a25.JPG, a26.JPG |
+| Lễ khai giảng: Công nghệ Hà Nội | V World Group/Ảnh cùng sinh viên_lễ khai giảng/Trường Cao đẳng công nghệ Hà Nội | a20.JPG, a21.JPG, a22.JPG, a23.JPG, a27.JPG, a28.JPG |
+| Lễ khai giảng: Viglacera | V World Group/Ảnh cùng sinh viên_lễ khai giảng/Trường Cao đẳng Viglacera | a3.jpg, a10.jpg, a11.jpg, a12.jpg, a13.jpg, a14.jpg |
+| Sinh viên học tại trường (mới 08/12) | V World Group/Sinh viên học tại trường | hoc1–hoc9.jpg (album `hocTaiTruong`) |
+| Thực hành tại doanh nghiệp (mới 08/12) | V World Group/Sinh viên thực hành tại doanh nghiệp | thuchanh1–thuchanh10.jpg (album `thucHanh`) |
+
+- 08/12/2026: thư mục "Ảnh cùng sinh viên" đổi tên thành "Ảnh cùng sinh viên_lễ khai giảng" (ảnh lễ khai giảng của sinh viên chương trình tại các trường). Chú thích "Cùng sinh viên…" đã đổi thành "Lễ khai giảng của sinh viên chương trình Sinh viên và Doanh nghiệp tại …". Tên trường ảnh hợp tác đọc từ tên tệp và băng rôn: CĐ Công nghệ cao Hà Nội, CĐ GTVT Trung ương II ("Chương trình trao đổi hợp tác"), CĐ nghề Việt Nam – Hàn Quốc thành phố Hà Nội, Trung cấp Kinh tế và Du lịch Hà Nội. Ảnh thuchanh6–8 (sinh viên tập trung với vali) ghi "tập trung trước khi đến doanh nghiệp thực hành", cần chủ dự án xác nhận.
+- Tổng 57 ảnh album + 7 ảnh `stock`.
 
 - 33 ảnh album được chuyển sang WebP ở `public/assets/album/`, giữ nguyên tên tệp trước phần mở rộng. Ảnh được xoay đúng theo EXIF và giới hạn cạnh dài ở 1280 px. Bản gốc nằm trong thư mục tư liệu.
 - `src/components/album.json` lưu đường dẫn web, kích thước và chú thích theo album. Khi thêm ảnh, cập nhật tệp này và dùng chú thích dựa trên tư liệu đã xác nhận. Ảnh trong album sinh viên là ảnh hoạt động theo trường ghi trên thư mục, còn danh sách trường liên kết của chương trình lấy theo đề án Word.
@@ -76,7 +81,10 @@ Chỉ dùng làm ảnh minh họa, chú thích/alt ghi "Ảnh minh họa", khôn
 | dien-cong-nghiep.webp | s-dien-cong-nghiep | https://unsplash.com/photos/PkHf7BUWbtk | Toolmash Expo | /chuong-trinh (Điện công nghiệp) |
 | cong-nghe-o-to.webp | s-cong-nghe-o-to | https://unsplash.com/photos/bEGTsOCnHro | Kate Ibragimova | /chuong-trinh (Công nghệ ô tô) |
 | ky-thuat-co-khi.webp | s-ky-thuat-co-khi | https://unsplash.com/photos/SRqJ3eli-4I | EnCata PD | /chuong-trinh (Kỹ thuật cơ khí) |
-| cat-got-kim-loai.webp | s-cat-got-kim-loai | https://unsplash.com/photos/eaanLTG7TCU | Sven Daniel | /chuong-trinh (Cắt gọt kim loại) |
+| cat-got-kim-loai.webp | s-cat-got-kim-loai | https://unsplash.com/photos/eaanLTG7TCU | Sven Daniel | /chuong-trinh (Cơ khí cắt gọt kim loại) |
+| han-dien-lanh.webp (08/12/2026, 1280px) | s-han-dien-lanh | https://commons.wikimedia.org/wiki/File:Sparks_fly_at_metal_tech_150623-F-CB366-073.jpg (gốc https://www.dvidshub.net/image/2034117) | Airman 1st Class David Owsianka, U.S. Air Force. **Public domain** (Wikimedia Commons, không phải Unsplash; Unsplash chặn trình duyệt tự động) | /chuong-trinh (Hàn / Điện lạnh) |
+
+08/12/2026: s-nha-may và s-ky-thuat-co-khi không còn dùng (thay bằng ảnh thật thuchanh1 ở /gioi-thieu; ngành Cơ khí cắt gọt kim loại dùng s-cat-got-kim-loai).
 
 ### Bố cục ảnh và biểu tượng theo trang
 
@@ -85,4 +93,10 @@ Trang chủ dùng slide ảnh có điều khiển, khối ảnh kèm giới thi�
 ### Ảnh do chủ dự án cung cấp (08/12/2026)
 | Tệp | id | Nguồn | Dùng ở |
 |---|---|---|---|
-| public/assets/anh-nha-may.webp (từ anh-nha-may.jpg, 998×561, giữ nguyên ảnh) | anh-nha-may | Ảnh do chủ dự án cung cấp (anh-nha-may.jpg), có watermark Báo Lao Động và đồng phục Jabil; **cần xác nhận quyền sử dụng**. Không xóa watermark. | /chuong-trinh, khối "Tại doanh nghiệp" |
+| public/assets/anh-nha-may.webp (từ anh-nha-may.jpg, 998×561, giữ nguyên ảnh) | anh-nha-may | Ảnh do chủ dự án cung cấp (anh-nha-may.jpg), có watermark Báo Lao Động và đồng phục Jabil; **cần xác nhận quyền sử dụng**. Không xóa watermark. | **Không còn dùng từ 08/12/2026** (đã thay bằng ảnh thật thư mục "Sinh viên thực hành tại doanh nghiệp") |
+
+### Ảnh theo trang sau đợt sửa 08/12/2026
+- Trang chủ: hero 2 cột, slide a21, thuchanh2, a16; 3 thẻ nổi (Cao đẳng nghề / Vừa học vừa làm / Nhà trường – Doanh nghiệp) và dải 4 thông số (18 – 30, 03 năm, 4 ngành, 30% – 70%) chỉ lấy từ tài liệu chương trình. Hoạt động: 4 thẻ slide (thêm thực hành thuchanh1, thuchanh4, thuchanh10); slide lớn c5, a12, a20, thuchanh3, c7, ht-viet-han.
+- /chuong-trinh: hero slide a18, thuchanh4, hoc1; giới thiệu a12, a24, a20 + ảnh phụ ht-cong-nghe-cao-ha-noi, ht-gtvt-tw2, ht-viet-han-2; đối tượng hoc3, thuchanh5, hoc8; 4 ngành s-dien-cong-nghiep, s-cat-got-kim-loai, s-cong-nghe-o-to, s-han-dien-lanh; tại trường hoc2, hoc6, hoc9, hoc4; tại doanh nghiệp thuchanh2, thuchanh10, thuchanh1, thuchanh9; lộ trình a25, a26, a23, a28, a27; sau tốt nghiệp thuchanh6, thuchanh8, thuchanh7; slide lớn a22, thuchanh3, ht-viet-han, hoc7, a11, ht-kinh-te-du-lich-ha-noi; liên hệ nền a17.
+- /gioi-thieu: thẻ Doanh nghiệp a9, thuchanh1, a4.
+- /hoat-dong: 5 thẻ c7, ht-gtvt-tw2, a12, hoc5, thuchanh8; thư viện 7 album (thêm "Sinh viên học tại trường", "Thực hành tại doanh nghiệp").

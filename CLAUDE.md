@@ -1,6 +1,6 @@
 # CLAUDE.md — Web_VWorld
 
-Website nhiều trang tiếng Việt cho Công ty CP V-World Group (chương trình học nghề cho sinh viên 18–27 tuổi, kết nối trường và doanh nghiệp).
+Website nhiều trang tiếng Việt cho Công ty CP V-World Group (Chương trình Sinh viên và Doanh nghiệp hệ cao đẳng nghề, 18–30 tuổi, kết nối trường và doanh nghiệp).
 
 ## Đọc khi cần (đừng đọc hết mỗi lần)
 - `kinhnghiem.md`: quy ước thiết kế và nội dung, đọc trước khi sửa giao diện hoặc nội dung.
@@ -26,7 +26,7 @@ Next.js 15.4 App Router · TypeScript strict · Payload CMS 3.94.2 · PostgreSQL
   - `PhotoSlides.tsx` (trang Hoạt động), `MovingPhotoBand.tsx` (hiện không dùng).
   - `vworld.css`: design token trong `:root` + toàn bộ style.
 - `src/payload.config.ts`. `src/payload-types.ts` được sinh tự động bằng `npm run generate:types`.
-- `public/assets/`: logo.png, ảnh minh họa, `album/*.webp` (33 ảnh).
+- `public/assets/`: logo.png, ảnh minh họa, `album/*.webp` (57 ảnh: tư vấn THPT, hợp tác, lễ khai giảng theo 3 trường, học tại trường `hoc*`, thực hành tại doanh nghiệp `thuchanh*`), `stock/` (ảnh minh họa ngành).
 - Bỏ qua: `index.html`, `style.css`, `assets/` (bản mẫu cũ), `.next/`, `node_modules/`, `tsconfig.tsbuildinfo`, `package-lock.json`.
 - `smee-release/`: ảnh chụp kiểm tra giao diện.
 
@@ -41,7 +41,8 @@ npm run build
 `.env` chứa bí mật local và đã được gitignore. Không đọc, in hoặc commit giá trị trong đó.
 
 ## Quy tắc bắt buộc
-- Nội dung, tên trường và ngành lấy theo bản Word. **Không** đưa vào khoản tiền gia đình phải nộp. Không tự thêm thành tích, số liệu hay cam kết tuyển dụng.
+- **Nội dung chương trình lấy theo tài liệu công ty gửi 08/12/2026** (đã đưa nguyên văn vào `src/app/(site)/chuong-trinh/page.tsx`): H1 "Chương trình Sinh viên và Doanh nghiệp dành cho hệ cao đẳng “Danh hiệu Kỹ sư thực hành”", 18–30 tuổi, 4 ngành (Điện công nghiệp; Cơ khí cắt gọt kim loại; Công nghệ lắp ráp và sửa chữa ô tô; Hàn / Điện lạnh), 30% lý thuyết – 70% thực hành, toàn khóa 03 năm, trụ sở Số 2 TDP. Duệ Bao, Phường Tiên Du, TP. Bắc Ninh. Trang khác phải khớp trang Chương trình. Thông tin cũ khác (trường liên kết, hồ sơ) lấy theo bản Word.
+- **Không dùng số liệu mẫu trong ảnh bố cục khách gửi** (100%, 150+, 10.000+, 200+, 12+, 05+…): chỉ điền thông tin có trong tài liệu chương trình. **Không** đưa vào khoản tiền gia đình phải nộp. Không tự thêm thành tích, số liệu hay cam kết tuyển dụng.
 - **Không có chương trình học bổng**: không ghi "học bổng"; tên chương trình là "Chương trình Sinh viên và Doanh nghiệp". Văn bằng chỉ ghi "bằng cao đẳng nghề", không ghi "chính quy" (tên trường như "Trường Cao đẳng nghề số 1" giữ nguyên).
 - Trường liên kết lấy theo đề án Word. Tên trường ghi trên thư mục ảnh chỉ dùng để chú thích ảnh.
 - Liên hệ tạm thời: 0972669883 · group.vworld@gmail.com.

@@ -18,7 +18,7 @@ const pillars = [
 const audiences = [
   { title: 'Sinh viên và gia đình', photos: photoList('a10', 'a13', 'a25'), text: 'Chương trình giúp gia đình hình dung con sẽ học nghề gì, thực hành ở đâu và được hỗ trợ những khoản nào trong từng giai đoạn. Sinh viên có cơ hội làm quen với công việc trước khi chọn hướng đi lâu dài.' },
   { title: 'Nhà trường', photos: photoList('a29', 'a7', 'c26'), text: 'V World Group kết nối các trường cao đẳng với đơn vị tiếp nhận thực hành để sinh viên có môi trường vận dụng kiến thức nghề đã học.' },
-  { title: 'Doanh nghiệp', photos: photoList('a9', 'a4', 's-nha-may'), text: 'Thông qua tiếp nhận sinh viên thực hành, doanh nghiệp có thời gian hướng dẫn tác phong, theo dõi sự tiến bộ về tay nghề và tiếp cận nhân sự phù hợp cho nhu cầu tuyển dụng.' },
+  { title: 'Doanh nghiệp', photos: photoList('a9', 'thuchanh1', 'a4'), text: 'Thông qua tiếp nhận sinh viên thực hành, doanh nghiệp có thời gian hướng dẫn tác phong, theo dõi sự tiến bộ về tay nghề và tiếp cận nhân sự phù hợp cho nhu cầu tuyển dụng.' },
 ]
 
 export default function Company() {

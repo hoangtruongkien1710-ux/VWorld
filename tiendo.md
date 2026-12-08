@@ -131,3 +131,37 @@ Edge đã xác nhận sáu route HTTP 200 ở 390 px và 1440 px, không tràn n
 - Chờ tên miền:
   - trỏ bản ghi A, chạy certbot, đổi `SITE_URL`;
   - khi chủ dự án muốn thì bật `SITE_INDEXING=on`.
+
+## Sửa theo file Word đợt 5 (08/12/2026, Claude)
+- Ảnh:
+  - Thêm 24 ảnh mới (WebP, cạnh dài 1280px, xoay theo EXIF):
+    - 9 ảnh "Sinh viên học tại trường";
+    - 10 ảnh "Sinh viên thực hành tại doanh nghiệp";
+    - 5 ảnh hợp tác có tên trường.
+  - Thêm 1 ảnh ngành Hàn (public domain, Wikimedia Commons).
+  - Chú thích ảnh "Cùng sinh viên" đổi thành "Lễ khai giảng…".
+- Trang chủ:
+  - Hero làm lại theo bố cục mẫu của khách: 2 cột, slide ảnh viền trắng, 3 thẻ nổi, dải 4 thông số. Chữ giữ nguyên, câu dẫn tách thành dải nhấn vàng và đoạn mô tả. Không dùng số liệu mẫu.
+  - Hoạt động có thêm thẻ "Thực hành tại doanh nghiệp".
+  - Danh sách ngành, lý do và lộ trình đã khớp tài liệu mới.
+- Trang Chương trình làm lại toàn bộ theo nội dung công ty gửi:
+  - hero 2 cột có slide ảnh;
+  - dải thông tin, thanh 30/70 chạy khi cuộn tới;
+  - giới thiệu nguyên văn kèm slide ảnh lồng nhau;
+  - 3 thẻ đối tượng; 4 ngành;
+  - hai khối Tại trường và Tại doanh nghiệp, mỗi khối là slide ảnh thật;
+  - lộ trình 03 năm;
+  - cơ hội sau tốt nghiệp (giữ điều kiện "nếu đạt yêu cầu tuyển dụng");
+  - slide ảnh lớn; trường và địa bàn; khối liên hệ có địa chỉ.
+  - Bỏ ảnh anh-nha-may có watermark Báo Lao Động.
+- Đồng bộ các trang khác:
+  - địa chỉ mới (footer, Giới thiệu, Liên hệ, bản đồ);
+  - ngành trong form liên hệ;
+  - hồ sơ: bằng THCS, THPT, Sơ cấp hoặc Trung cấp nghề;
+  - Hoạt động: thêm 2 album và 2 thẻ.
+- Kiểm tra:
+  - typecheck và build đạt; 6 trang trả 200 tại http://127.0.0.1:3200.
+  - Đo DOM ở 360px: không tràn ngang; "CÔNG TY CỔ PHẦN" nằm trên 1 dòng; dải thông số 2×2.
+- Còn chờ xác nhận:
+  - Thẻ "Hỗ trợ học phí theo đề án 70% Nhà nước / 30% doanh nghiệp" (bản Word cũ) không có trong tài liệu mới.
+  - Chú thích ảnh sinh viên tập trung với vali (thuchanh6–8).

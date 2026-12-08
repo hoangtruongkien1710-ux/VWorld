@@ -45,9 +45,9 @@ export function ContactForm({ initialPurpose = 'tu-van' }: { initialPurpose?: Pu
             <select name="major" defaultValue="">
               <option value="" disabled>Chọn ngành</option>
               <option>Điện công nghiệp</option>
-              <option>Công nghệ ô tô</option>
-              <option>Kỹ thuật cơ khí</option>
-              <option>Cắt gọt kim loại</option>
+              <option>Cơ khí cắt gọt kim loại</option>
+              <option>Công nghệ lắp ráp và sửa chữa ô tô</option>
+              <option>Hàn / Điện lạnh</option>
               <option>Chưa xác định</option>
             </select>
           </label>

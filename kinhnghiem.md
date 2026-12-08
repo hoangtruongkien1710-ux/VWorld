@@ -28,6 +28,7 @@ Các mục dưới đây đo được. Chưa đạt mục nào thì chưa đư�
 
 ## Nội dung và nguồn ảnh của V World Group
 - Menu điện thoại hiện sẵn dạng nút bấm (3 cột × 2 hàng, mỗi nút cao ≥ 44px), không dùng nút ☰, để người không rành công nghệ nhìn là biết bấm.
+- Nội dung chương trình (08/12/2026) theo tài liệu công ty: 18–30 tuổi; 4 ngành Điện công nghiệp, Cơ khí cắt gọt kim loại, Công nghệ lắp ráp và sửa chữa ô tô, Hàn / Điện lạnh; 30% lý thuyết – 70% thực hành; 03 năm; trụ sở Số 2 TDP. Duệ Bao, Phường Tiên Du, TP. Bắc Ninh. Các trang khác phải khớp trang Chương trình. Ảnh bố cục khách gửi có số liệu mẫu (100%, 150+, 10.000+…): chỉ học bố cục, không dùng số. Thư mục ảnh "Ảnh cùng sinh viên_lễ khai giảng" là ảnh lễ khai giảng, chú thích ghi "Lễ khai giảng…".
 - Không có chương trình học bổng: không dùng chữ "học bổng", gọi đúng tên "Chương trình Sinh viên và Doanh nghiệp". Văn bằng chỉ ghi "bằng cao đẳng nghề", không ghi "chính quy" (chủ dự án lưu ý 08/12/2026).
 - Lấy nội dung, tên trường và ngành từ `../V World Group/V_World_Group_Noi_dung_website.docx`. Theo yêu cầu của chủ dự án, bỏ nội dung về khoản gia đình phải nộp. Thông tin liên hệ tạm thời là 0972669883 và group.vworld@gmail.com.
 - Ưu tiên ảnh chủ dự án cung cấp theo ba nhóm: sinh viên sau nhập học, hợp tác với cao đẳng/đại học và tư vấn tại THPT. Tên trường trong thư mục ảnh dùng để chú thích hoạt động. Danh sách trường liên kết của chương trình lấy từ bản Word.

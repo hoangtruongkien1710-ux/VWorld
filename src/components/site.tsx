@@ -15,7 +15,7 @@ export const phone = '0972669883'
 export const phoneDisplay = '0972 669 883'
 export const email = 'group.vworld@gmail.com'
 export const company = 'Công ty Cổ phần V-World Group'
-export const address = 'Số 02, phường Tiên Du, thành phố Bắc Ninh'
+export const address = 'Số 2 TDP. Duệ Bao, Phường Tiên Du, TP. Bắc Ninh'
 
 export function SiteFooter() {
   const mapQuery = encodeURIComponent(`${address}`)
