@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { useEffect, useState } from 'react'
-import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import type { AlbumPhoto } from './photos'
 
 /**
@@ -12,26 +12,28 @@ import type { AlbumPhoto } from './photos'
  * khi đó chỉ mờ dần, không trượt/phóng (xem vworld.css). Ảnh đầu được tải trước.
  * `decorative`: ảnh nền thuần trang trí (alt rỗng, ẩn với trình đọc màn hình).
  * `effect`: 'fade' (mờ dần, mặc định) hoặc 'slide' (trượt ngang).
- * `controls`: hàng nút nhỏ dưới ảnh (ảnh trước, chấm vị trí, ảnh sau, tạm dừng/phát).
+ * `controls`: hàng nút nhỏ dưới ảnh (ảnh trước, chấm vị trí, ảnh sau). Không có nút tạm dừng (chủ dự án bỏ 08/12/2026).
  *   Bấm nút thì đếm lại thời gian từ đầu. Khi bật, `className` áp cho khung ảnh, khối ngoài là `.auto-slides-frame`.
+ * `paused`: tạm dừng từ bên ngoài (ví dụ thẻ đang được rê chuột). `startDelay`: chờ thêm (ms) trước lần đổi ảnh đầu,
+ *   để nhiều slide cạnh nhau không đổi ảnh cùng lúc.
  * `quality`: chất lượng nén của next/image (mặc định 85 để ảnh lớn không bị mờ).
  */
-export function AutoSlides({ photos, className, sizes, interval = 3000, priority = false, decorative = false, label, effect = 'fade', pauseOnHover = true, controls = false, quality = 85 }: {
+export function AutoSlides({ photos, className, sizes, interval = 3000, priority = false, decorative = false, label, effect = 'fade', pauseOnHover = true, controls = false, quality = 85, paused = false, startDelay = 0 }: {
   photos: AlbumPhoto[]; className?: string; sizes: string; interval?: number
   priority?: boolean; decorative?: boolean; label?: string; effect?: 'fade' | 'slide'; pauseOnHover?: boolean
-  controls?: boolean; quality?: number
+  controls?: boolean; quality?: number; paused?: boolean; startDelay?: number
 }) {
   const [index, setIndex] = useState(0)
   const [hold, setHold] = useState(false)
-  const [paused, setPaused] = useState(false)
+  const [moved, setMoved] = useState(false)
   const count = photos.length
   useEffect(() => {
     if (hold || paused || count < 2) return
-    const timer = window.setTimeout(() => setIndex(current => (current + 1) % count), interval)
+    const timer = window.setTimeout(() => { setMoved(true); setIndex(current => (current + 1) % count) }, moved ? interval : interval + startDelay)
     return () => window.clearTimeout(timer)
-  }, [hold, paused, interval, count, index])
+  }, [hold, paused, interval, count, index, moved, startDelay])
 
-  const go = (next: number) => setIndex((next + count) % count)
+  const go = (next: number) => { setMoved(true); setIndex((next + count) % count) }
   const position = (i: number) => i === index ? 'active' : i === (index - 1 + count) % count ? 'prev' : 'next'
 
   const stage = <div className={`auto-slides is-${effect}${className ? ` ${className}` : ''}`}
@@ -57,10 +59,6 @@ export function AutoSlides({ photos, className, sizes, interval = 3000, priority
           aria-label={`Chuyển đến ảnh ${i + 1}`} onClick={() => go(i)} />)}
       </div>
       <button type="button" className="slide-nav-btn" onClick={() => go(index + 1)} aria-label="Ảnh sau"><ChevronRight aria-hidden="true" size={16} /></button>
-      <button type="button" className="slide-nav-btn" onClick={() => setPaused(value => !value)}
-        aria-label={paused ? 'Tiếp tục tự chạy' : 'Tạm dừng tự chạy'} aria-pressed={paused}>
-        {paused ? <Play aria-hidden="true" size={14} /> : <Pause aria-hidden="true" size={14} />}
-      </button>
     </div>
   </div>
 }

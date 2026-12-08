@@ -54,7 +54,7 @@ const careers = [
   { icon: Plane, title: 'Cơ hội tu nghiệp nước ngoài', text: 'Sinh viên có thành tích học tập tốt và năng lực ngoại ngữ đạt chuẩn sẽ được xem xét đề cử tham gia các chương trình tu nghiệp, làm việc tại Đức, Úc, Nhật Bản, Hàn Quốc, Đài Loan... theo nguyện vọng và năng lực thực tế.' },
 ]
 
-const linkedSchools = ['Trường Cao đẳng nghề số 1 – Bộ Quốc phòng', 'Trường Cao đẳng nghề Việt Nam – Hàn Quốc tại Đông Anh, Hà Nội']
+const linkedSchools = ['Trường Cao đẳng nghề số 1 – Bộ Quốc phòng', 'Trường Cao đẳng nghề Việt Nam – Hàn Quốc']
 const areas = [
   { name: 'KCN An Phát', place: 'Hải Dương' },
   { name: 'KCN Tràng Duệ', place: 'Hải Phòng' },

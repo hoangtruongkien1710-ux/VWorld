@@ -3,7 +3,11 @@ import { AlbumGallery, type Album } from '../../../components/AlbumGallery'
 import { CtaBand, PageHero, SectionHead } from '../../../components/blocks'
 import { RevealCard } from '../../../components/RevealCard'
 import { Reveal } from '../../../components/Reveal'
-import { albums, photo } from '../../../components/photos'
+import Link from 'next/link'
+import { ChevronRight } from 'lucide-react'
+import { NewsCard, NewsChips, NewsFeatured } from '../../../components/news'
+import { newsCategories, newsPosts } from '../../../data/news'
+import { albums, photo, photoList } from '../../../components/photos'
 
 export const metadata: Metadata = { title: 'Hoạt động', description: 'Thư viện ảnh tư vấn hướng nghiệp tại trường THPT, hợp tác với các trường, lễ khai giảng, sinh viên học tại trường và thực hành tại doanh nghiệp.' }
 
@@ -18,12 +22,16 @@ const albumList: Album[] = [
 ]
 
 const themes = [
-  { photo: photo('c7'), title: 'Tư vấn hướng nghiệp', text: 'Giới thiệu chương trình cho học sinh khối THPT, trong đó có Chương trình tư vấn, hướng nghiệp năm 2026 tại Trường THPT Giáp Hải, Bắc Ninh.' },
-  { photo: photo('ht-gtvt-tw2'), title: 'Hợp tác với nhà trường', text: 'Làm việc với các trường cao đẳng, trung cấp như Trường Cao đẳng GTVT Trung ương II, Trường Cao đẳng nghề Việt Nam – Hàn Quốc thành phố Hà Nội, Trường Cao đẳng Công nghệ cao Hà Nội về đào tạo và tiếp nhận sinh viên thực hành.' },
-  { photo: photo('a12'), title: 'Lễ khai giảng cùng sinh viên', text: 'Có mặt trong lễ khai giảng của sinh viên chương trình Sinh viên và Doanh nghiệp tại Trường CĐ Bách khoa Việt Nam, CĐ Công nghệ Hà Nội và CĐ Viglacera.' },
-  { photo: photo('hoc5'), title: 'Sinh viên học tại trường', text: 'Sinh viên học lý thuyết, làm việc nhóm tại trường: phần 30% lý thuyết của chương trình.' },
-  { photo: photo('thuchanh8'), title: 'Thực hành tại doanh nghiệp', text: 'Sinh viên đến doanh nghiệp tiếp nhận, làm quen với nhà xưởng và dây chuyền sản xuất: phần 70% thực hành của chương trình.' },
+  { photos: photoList('c7', 'c4', 'c5'), title: 'Tư vấn hướng nghiệp', text: 'Giới thiệu chương trình cho học sinh khối THPT, trong đó có Chương trình tư vấn, hướng nghiệp năm 2026 tại Trường THPT Giáp Hải, Bắc Ninh.' },
+  { photos: photoList('ht-viet-han', 'ht-cong-nghe-cao-ha-noi', 'c26'), title: 'Hợp tác với nhà trường', text: 'Làm việc với các trường cao đẳng, trung cấp như Trường Cao đẳng GTVT Trung ương II, Trường Cao đẳng nghề Việt Nam – Hàn Quốc thành phố Hà Nội, Trường Cao đẳng Công nghệ cao Hà Nội về đào tạo và tiếp nhận sinh viên thực hành.' },
+  { photos: photoList('a12', 'a10', 'a21'), title: 'Lễ khai giảng cùng sinh viên', text: 'Có mặt trong lễ khai giảng của sinh viên chương trình Sinh viên và Doanh nghiệp tại Trường CĐ Bách khoa Việt Nam, CĐ Công nghệ Hà Nội và CĐ Viglacera.' },
+  { photos: photoList('hoc5', 'hoc2', 'hoc7'), title: 'Sinh viên học tại trường', text: 'Sinh viên học lý thuyết, làm việc nhóm tại trường: phần 30% lý thuyết của chương trình.' },
+  { photos: photoList('thuchanh8', 'thuchanh2', 'thuchanh9'), title: 'Thực hành tại doanh nghiệp', text: 'Sinh viên đến doanh nghiệp tiếp nhận, làm quen với nhà xưởng và dây chuyền sản xuất: phần 70% thực hành của chương trình.' },
 ]
+
+// Tin tức: 1 bài nổi bật + bài mới nhất của từng danh mục (ảnh bìa không trùng ảnh thẻ phía trên).
+const featured = newsPosts[0]
+const newsPicks = newsCategories.flatMap(item => newsPosts.find(post => post.category === item.slug && post !== featured) ?? [])
 
 export default function Activities() {
   return <>
@@ -35,18 +43,31 @@ export default function Activities() {
       <div className="wrap">
         <SectionHead eyebrow="Năm nhóm hoạt động" title="V World Group đã làm gì?" center />
         <div className="reveal-grid">
-          {themes.map(({ photo: item, title, text }, i) => <Reveal key={title} delay={i * 0.08}>
-            <RevealCard photo={item} title={title} text={text} sizes="(max-width: 960px) 90vw, 380px" />
+          {themes.map(({ photos, title, text }, i) => <Reveal key={title} delay={i * 0.08}>
+            <RevealCard photos={photos} title={title} text={text} startDelay={i * 600} sizes="(max-width: 960px) 90vw, 380px" />
           </Reveal>)}
         </div>
       </div>
     </section>
 
-    <section className="section">
+    <section className="section" id="tin-tuc" aria-labelledby="tin-tuc-title">
       <div className="wrap">
-        <SectionHead eyebrow="Thư viện ảnh" title="Duyệt ảnh theo từng album">
-          Ảnh do V World Group ghi lại tại các hoạt động. Tên trường trong album là nơi diễn ra lễ khai giảng.
-        </SectionHead>
+        <Reveal className="section-head">
+          <p className="eyebrow"><span />Cập nhật</p>
+          <h2 id="tin-tuc-title">Tin tức &amp; sự kiện</h2>
+        </Reveal>
+        <NewsChips />
+        <NewsFeatured post={featured} />
+        <div className="news-grid">{newsPicks.map(post => <NewsCard key={post.slug} post={post} />)}</div>
+        <div className="news-section-foot">
+          <Link className="link-arrow" href="/tin-tuc">Xem tất cả tin tức <ChevronRight aria-hidden="true" size={18} /></Link>
+        </div>
+      </div>
+    </section>
+
+    <section className="section section-tint">
+      <div className="wrap">
+        <h2 className="sr-only">Thư viện ảnh</h2>
         <AlbumGallery albums={albumList} />
       </div>
     </section>

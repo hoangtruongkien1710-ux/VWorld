@@ -3,6 +3,7 @@ import { Be_Vietnam_Pro } from 'next/font/google'
 import type { ReactNode } from 'react'
 import { SiteFooter } from '../../components/site'
 import { SiteHeader } from '../../components/SiteHeader'
+import { KeepPhrases } from '../../components/KeepPhrases'
 import { allowIndexing, siteUrl } from '../../components/siteEnv'
 import '../../components/vworld.css'
 
@@ -26,6 +27,6 @@ export default function Layout({ children }: { children: ReactNode }) {
     <head>
       <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('reveal-ready')" }} />
     </head>
-    <body><SiteHeader /><main id="main" tabIndex={-1}>{children}</main><SiteFooter /></body>
+    <body><SiteHeader /><main id="main" tabIndex={-1}>{children}</main><SiteFooter /><KeepPhrases /></body>
   </html>
 }

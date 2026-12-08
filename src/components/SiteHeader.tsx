@@ -55,7 +55,7 @@ export function SiteHeader() {
         <nav className="main-nav" aria-label="Điều hướng chính">
           {navigation.map(([href, label], i) =>
             <Link key={href} href={href} className={i === 0 || i === last ? 'nav-extra' : undefined}
-              aria-current={pathname === href ? 'page' : undefined}>{label}</Link>)}
+              aria-current={pathname === href || (href === '/hoat-dong' && pathname.startsWith('/tin-tuc')) ? 'page' : undefined}>{label}</Link>)}
         </nav>
         <div className="bar-actions">
           <Link className="btn btn-gold" href="/lien-he">Nhận tư vấn</Link>

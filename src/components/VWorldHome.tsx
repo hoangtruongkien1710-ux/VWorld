@@ -52,7 +52,7 @@ const activities = [
 
 const linkedSchools = [
   'Trường Cao đẳng nghề số 1 – Bộ Quốc phòng',
-  'Trường Cao đẳng nghề Việt Nam – Hàn Quốc (Đông Anh, Hà Nội)',
+  'Trường Cao đẳng nghề Việt Nam – Hàn Quốc',
 ]
 const activitySchools = [
   'Trường Cao đẳng Bách khoa Việt Nam',
@@ -102,8 +102,8 @@ export default function VWorldHome() {
         <div className="home-hero-content">
           <p className="hero-kicker"><GraduationCap aria-hidden="true" size={18} />Chương trình Sinh viên và Doanh nghiệp</p>
           <h1 id="hero-title" className="hero-title"><span>Công ty Cổ phần</span> <span className="hero-title-brand">V-World Group</span></h1>
-          <p className="hero-highlight">Kết nối sinh viên cao đẳng với doanh nghiệp sản xuất</p>
-          <p className="hero-lead">Học chuyên môn tại trường, rèn tay nghề tại nhà máy và tiếp cận công việc sau khi tốt nghiệp.</p>
+          <p className="hero-highlight">Kết nối sinh viên với doanh nghiệp</p>
+          <p className="hero-lead">Đơn vị tiên phong trong lĩnh vực cung ứng nhân lực chất lượng cao và đào tạo gắn liền thực tiễn doanh nghiệp — Kiến tạo giải pháp nhân sự toàn diện, bền vững cho các tập đoàn sản xuất và người lao động.</p>
           <div className="actions">
             <Link className="btn btn-lg" href="/chuong-trinh">Khám phá chương trình<ArrowRight aria-hidden="true" size={20} /></Link>
             <Link className="btn btn-outline-blue btn-lg" href="/lien-he">Nhận tư vấn</Link>
@@ -157,7 +157,6 @@ export default function VWorldHome() {
             <p className="eyebrow"><span />Hoạt động của công ty</p>
             <h2>Đồng hành cùng nhà trường và sinh viên</h2>
           </div>
-          <Link className="link-arrow" href="/hoat-dong">Xem toàn bộ thư viện<ArrowRight aria-hidden="true" size={18} /></Link>
         </Reveal>
         <div className="activity-cards">
           {activities.map(({ title, text, photos }, i) => <Reveal as="article" className="activity-card" key={title} delay={i * 0.08}>
@@ -242,7 +241,7 @@ export default function VWorldHome() {
         <div>
           <Reveal className="section-head">
             <p className="eyebrow"><span />Lộ trình toàn khóa 03 năm</p>
-            <h2>Học đi đôi với hành, tay nghề tăng theo từng năm</h2>
+            <h2 className="title-lines"><span>Học đi đôi với hành,</span> <span>tay nghề tăng theo từng năm</span></h2>
           </Reveal>
           <ol className="timeline">
             {years.map((item, i) => <Reveal as="li" key={item.year} delay={i * 0.08}>
