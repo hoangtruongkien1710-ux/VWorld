@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { AutoSlides } from '../../../components/AutoSlides'
 import Link from 'next/link'
 import { ArrowRight, Eye, GraduationCap, Handshake, Network, Sprout, Target } from 'lucide-react'
-import { CtaBand, FramedPhoto, PageHero, SectionHead } from '../../../components/blocks'
+import { CtaBand, PageHero, SectionHead } from '../../../components/blocks'
 import { Reveal } from '../../../components/Reveal'
 import { photo, photoList } from '../../../components/photos'
 import { address, company } from '../../../components/site'
@@ -32,15 +32,20 @@ export default function Company() {
       <div className="wrap split-feature">
         <Reveal>
           <p className="eyebrow"><span />Chúng tôi là ai</p>
-          <h2>Từ Bắc Ninh, cùng nhà trường và doanh nghiệp <em>xây dựng lộ trình nghề</em></h2>
-          <p className="lead">V World Group cùng các trường nghề và doanh nghiệp tiếp nhận xây dựng lộ trình để người trẻ học chuyên môn tại trường, rèn tay nghề tại nhà máy và tiếp cận công việc sau khi tốt nghiệp.</p>
+          <h2>Cùng xây dựng <em>lộ trình nghề</em></h2>
+          <p className="lead">V World Group kết nối trường nghề và doanh nghiệp để người trẻ học tại trường, rèn tay nghề tại nhà máy.</p>
           <dl className="facts-list">
             <div><dt>Tên công ty</dt><dd>{company}</dd></div>
             <div><dt>Địa chỉ</dt><dd>{address}</dd></div>
             <div><dt>Chương trình</dt><dd>Sinh viên và Doanh nghiệp</dd></div>
           </dl>
         </Reveal>
-        <Reveal delay={0.1}><FramedPhoto photo={photo('a5')} className="tilt" caption={false} /></Reveal>
+        <Reveal delay={0.1}>
+          {/* Khung thẳng, slide ảnh hoạt động thật (chủ dự án yêu cầu 09/12/2026: bỏ nghiêng, có slide). */}
+          <div className="framed about-slides">
+            <AutoSlides photos={photoList('a5', 'a21', 'hoc3', 'thuchanh3', 'a18')} className="image-box-media" label="Ảnh hoạt động của V World Group" sizes="(max-width: 960px) 90vw, 560px" controls />
+          </div>
+        </Reveal>
       </div>
     </section>
 

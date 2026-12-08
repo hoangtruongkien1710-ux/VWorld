@@ -999,3 +999,6 @@ address { font-style: normal; }
   .reveal-card { display: flex; flex-direction: column; justify-content: flex-end; overflow: visible; clip-path: inset(0 round var(--radius-lg)); }
   .reveal-card-body { position: relative; }
 }
+/* Giới thiệu "Chúng tôi là ai": khung ảnh thẳng, slide ảnh (09/12/2026). */
+.about-slides { padding: .6rem; box-shadow: 0 18px 40px -24px rgb(11 18 51 / .35); }
+.about-slides .auto-slide img { object-position: center 40%; }

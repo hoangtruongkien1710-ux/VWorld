@@ -254,3 +254,4 @@ Edge đã xác nhận sáu route HTTP 200 ở 390 px và 1440 px, không tràn n
     - Thẻ chuyển sang khung ngang: máy tính 2 thẻ/hàng, tỉ lệ 3:2; điện thoại 4:3, thẻ tự cao thêm khi mở mô tả dài.
     - Cả 5 ảnh gốc của thẻ Tư vấn đều là ảnh ngang. c4 là ảnh rất rộng (1280×591) nên bị cắt hai bên.
     - Tệp c7 vẫn giữ trong album.
+- 09/12/2026: Giới thiệu, mục "Chúng tôi là ai": tiêu đề rút gọn "Cùng xây dựng lộ trình nghề", đoạn dẫn 1 câu; ảnh bên phải bỏ nghiêng, thành khung thẳng có slide 5 ảnh (a5, a21, hoc3, thuchanh3, a18) kèm nút trước/sau.
