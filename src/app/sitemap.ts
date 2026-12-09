@@ -1,13 +1,18 @@
 import type { MetadataRoute } from 'next'
-import { siteRoutes, siteUrl } from '../components/siteEnv'
-import { newsCategories, newsPosts } from '../data/news'
+import { newsIndexable, siteRoutes, siteUrl } from '../components/siteEnv'
+import { newsCategories } from '../data/news'
+import { getNewsPosts } from '../lib/news'
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 3600
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: MetadataRoute.Sitemap = siteRoutes.map(route => ({
     url: `${siteUrl}${route === '/' ? '' : route}`,
     changeFrequency: 'monthly',
     priority: route === '/' ? 1 : 0.7,
   }))
+  if (!newsIndexable) return pages // tin mẫu/chưa bật: chưa đưa vào sơ đồ trang
+  const newsPosts = await getNewsPosts()
   const news: MetadataRoute.Sitemap = [
     { url: `${siteUrl}/tin-tuc`, changeFrequency: 'weekly', priority: 0.6 },
     ...newsCategories.map(item => ({ url: `${siteUrl}/tin-tuc/danh-muc/${item.slug}`, changeFrequency: 'weekly' as const, priority: 0.5 })),

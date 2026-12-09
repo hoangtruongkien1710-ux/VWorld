@@ -1,7 +1,10 @@
 import type { Metadata } from 'next'
 import { NewsCard, NewsChips, NewsHero } from '../../../components/news'
 import { NewsMore } from '../../../components/NewsMore'
-import { newsPosts } from '../../../data/news'
+import { getNewsPosts } from '../../../lib/news'
+
+// Tin tức đọc từ Payload mỗi lần mở trang, để bài vừa xuất bản/sửa/xóa hiện ngay.
+export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: 'Tin tức & sự kiện',
@@ -9,7 +12,8 @@ export const metadata: Metadata = {
   alternates: { canonical: '/tin-tuc' },
 }
 
-export default function NewsIndex() {
+export default async function NewsIndex() {
+  const newsPosts = await getNewsPosts()
   return <>
     <NewsHero title="Tin tức & sự kiện" crumbs={[{ href: '/hoat-dong', label: 'Hoạt động' }]}>
       Hoạt động của V World Group, sinh viên tại trường và sinh viên tại doanh nghiệp.
@@ -17,7 +21,9 @@ export default function NewsIndex() {
     <section className="section">
       <div className="wrap">
         <NewsChips />
-        <NewsMore>{newsPosts.map(post => <NewsCard key={post.slug} post={post} />)}</NewsMore>
+        {newsPosts.length
+          ? <NewsMore>{newsPosts.map(post => <NewsCard key={post.slug} post={post} />)}</NewsMore>
+          : <p className="news-empty">Tin tức đang được cập nhật.</p>}
       </div>
     </section>
   </>

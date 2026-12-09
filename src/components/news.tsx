@@ -2,21 +2,22 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { CalendarDays, ChevronRight, Clock } from 'lucide-react'
-import { categoryName, coverOf, formatDate, newsCategories, newsPosts, postsIn, type NewsPost } from '../data/news'
+import { newsCategories } from '../data/news'
+import { categoryName, formatDate, getNewsPosts, type NewsItem } from '../lib/news'
 import { photo } from './photos'
 
 /**
- * Các khối dùng chung cho mục Tin tức & sự kiện (dữ liệu mẫu ở src/data/news.ts).
+ * Các khối dùng chung cho mục Tin tức & sự kiện (bài viết đăng trong Payload CMS, xem src/lib/news.ts).
  * Tin tức là mục con của trang Hoạt động (chủ dự án yêu cầu 08/12/2026): KHÔNG đưa vào menu chính, menu mobile
  * hay footer. Lối vào: mục "Tin tức & sự kiện" trên /hoat-dong. Breadcrumb: Hoạt động > Tin tức & sự kiện;
  * menu tô mục Hoạt động khi đang ở /tin-tuc.
  */
 
-export const newsHref = (post: NewsPost) => `/tin-tuc/${post.slug}`
+export const newsHref = (post: NewsItem) => `/tin-tuc/${post.slug}`
 export const categoryHref = (slug: string) => `/tin-tuc/danh-muc/${slug}`
 
 /** Ngày + thời gian đọc. Bài chưa rõ ngày thì không hiện ngày. */
-export function NewsMeta({ post, withCategory = false }: { post: NewsPost; withCategory?: boolean }) {
+export function NewsMeta({ post, withCategory = false }: { post: NewsItem; withCategory?: boolean }) {
   return <p className="news-meta">
     {withCategory ? <Link className="news-cat" href={categoryHref(post.category)}>{categoryName(post.category)}</Link> : null}
     {post.date ? <span><CalendarDays aria-hidden="true" size={15} /><time dateTime={post.date}>{formatDate(post.date)}</time></span> : null}
@@ -24,8 +25,8 @@ export function NewsMeta({ post, withCategory = false }: { post: NewsPost; withC
   </p>
 }
 
-export function NewsCard({ post, sizes = '(max-width: 740px) 92vw, (max-width: 1080px) 45vw, 360px' }: { post: NewsPost; sizes?: string }) {
-  const cover = coverOf(post)
+export function NewsCard({ post, sizes = '(max-width: 740px) 92vw, (max-width: 1080px) 45vw, 360px' }: { post: NewsItem; sizes?: string }) {
+  const cover = post.cover
   return <article className="news-card">
     <Link href={newsHref(post)} className="news-card-media" tabIndex={-1} aria-hidden="true">
       <Image src={cover.src} alt="" fill sizes={sizes} />
@@ -39,8 +40,8 @@ export function NewsCard({ post, sizes = '(max-width: 740px) 92vw, (max-width: 1
   </article>
 }
 
-export function NewsFeatured({ post }: { post: NewsPost }) {
-  const cover = coverOf(post)
+export function NewsFeatured({ post }: { post: NewsItem }) {
+  const cover = post.cover
   return <article className="news-featured">
     <Link href={newsHref(post)} className="news-featured-media" tabIndex={-1} aria-hidden="true">
       <Image src={cover.src} alt="" fill sizes="(max-width: 960px) 92vw, 640px" />
@@ -56,11 +57,13 @@ export function NewsFeatured({ post }: { post: NewsPost }) {
 }
 
 /** Nút lọc nhanh theo danh mục (là liên kết tới trang danh mục). */
-export function NewsChips({ current }: { current?: string }) {
+export async function NewsChips({ current }: { current?: string }) {
+  const posts = await getNewsPosts()
+  const count = (slug: string) => posts.filter(item => item.category === slug).length
   return <nav className="news-chips" aria-label="Danh mục tin tức">
-    <Link href="/tin-tuc" aria-current={!current ? 'page' : undefined}>Tất cả <span>{newsPosts.length}</span></Link>
+    <Link href="/tin-tuc" aria-current={!current ? 'page' : undefined}>Tất cả <span>{posts.length}</span></Link>
     {newsCategories.map(item => <Link key={item.slug} href={categoryHref(item.slug)} aria-current={current === item.slug ? 'page' : undefined}>
-      {item.name} <span>{postsIn(item.slug).length}</span>
+      {item.name} <span>{count(item.slug)}</span>
     </Link>)}
   </nav>
 }
@@ -85,15 +88,16 @@ export function NewsHero({ title, crumbs, children }: { title: string; crumbs: {
 }
 
 /** Cột phải trang chi tiết: đúng 3 danh mục kèm số bài, danh mục hiện tại được tô; thêm vài bài mới. */
-export function NewsSidebar({ current, exclude }: { current: string; exclude: string }) {
-  const latest = newsPosts.filter(item => item.slug !== exclude).slice(0, 4)
+export async function NewsSidebar({ current, exclude }: { current: string; exclude: string }) {
+  const posts = await getNewsPosts()
+  const latest = posts.filter(item => item.slug !== exclude).slice(0, 4)
   return <aside className="news-sidebar" aria-label="Danh mục bài viết">
     <div className="news-side-box">
       <h2>Danh mục bài viết</h2>
       <ul className="news-side-cats">
         {newsCategories.map(item => <li key={item.slug}>
           <Link href={categoryHref(item.slug)} aria-current={current === item.slug ? 'true' : undefined}>
-            <span>{item.name}</span><span className="news-count">{postsIn(item.slug).length}</span>
+            <span>{item.name}</span><span className="news-count">{posts.filter(post => post.category === item.slug).length}</span>
           </Link>
         </li>)}
       </ul>
@@ -103,7 +107,7 @@ export function NewsSidebar({ current, exclude }: { current: string; exclude: st
       <ul className="news-side-latest">
         {latest.map(item => <li key={item.slug}>
           <Link href={newsHref(item)}>
-            <span className="news-side-thumb"><Image src={coverOf(item).src} alt="" fill sizes="72px" /></span>
+            <span className="news-side-thumb"><Image src={item.cover.src} alt="" fill sizes="72px" /></span>
             <span>{item.title}</span>
           </Link>
         </li>)}

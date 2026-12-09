@@ -18,7 +18,7 @@ export default function Contact() {
       Trao đổi về ngành học, địa bàn thực hành, hồ sơ tham gia, hoặc gửi hồ sơ online cho công ty.
     </PageHero>
 
-    <section className="section">
+    <section className="section" id="dang-ky">
       <div className="wrap contact">
         <Reveal className="contact-main">
           <p className="eyebrow"><span />Form đăng ký</p>

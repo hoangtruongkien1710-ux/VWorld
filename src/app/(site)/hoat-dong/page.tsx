@@ -6,7 +6,8 @@ import { Reveal } from '../../../components/Reveal'
 import Link from 'next/link'
 import { ChevronRight } from 'lucide-react'
 import { NewsCard, NewsChips, NewsFeatured } from '../../../components/news'
-import { newsCategories, newsPosts } from '../../../data/news'
+import { newsCategories } from '../../../data/news'
+import { getNewsPosts } from '../../../lib/news'
 import { albums, photo, photoList } from '../../../components/photos'
 
 export const metadata: Metadata = { title: 'Hoạt động', description: 'Thư viện ảnh tư vấn hướng nghiệp tại trường THPT, hợp tác với các trường, lễ khai giảng, sinh viên học tại trường và thực hành tại doanh nghiệp.' }
@@ -29,11 +30,14 @@ const themes = [
   { photos: photoList('thuchanh8', 'thuchanh2', 'thuchanh9'), title: 'Thực hành tại doanh nghiệp', text: 'Sinh viên đến doanh nghiệp tiếp nhận, làm quen với nhà xưởng và dây chuyền sản xuất: phần 70% thực hành của chương trình.' },
 ]
 
-// Tin tức: 1 bài nổi bật + bài mới nhất của từng danh mục (ảnh bìa không trùng ảnh thẻ phía trên).
-const featured = newsPosts[0]
-const newsPicks = newsCategories.flatMap(item => newsPosts.find(post => post.category === item.slug && post !== featured) ?? [])
+// Tin tức đọc từ Payload mỗi lần mở trang, để bài vừa xuất bản/sửa/xóa hiện ngay.
+export const dynamic = 'force-dynamic'
 
-export default function Activities() {
+export default async function Activities() {
+  // Tin tức (Payload): 1 bài nổi bật (mới nhất) + bài mới nhất của từng danh mục.
+  const newsPosts = await getNewsPosts()
+  const featured = newsPosts[0]
+  const newsPicks = newsCategories.flatMap(item => newsPosts.find(post => post.category === item.slug && post !== featured) ?? [])
   return <>
     <PageHero title="Hoạt động" eyebrow="Hình ảnh thực tế" photo={photo('c6')}>
       Hình ảnh tư vấn tại trường THPT, hợp tác với các trường, lễ khai giảng, sinh viên học tại trường và thực hành tại doanh nghiệp.
@@ -57,7 +61,7 @@ export default function Activities() {
           <h2 id="tin-tuc-title">Tin tức &amp; sự kiện</h2>
         </Reveal>
         <NewsChips />
-        <NewsFeatured post={featured} />
+        {featured ? <NewsFeatured post={featured} /> : <p className="news-empty">Tin tức đang được cập nhật.</p>}
         <div className="news-grid">{newsPicks.map(post => <NewsCard key={post.slug} post={post} />)}</div>
         <div className="news-section-foot">
           <Link className="link-arrow" href="/tin-tuc">Xem tất cả tin tức <ChevronRight aria-hidden="true" size={18} /></Link>

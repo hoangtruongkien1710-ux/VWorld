@@ -40,7 +40,7 @@ export function SiteFooter() {
     <div className="wrap footer-grid">
       <div className="footer-brand">
         <Image className="footer-logo" src="/assets/logo-light.png" alt="V-World Group" width={992} height={366} sizes="150px" />
-        <p>Kết nối sinh viên cao đẳng với doanh nghiệp sản xuất qua chương trình Sinh viên và Doanh nghiệp.</p>
+        <p>Kết nối sinh viên với doanh nghiệp qua chương trình Sinh viên và Doanh nghiệp.</p>
         <p className="footer-motto">Kết nối · Đào tạo · Phát triển</p>
       </div>
       <nav aria-label="Điều hướng cuối trang">

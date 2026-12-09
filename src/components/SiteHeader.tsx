@@ -5,6 +5,8 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { Mail, Phone } from 'lucide-react'
+import { BackToTop } from './BackToTop'
+import { CallFab } from './CallFab'
 import { email, navigation, phone, phoneDisplay } from './site'
 
 export function SiteHeader() {
@@ -62,6 +64,7 @@ export function SiteHeader() {
         </div>
       </div>
     </header>
-    <a className="call-fab" href={`tel:${phone}`} aria-label={`Gọi ${phoneDisplay}`}><Phone aria-hidden="true" /></a>
+    <CallFab />
+    <BackToTop />
   </>
 }

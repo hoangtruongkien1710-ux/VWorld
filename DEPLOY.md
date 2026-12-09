@@ -111,3 +111,6 @@ Máy dev kết nối bằng khóa `vworld-deploy` (ed25519). Để thu hồi quy
   - Đã chạy: cập nhật Ubuntu và khởi động lại, swap, ufw, fail2ban, Node 24.22.3, PostgreSQL 16, Nginx, systemd, sao lưu.
   - Payload dùng migration (`src/migrations`) thay cho chế độ push của môi trường dev.
 - 08/12/2026 (đợt 6, chưa deploy): thêm giao diện form đăng ký (chưa gửi) và mục Tin tức (`/tin-tuc`, dữ liệu mẫu).
+
+## Trạng thái index (09/12/2026)
+Đã mở index: `SITE_URL=https://vworldgroup.vn`, `SITE_INDEXING=on` trong `/home/vworld/config/app.env`, đã bỏ hai dòng `X-Robots-Tag` trong Nginx. Mục Tin tức vẫn `noindex` (dữ liệu mẫu), bật bằng `NEWS_INDEXING=on` rồi `vworld-deploy`. Sau khi mở: thêm website vào Google Search Console và gửi `https://vworldgroup.vn/sitemap.xml`.

@@ -5,7 +5,7 @@ Tệp này **không chứa bí mật**: không ghi link Apps Script, mật khẩ
 
 ## 1. Tình trạng hiện tại
 - Website thật: **https://vworldgroup.vn** (cả `www`), VPS 103.180.134.181, Nginx + HTTPS Let's Encrypt (certbot đã cài).
-- Vẫn **noindex** (`SITE_INDEXING=off`), `SITE_URL` trong cấu hình VPS vẫn là `http://103.180.134.181`. Chỉ đổi khi chủ dự án nhắn mở index.
+- **Đã mở index (09/12/2026)**: `SITE_URL=https://vworldgroup.vn`, `SITE_INDEXING=on`. Tin tức vẫn noindex (dữ liệu mẫu), xem DEPLOY.md.
 - GitHub: https://github.com/hoangtruongkien1710-ux/VWorld, nhánh `main`. Bản đang chạy trên VPS = `main` mới nhất (commit `be25c28` lúc viết, cộng commit tài liệu này).
 - Form đăng ký (`/lien-he`) đã ghi vào Google Sheet trên cả máy dev và VPS.
 
@@ -21,6 +21,10 @@ Tệp này **không chứa bí mật**: không ghi link Apps Script, mật khẩ
 - Giới thiệu: câu mở "kết nối sinh viên với doanh nghiệp…"; mục "Chúng tôi là ai" tiêu đề "Công ty Cổ phần V-World Group", đoạn dẫn do chủ dự án gửi nguyên văn, ảnh bên phải khung thẳng có slide 5 ảnh.
 
 - 09/12/2026 (chiều): Ban lãnh đạo ở Giới thiệu; hồ sơ đính kèm trong form đăng ký, bỏ Hợp tác (xem `tiendo.md` cuối tệp).
+
+- 09/12/2026 (tối): chống tệp độc hại cho hồ sơ tải lên (`src/lib/fileScan.ts`), chưa deploy; ClamAV chờ nâng RAM VPS (xem `tiendo.md`).
+
+- 10/12/2026: Payload CMS chỉ để đăng Tin tức (collection `news`, `media`), 11 bài mẫu chuyển vào Payload bằng `scripts/seed-news.ts`; nút liên hệ nhanh điện thoại; SEO, CI. **Chưa push/deploy** (xem cuối `tiendo.md`).
 
 ## 3. Quy ước làm việc với chủ dự án
 - Trả lời, báo cáo bằng **tiếng Việt**, ngắn gọn, nêu commit và URL xem thử.
@@ -50,8 +54,7 @@ ssh -i ~/.ssh/vworld_deploy_ed25519 -o IdentitiesOnly=yes root@103.180.134.181 '
 - Nginx chặn `/admin` và `/api` từ ngoài.
 
 ## 5. Việc còn mở (chờ chủ dự án quyết)
-- Mở index cho Google: đổi `SITE_URL=https://vworldgroup.vn`, `SITE_INDEXING` bật, rồi restart — chỉ khi chủ dự án nhắn.
-- Câu "Kết nối sinh viên cao đẳng với doanh nghiệp sản xuất…" còn ở chân trang (`site.tsx`) và mô tả SEO (`layout.tsx`): hỏi có bỏ "cao đẳng", "sản xuất" như trang Giới thiệu không.
+- Thêm website vào Google Search Console, gửi sitemap (chủ dự án làm, cần tài khoản Google).
 - Nhúng video YouTube lên trang nào (đã đề xuất, chưa làm).
 - **Hồ sơ đính kèm trong form đăng ký** đã code (chưa push/deploy): chủ dự án phải dán Code.gs mới, đặt Script property `HOSO_FOLDER_ID`, chạy `setupHoso`, cấp quyền Drive, triển khai phiên bản mới (README mục 5). Sau đó thử gửi thật rồi mới `push` + `vworld-deploy`. Deploy trước khi cập nhật Apps Script thì đăng ký có tệp sẽ không lưu được tệp.
 - Mục "Hợp tác" đã bỏ khỏi form (09/12/2026).

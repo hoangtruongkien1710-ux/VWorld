@@ -1,3 +1,4 @@
+import { scanUpload } from '../../../lib/fileScan'
 import { sheetConfigured } from '../../../components/sheetConfig'
 import {
   clean, fileExt, filesError, HOSO_BATCH_BYTES, isUploadId, isVnPhone, normalizePhone, sheetPayload, signatureOk, validate,
@@ -134,6 +135,12 @@ export async function POST(request: Request) {
     const buffer = Buffer.from(await file.arrayBuffer())
     const ext = fileExt(file.name)
     if (!signatureOk(ext, buffer.subarray(0, 12))) return json({ ok: false, errors: { files: `Nội dung tệp "${clean(file.name)}" không đúng định dạng ${ext.toUpperCase()}.` } }, 400)
+    const verdict = await scanUpload(ext, buffer)
+    if (verdict === 'blocked') {
+      console.error('[dang-ky] chặn tệp có dấu hiệu độc hại') // không ghi tên tệp, không ghi dữ liệu
+      return json({ ok: false, errors: { files: `Tệp "${clean(file.name)}" bị chặn vì có dấu hiệu virus hoặc mã độc (macro, mã tự chạy). Bạn hãy chụp ảnh hoặc xuất lại tệp PDF sạch rồi gửi lại.` } }, 400)
+    }
+    if (verdict === 'unavailable') return json({ ok: false, error: `Hệ thống kiểm tra virus đang bận, bạn vui lòng thử lại sau ít phút hoặc gọi 0972 669 883.` }, 503)
     encoded.push({ name: safeName(file.name, paths[index] ?? '', index), mime: mimeOf[ext], data: buffer.toString('base64') })
   }
 

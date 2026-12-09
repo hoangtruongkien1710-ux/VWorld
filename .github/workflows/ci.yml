@@ -1,0 +1,31 @@
+name: CI
+
+# Kiểm tra mỗi lần đẩy lên main hoặc mở pull request: cài gói, typecheck, build.
+# Build chỉ cần biến giả: website không kết nối cơ sở dữ liệu lúc build các trang tĩnh.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DATABASE_URI: postgres://ci:ci@127.0.0.1:5432/ci
+      PAYLOAD_SECRET: ci-secret-khong-dung-that-0123456789abcdef
+      SITE_URL: https://vworldgroup.vn
+      SITE_INDEXING: 'off'
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run build
