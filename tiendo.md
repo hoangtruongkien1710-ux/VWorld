@@ -256,3 +256,4 @@ Edge đã xác nhận sáu route HTTP 200 ở 390 px và 1440 px, không tràn n
     - Tệp c7 vẫn giữ trong album.
 - 09/12/2026: Giới thiệu, mục "Chúng tôi là ai": tiêu đề rút gọn "Cùng xây dựng lộ trình nghề", đoạn dẫn 1 câu; ảnh bên phải bỏ nghiêng, thành khung thẳng có slide 5 ảnh (a5, a21, hoc3, thuchanh3, a18) kèm nút trước/sau.
 - 09/12/2026: "Chúng tôi là ai" đổi tiêu đề thành "Công ty Cổ phần V-World Group" và đoạn dẫn theo câu chủ dự án gửi.
+- 09/12/2026: thêm HANDOFF.md (bàn giao cho tài khoản/phiên mới), CLAUDE.md trỏ tới HANDOFF.md.

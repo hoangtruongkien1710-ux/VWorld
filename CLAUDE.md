@@ -3,6 +3,7 @@
 Website nhiều trang tiếng Việt cho Công ty CP V-World Group (Chương trình Sinh viên và Doanh nghiệp hệ cao đẳng nghề, 18–30 tuổi, kết nối trường và doanh nghiệp).
 
 ## Đọc khi cần (đừng đọc hết mỗi lần)
+- `HANDOFF.md`: bàn giao mới nhất, đọc đầu tiên khi bắt đầu phiên mới.
 - `kinhnghiem.md`: quy ước thiết kế và nội dung, đọc trước khi sửa giao diện hoặc nội dung.
 - `kehoach.md`: kế hoạch, route, bảng nguồn ảnh, đọc khi thêm hoặc thay ảnh, nội dung.
 - `tiendo.md`: việc đã làm. **Ghi thêm kết quả vào đây sau mỗi đợt việc.**
@@ -66,7 +67,8 @@ npm run build
 - Đọc file này trước. Chỉ mở `kehoach.md`/`tiendo.md` khi cần chi tiết.
 - Không đọc `node_modules/`, `.next/`, ảnh, `package-lock.json`. Tìm bằng grep thay vì đọc cả file lớn.
 
-## Trạng thái (07/12/2026)
+## Trạng thái
+- **09/12/2026: đọc `HANDOFF.md` trước** (tình trạng mới nhất, site https://vworldgroup.vn, cách deploy, việc còn mở). Các dòng dưới là lịch sử 07/12.
 - Đã xong: 6 route trả HTTP 200, build đạt, Payload admin chạy với collection tài khoản quản trị.
 - Giao diện mới phong cách A: **cả 6 trang** + header + footer đã làm lại (05/12/2026). Khối dùng chung cho trang con ở `blocks.tsx` (PageHero, CtaBand, FramedPhoto, SectionHead); `AlbumGallery.tsx` (lọc album), `ContactForm.tsx` (đăng ký → Google Sheet qua `/dang-ky/gui`, hợp tác → mailto). Tin tức: `news.tsx`, `NewsMore.tsx`, dữ liệu mẫu `src/data/news.ts`, route `src/app/(site)/tin-tuc/`.
 - 07/12/2026: sửa theo file "Sửa giao diện Web.docx" hai đợt. Đợt 4: Giới thiệu dùng image box + khối sứ mệnh nền trắng, khoảng cách section gọn (`--section` 44–72px), lộ trình 5 ảnh xếp chồng, thẻ Hoạt động hiện mô tả từ dưới lên. Đợt 3: email group.vworld@gmail.com, hero trượt ngang, slide ảnh lớn thay lưới 6 ảnh, dải trường nền ảnh a15, chữ hero mobile một dòng. Đợt 2: màu `#0B45A8`, đầu trang con nền trắng, slide 3 giây, thẻ lật trang Hoạt động, ảnh minh họa Unsplash ở `public/assets/stock/` (khai báo trong album.json, khóa `stock`, id `s-...`). Đã commit cục bộ, **chưa push** các commit đợt 1–5 + đổi số điện thoại 0972669883 (chờ chủ dự án nhắn "push").
