@@ -1,5 +1,5 @@
 /**
- * Kiểm tra dữ liệu form Liên hệ (ContactForm). Viết để dùng chung được cho route máy chủ sau này.
+ * Kiểm tra dữ liệu form đăng ký (ContactForm) và tệp hồ sơ đính kèm, dùng chung cho route máy chủ.
  * Thông báo lỗi tiếng Việt. Không lưu, không ghi log dữ liệu cá nhân.
  */
 
@@ -20,7 +20,7 @@ export const majorOptions = [
 ]
 export const genderOptions = ['Nam', 'Nữ']
 
-export type Purpose = 'tu-van' | 'hop-tac'
+export type Purpose = 'tu-van'
 export type FormValues = Record<string, string>
 export type FormErrors = Record<string, string>
 
@@ -37,14 +37,8 @@ export const registerFields: [string, string][] = [
   ['college', 'Đăng ký trường Cao đẳng'],
   ['major', 'Đăng ký ngành'],
 ]
-export const cooperationFields: [string, string][] = [
-  ['name', 'Họ và tên'],
-  ['phone', 'Số điện thoại'],
-  ['org', 'Tên nhà trường / doanh nghiệp'],
-  ['message', 'Nội dung'],
-]
 
-const maxLength: Record<string, number> = { name: 80, address: 200, highschool: 120, parent: 80, org: 160, message: 2000 }
+const maxLength: Record<string, number> = { name: 80, address: 200, highschool: 120, parent: 80 }
 
 /** Bỏ ký tự điều khiển (chống chèn header), gộp khoảng trắng; `multiline` giữ xuống dòng cho ô Nội dung. */
 export function clean(value: unknown, multiline = false) {
@@ -75,9 +69,8 @@ function birthError(value: string) {
 
 /** Trả về dữ liệu đã làm sạch và danh sách lỗi theo tên trường (rỗng = hợp lệ). */
 export function validate(purpose: Purpose, input: Record<string, unknown>): { values: FormValues; errors: FormErrors } {
-  const fields = purpose === 'hop-tac' ? cooperationFields : registerFields
   const values: FormValues = {}
-  for (const [key] of fields) values[key] = clean(input[key], key === 'message')
+  for (const [key] of registerFields) values[key] = clean(input[key])
   const errors: FormErrors = {}
   const need = (key: string, message: string) => { if (!values[key]) errors[key] = message }
 
@@ -86,9 +79,7 @@ export function validate(purpose: Purpose, input: Record<string, unknown>): { va
   need('phone', 'Vui lòng nhập số điện thoại.')
   if (values.phone && !isVnPhone(values.phone)) errors.phone = 'Số điện thoại chưa đúng (ví dụ 0972 669 883).'
 
-  if (purpose === 'hop-tac') {
-    need('org', 'Vui lòng nhập tên nhà trường hoặc doanh nghiệp.')
-  } else {
+  if (purpose === 'tu-van') {
     if (!genderOptions.includes(values.gender)) errors.gender = 'Vui lòng chọn giới tính.'
     const birth = birthError(values.birth)
     if (birth) errors.birth = birth
@@ -103,18 +94,6 @@ export function validate(purpose: Purpose, input: Record<string, unknown>): { va
   }
   return { values, errors }
 }
-
-/** Nội dung email (văn bản thuần). Ngày sinh đổi sang dd/mm/yyyy. */
-export function mailBody(purpose: Purpose, values: FormValues) {
-  const fields = purpose === 'hop-tac' ? cooperationFields : registerFields
-  return fields.map(([key, label]) => {
-    const value = key === 'birth' && values.birth ? values.birth.split('-').reverse().join('/') : values[key]
-    return key === 'message' ? `${label}:\n${value || '(trống)'}` : `${label}: ${value || '(không ghi)'}`
-  }).join('\n')
-}
-
-export const mailSubject = (purpose: Purpose, name: string) =>
-  purpose === 'hop-tac' ? `[Website] Trao đổi hợp tác - ${name}` : `[Website] Đăng ký tư vấn - ${name}`
 
 /** Dữ liệu gửi sang Google Apps Script (docs/google-sheet/Code.gs). Khóa phải khớp FIELDS trong Code.gs. */
 export function sheetPayload(values: FormValues, page: string) {
@@ -132,4 +111,65 @@ export function sheetPayload(values: FormValues, page: string) {
     trang: page,
     website: '',
   }
+}
+
+// ---------- Hồ sơ đính kèm trong form đăng ký (09/12/2026): tệp lưu vào Google Drive qua Apps Script ----------
+
+// Tổng cả bộ hồ sơ tối đa 100MB, 60 tệp. Trình duyệt chia thành nhiều đợt (mỗi đợt tối đa 14MB, 15 tệp) vì Nginx trên VPS
+// cho 20MB mỗi yêu cầu; các đợt cùng `uploadId` được Apps Script gom vào một thư mục Drive.
+export const HOSO_MAX_FILES = 60
+export const HOSO_MAX_FILE = 12 * 1024 * 1024
+export const HOSO_MAX_TOTAL = 100 * 1024 * 1024
+export const HOSO_BATCH_BYTES = 14 * 1024 * 1024
+export const HOSO_BATCH_FILES = 15
+export const HOSO_ACCEPT = '.jpg,.jpeg,.png,.webp,.pdf,.doc,.docx'
+export const hosoTypes = ['jpg', 'jpeg', 'png', 'webp', 'pdf', 'doc', 'docx']
+
+export const fileExt = (name: string) => (name.split('.').pop() ?? '').toLowerCase()
+export const formatSize = (bytes: number) => bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`
+
+/**
+ * Kiểm tra danh sách tệp (tên + dung lượng); dùng ở trình duyệt (cả bộ) và máy chủ (`batch`: một đợt gửi).
+ * Không có tệp là hợp lệ (hồ sơ không bắt buộc). Trả thông báo lỗi tiếng Việt hoặc ''.
+ */
+export function filesError(files: { name: string; size: number }[], batch = false) {
+  if (!files.length) return ''
+  const maxFiles = batch ? HOSO_BATCH_FILES : HOSO_MAX_FILES
+  const maxTotal = batch ? HOSO_BATCH_BYTES : HOSO_MAX_TOTAL
+  if (files.length > maxFiles) return `Tối đa ${maxFiles} tệp${batch ? ' mỗi đợt gửi' : ' mỗi lần đăng ký'}.`
+  for (const file of files) {
+    if (!hosoTypes.includes(fileExt(file.name))) return `Tệp "${file.name}" chưa đúng định dạng. Chỉ nhận ảnh JPG, PNG, WebP, PDF, Word (DOC, DOCX).`
+    if (file.size <= 0) return `Tệp "${file.name}" đang trống.`
+    if (file.size > HOSO_MAX_FILE) return `Tệp "${file.name}" lớn hơn ${formatSize(HOSO_MAX_FILE)}. Bạn hãy chụp/nén nhỏ lại hoặc chia thành nhiều tệp.`
+  }
+  if (files.reduce((sum, file) => sum + file.size, 0) > maxTotal) return `Tổng dung lượng tối đa ${formatSize(maxTotal)}${batch ? ' mỗi đợt gửi' : ''}.`
+  return ''
+}
+
+/** Chia danh sách tệp thành các đợt gửi (mỗi đợt không quá HOSO_BATCH_BYTES / HOSO_BATCH_FILES). */
+export function splitBatches<T extends { size: number }>(files: T[]): T[][] {
+  const batches: T[][] = []
+  let current: T[] = []
+  let bytes = 0
+  for (const file of files) {
+    if (current.length && (bytes + file.size > HOSO_BATCH_BYTES || current.length >= HOSO_BATCH_FILES)) { batches.push(current); current = []; bytes = 0 }
+    current.push(file)
+    bytes += file.size
+  }
+  if (current.length) batches.push(current)
+  return batches
+}
+
+export const isUploadId = (value: unknown): value is string => typeof value === 'string' && /^[a-f0-9-]{16,40}$/.test(value)
+
+/** Nhận diện nhanh nội dung tệp theo vài byte đầu, chặn tệp đổi đuôi (máy chủ dùng). */
+export function signatureOk(ext: string, head: Uint8Array) {
+  const at = (...bytes: number[]) => bytes.every((byte, i) => head[i] === byte)
+  if (ext === 'jpg' || ext === 'jpeg') return at(0xff, 0xd8, 0xff)
+  if (ext === 'png') return at(0x89, 0x50, 0x4e, 0x47)
+  if (ext === 'pdf') return at(0x25, 0x50, 0x44, 0x46)
+  if (ext === 'docx') return at(0x50, 0x4b)
+  if (ext === 'doc') return at(0xd0, 0xcf, 0x11, 0xe0)
+  if (ext === 'webp') return at(0x52, 0x49, 0x46, 0x46) && head[8] === 0x57 && head[9] === 0x45
+  return false
 }

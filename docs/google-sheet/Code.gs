@@ -16,6 +16,9 @@
  *    Bấm Triển khai, copy "URL ứng dụng web" (kết thúc bằng /exec) rồi gửi cho người cài đặt website.
  * 6. Thử nghiệm: chọn hàm "testSubmit", bấm Chạy, kiểm tra Sheet có thêm 1 dòng thử.
  *
+ * GỬI HỒ SƠ ONLINE (thêm 09/12/2026): dán mã mới, chọn hàm "setupHoso", bấm Chạy, cấp thêm quyền Google Drive,
+ *   rồi Triển khai > Quản lý triển khai > Sửa > Phiên bản mới. Xem docs/google-sheet/README.md mục 5.
+ *
  * LƯU Ý:
  * - Mỗi lần sửa code phải Triển khai > Quản lý triển khai > Sửa > Phiên bản mới thì thay đổi mới có hiệu lực.
  * - Dữ liệu có thông tin cá nhân của học sinh và phụ huynh: chỉ chia sẻ Sheet cho nhân sự công ty,
@@ -37,7 +40,8 @@ var HEADERS = [
   'Đăng ký trường Cao đẳng',
   'Đăng ký ngành',
   'Trang gửi',
-  'Trạng thái xử lý'
+  'Trạng thái xử lý',
+  'Link hồ sơ'
 ];
 
 // Khóa dữ liệu website gửi lên và độ dài tối đa của từng trường.
@@ -57,6 +61,12 @@ var FIELDS = [
 
 var MAX_BODY_LENGTH = 10000;
 
+// --- Hồ sơ đính kèm (09/12/2026): tệp lưu vào Google Drive, link thư mục ghi vào cột cuối của dòng đăng ký ---
+var HOSO_ROOT_NAME = 'Hồ sơ đăng ký online';   // chỉ dùng khi chưa đặt HOSO_FOLDER_ID: tự tạo thư mục này trong Drive
+var HOSO_MAX_BODY_LENGTH = 30000000;           // ký tự JSON (tệp mã hóa base64), khoảng 22MB tệp gốc
+var HOSO_MAX_FILES = 15;                       // mỗi đợt gửi (website chia cả bộ tối đa 60 tệp / 100MB thành các đợt)
+var HOSO_EXT = { jpg: 1, jpeg: 1, png: 1, webp: 1, pdf: 1, doc: 1, docx: 1 };
+
 /** Kiểm tra dịch vụ còn hoạt động (mở URL /exec trên trình duyệt). */
 function doGet() {
   return json_({ ok: true, service: 'vworld-register' });
@@ -66,7 +76,7 @@ function doGet() {
 function doPost(e) {
   try {
     var raw = (e && e.postData && e.postData.contents) || '';
-    if (raw.length > MAX_BODY_LENGTH) {
+    if (raw.length > HOSO_MAX_BODY_LENGTH) {
       return json_({ ok: false, error: 'too_large' });
     }
 
@@ -79,6 +89,10 @@ function doPost(e) {
     if (!data || typeof data !== 'object') {
       return json_({ ok: false, error: 'invalid' });
     }
+    // Phần chữ ngắn; chỉ trường `files` (hồ sơ đính kèm, base64) mới được dài.
+    if (raw.length > MAX_BODY_LENGTH && !(data.files && data.files.length)) {
+      return json_({ ok: false, error: 'too_large' });
+    }
 
     // Khóa bí mật (nếu có đặt SECRET trong Thuộc tính tập lệnh).
     var secret = PropertiesService.getScriptProperties().getProperty('SECRET');
@@ -89,6 +103,11 @@ function doPost(e) {
     // Ô bẫy chống spam: người thật không điền, bot thường điền.
     if (data.website) {
       return json_({ ok: true });
+    }
+
+    // Đợt tệp gửi trước (cả bộ hồ sơ lớn được website chia thành nhiều đợt): chỉ lưu tệp, chưa ghi dòng Sheet.
+    if (data.step === 'files') {
+      return saveFilesStep_(data);
     }
 
     var clean = {};
@@ -103,6 +122,13 @@ function doPost(e) {
     clean.soDienThoai = phone;
     clean.sdtPhuHuynh = normalizePhone_(clean.sdtPhuHuynh) || clean.sdtPhuHuynh;
 
+    // Hồ sơ đính kèm (nếu có): kiểm tra đuôi tệp trước khi ghi bất cứ thứ gì.
+    var files = (data.files && data.files.length) ? data.files : [];
+    var uploadId = cleanId_(data.uploadId);
+    if (!filesValid_(files)) {
+      return json_({ ok: false, error: 'bad_file' });
+    }
+
     var row = [
       Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'dd/MM/yyyy HH:mm:ss'),
       clean.hoTen,
@@ -116,12 +142,17 @@ function doPost(e) {
       clean.truongCaoDang,
       clean.nganh,
       clean.trang,
-      'Mới'
+      'Mới',
+      ''
     ];
 
     var lock = LockService.getScriptLock();
     lock.waitLock(15000);
     try {
+      if (files.length || uploadId) {
+        // Có uploadId: gom vào thư mục đã tạo ở các đợt trước (nếu hết hạn nhớ đệm thì tạo thư mục mới).
+        row[HEADERS.length - 1] = saveFiles_(clean.hoTen, clean.soDienThoai, files, uploadId);
+      }
       var sheet = getSheet_();
       sheet.appendRow(row);
     } finally {
@@ -130,6 +161,8 @@ function doPost(e) {
 
     return json_({ ok: true });
   } catch (error) {
+    // Ghi lỗi vào nhật ký Thực thi (Executions) của Apps Script để dễ tìm nguyên nhân (không có dữ liệu người dùng).
+    console.error('doPost lỗi: ' + (error && error.message ? error.message : error));
     return json_({ ok: false, error: 'server_error' });
   }
 }
@@ -164,6 +197,115 @@ function testSubmit() {
   Logger.log(result.getContent());
 }
 
+// ---------- Hồ sơ đính kèm ----------
+
+/** Kiểm tra danh sách tệp website gửi lên (số lượng, đuôi, có dữ liệu). */
+function filesValid_(files) {
+  if (files.length > HOSO_MAX_FILES) {
+    return false;
+  }
+  for (var k = 0; k < files.length; k++) {
+    var f = files[k] || {};
+    var ext = String(f.name || '').split('.').pop().toLowerCase();
+    if (!HOSO_EXT[ext] || typeof f.data !== 'string' || !f.data) {
+      return false;
+    }
+  }
+  return true;
+}
+
+function cleanId_(value) {
+  var id = String(value || '');
+  return /^[a-f0-9-]{16,40}$/.test(id) ? id : '';
+}
+
+/** Đợt tệp gửi trước: lưu vào thư mục của phiên tải (uploadId), chưa ghi Sheet. */
+function saveFilesStep_(data) {
+  var name = cleanText_(data.hoTen, 100);
+  var phone = normalizePhone_(cleanText_(data.soDienThoai, 20));
+  var uploadId = cleanId_(data.uploadId);
+  var files = (data.files && data.files.length) ? data.files : [];
+  if (!name || !phone || !uploadId || !files.length || !filesValid_(files)) {
+    return json_({ ok: false, error: 'bad_file' });
+  }
+  var lock = LockService.getScriptLock();
+  lock.waitLock(30000);
+  try {
+    saveFiles_(name, phone, files, uploadId);
+  } finally {
+    lock.releaseLock();
+  }
+  return json_({ ok: true });
+}
+
+/**
+ * Lưu các tệp vào thư mục Drive riêng của học viên và trả về link thư mục (ghi vào cột "Link hồ sơ").
+ * Cùng uploadId thì dùng chung một thư mục (nhớ trong CacheService 6 giờ). Tên tệp có thể kèm thư mục con.
+ */
+function saveFiles_(name, phone, files, uploadId) {
+  var cache = CacheService.getScriptCache();
+  var folder = null;
+  if (uploadId) {
+    var known = cache.get('up_' + uploadId);
+    if (known) {
+      try {
+        folder = DriveApp.getFolderById(known);
+      } catch (err) {
+        folder = null;
+      }
+    }
+  }
+  if (!folder) {
+    var stamp = Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyyMMdd-HHmmss');
+    folder = getHosoRoot_().createFolder(stamp + '_' + folderSafe_(name) + '_' + phone);
+    if (uploadId) {
+      cache.put('up_' + uploadId, folder.getId(), 21600);
+    }
+  }
+  for (var i = 0; i < files.length; i++) {
+    var file = files[i];
+    // Tên có thể kèm thư mục con (cả bộ thư mục): "Thu muc/con/tep.pdf" => dựng lại thư mục con.
+    var parts = String(file.name).split('/');
+    var target = folder;
+    for (var j = 0; j < parts.length - 1 && j < 4; j++) {
+      var sub = folderSafe_(parts[j]);
+      var it = target.getFoldersByName(sub);
+      target = it.hasNext() ? it.next() : target.createFolder(sub);
+    }
+    var blob = Utilities.newBlob(Utilities.base64Decode(file.data), String(file.mime || 'application/octet-stream'), folderSafe_(parts[parts.length - 1]));
+    target.createFile(blob);
+  }
+  return folder.getUrl();
+}
+
+/**
+ * Chạy một lần sau khi dán mã mới: kiểm tra thư mục gốc và xin quyền Google Drive.
+ * Muốn lưu vào thư mục có sẵn: Cài đặt dự án > Thuộc tính tập lệnh > thêm HOSO_FOLDER_ID = đoạn mã sau
+ * ".../folders/" trong link thư mục. Không đặt thì tự tạo thư mục "Hồ sơ đăng ký online" ở Drive của tài khoản chạy script.
+ */
+function setupHoso() {
+  var root = getHosoRoot_();
+  getSheet_();
+  Logger.log('Thư mục gốc hồ sơ: ' + root.getUrl());
+  return root.getUrl();
+}
+
+function getHosoRoot_() {
+  var props = PropertiesService.getScriptProperties();
+  var id = props.getProperty('HOSO_FOLDER_ID');
+  if (id) {
+    return DriveApp.getFolderById(id);
+  }
+  var folder = DriveApp.createFolder(HOSO_ROOT_NAME);
+  props.setProperty('HOSO_FOLDER_ID', folder.getId());
+  return folder;
+}
+
+/** Tên thư mục/tệp an toàn trên Drive. */
+function folderSafe_(text) {
+  return String(text).replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, ' ').trim().substring(0, 80) || 'tep';
+}
+
 // ---------- Hàm hỗ trợ ----------
 
 function getSheet_() {
@@ -171,6 +313,12 @@ function getSheet_() {
   var sheet = ss.getSheetByName(SHEET_NAME);
   if (!sheet) {
     sheet = ss.insertSheet(SHEET_NAME);
+  }
+  if (sheet.getLastRow() > 0 && sheet.getRange(1, HEADERS.length).getValue() === '') {
+    // Trang tính tạo từ bản cũ: thêm tiêu đề cột "Link hồ sơ" ở cuối.
+    sheet.getRange(1, HEADERS.length).setValue(HEADERS[HEADERS.length - 1])
+      .setFontWeight('bold').setBackground('#0B45A8').setFontColor('#FFFFFF');
+    sheet.setColumnWidth(HEADERS.length, 320);
   }
   if (sheet.getLastRow() === 0) {
     sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
@@ -183,7 +331,7 @@ function getSheet_() {
     sheet.setFrozenRows(1);
     // Đặt toàn bộ cột là dạng văn bản để giữ số 0 đầu của số điện thoại và ngày sinh.
     sheet.getRange(1, 1, sheet.getMaxRows(), HEADERS.length).setNumberFormat('@');
-    var widths = [150, 180, 80, 120, 260, 120, 180, 180, 140, 220, 200, 160, 120];
+    var widths = [150, 180, 80, 120, 260, 120, 180, 180, 140, 220, 200, 160, 120, 320];
     for (var i = 0; i < widths.length; i++) {
       sheet.setColumnWidth(i + 1, widths[i]);
     }

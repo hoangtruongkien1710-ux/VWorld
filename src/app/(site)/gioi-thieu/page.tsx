@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { AutoSlides } from '../../../components/AutoSlides'
 import Link from 'next/link'
+import Image from 'next/image'
 import { ArrowRight, Eye, GraduationCap, Handshake, Network, Sprout, Target } from 'lucide-react'
 import { CtaBand, PageHero, SectionHead } from '../../../components/blocks'
 import { Reveal } from '../../../components/Reveal'
@@ -13,6 +14,13 @@ const pillars = [
   { icon: Network, title: 'Kết nối', text: 'Đưa sinh viên cao đẳng đến gần hơn với doanh nghiệp sản xuất qua chương trình Sinh viên và Doanh nghiệp.' },
   { icon: GraduationCap, title: 'Đào tạo', text: 'Cùng các trường nghề xây dựng lộ trình học chuyên môn tại trường và rèn tay nghề tại nhà máy.' },
   { icon: Sprout, title: 'Phát triển', text: 'Giúp người học nâng cao tay nghề, mở rộng cơ hội nghề nghiệp và tiếp cận công việc sau tốt nghiệp.' },
+]
+
+/** Ban lãnh đạo (chủ dự án cung cấp ảnh, tên, chức vụ 09/12/2026). Ảnh đã cắt khung 4:5 trong public/assets/lanhdao/. */
+const leaders = [
+  { name: 'Hoàng Văn Công', role: 'Chủ tịch Hội đồng quản trị', src: '/assets/lanhdao/hoang-van-cong.webp', pos: '50% 22%', featured: true },
+  { name: 'Cao Thị Ngừng', role: 'Phó Chủ tịch Hội đồng quản trị', src: '/assets/lanhdao/cao-thi-ngung.webp', pos: '50% 30%' },
+  { name: 'Thạc sĩ Đỗ Quang Khiểm', role: 'Tổng giám đốc công ty', src: '/assets/lanhdao/do-quang-khiem.webp', pos: '50% 20%' },
 ]
 
 const audiences = [
@@ -46,6 +54,24 @@ export default function Company() {
             <AutoSlides photos={photoList('a5', 'a21', 'hoc3', 'thuchanh3', 'a18')} className="image-box-media" label="Ảnh hoạt động của V World Group" sizes="(max-width: 960px) 90vw, 560px" controls />
           </div>
         </Reveal>
+      </div>
+    </section>
+
+    {/* Ban lãnh đạo */}
+    <section className="section leaders-section" aria-label="Ban lãnh đạo">
+      <div className="wrap">
+        <SectionHead eyebrow="Ban lãnh đạo" title="Lãnh đạo dẫn dắt V World Group" center />
+        <ul className="leaders">
+          {leaders.map(({ name, role, src, pos, featured }, i) => <Reveal as="li" key={name} delay={i * 0.1} className={featured ? 'leader is-featured' : 'leader'}>
+            <figure className="leader-photo">
+              <Image src={src} alt={`${role} ${name}`} width={900} height={1125} sizes="(max-width: 740px) 80vw, 340px" style={{ objectPosition: pos }} />
+            </figure>
+            <div className="leader-info">
+              <h3>{name}</h3>
+              <p>{role}</p>
+            </div>
+          </Reveal>)}
+        </ul>
       </div>
     </section>
 
@@ -89,7 +115,7 @@ export default function Company() {
           </Reveal>)}
         </div>
         <Reveal className="center more-link">
-          <Link className="link-arrow" href="/lien-he?muc-dich=hop-tac"><Handshake aria-hidden="true" size={18} />Trao đổi về hợp tác<ArrowRight aria-hidden="true" size={18} /></Link>
+          <Link className="link-arrow" href="/lien-he"><Handshake aria-hidden="true" size={18} />Trao đổi về hợp tác<ArrowRight aria-hidden="true" size={18} /></Link>
         </Reveal>
       </div>
     </section>

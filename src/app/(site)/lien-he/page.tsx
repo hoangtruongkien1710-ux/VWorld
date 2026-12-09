@@ -7,24 +7,23 @@ import { Reveal } from '../../../components/Reveal'
 import { photo } from '../../../components/photos'
 import { address, company, email, facebookUrl, phone, phoneDisplay, youtubeUrl } from '../../../components/site'
 
-export const metadata: Metadata = { title: 'Liên hệ', description: 'Liên hệ V World Group để tư vấn chương trình Sinh viên và Doanh nghiệp hoặc trao đổi hợp tác.' }
+export const metadata: Metadata = { title: 'Liên hệ', description: 'Liên hệ V World Group để tư vấn chương trình Sinh viên và Doanh nghiệp hoặc gửi hồ sơ online.' }
 
-export default async function Contact({ searchParams }: { searchParams: Promise<{ 'muc-dich'?: string }> }) {
-  const cooperation = (await searchParams)['muc-dich'] === 'hop-tac'
+export default function Contact() {
   const sideA = photo('a23')
   const sideB = photo('a13')
 
   return <>
-    <PageHero title="Liên hệ V World Group" eyebrow="Tư vấn và hợp tác" photo={photo('c3')}>
-      Trao đổi về ngành học, địa bàn thực hành, hồ sơ tham gia hoặc nhu cầu hợp tác đào tạo và tiếp nhận sinh viên.
+    <PageHero title="Liên hệ V World Group" eyebrow="Tư vấn và hồ sơ" photo={photo('c3')}>
+      Trao đổi về ngành học, địa bàn thực hành, hồ sơ tham gia, hoặc gửi hồ sơ online cho công ty.
     </PageHero>
 
     <section className="section">
       <div className="wrap contact">
         <Reveal className="contact-main">
-          <p className="eyebrow"><span />{cooperation ? 'Trao đổi hợp tác' : 'Form đăng ký'}</p>
-          <h2>{cooperation ? 'Cho biết tên đơn vị và nhu cầu phối hợp' : 'Đăng ký tham gia chương trình Sinh viên và Doanh nghiệp'}</h2>
-          <ContactForm initialPurpose={cooperation ? 'hop-tac' : 'tu-van'} />
+          <p className="eyebrow"><span />Form đăng ký</p>
+          <h2>Đăng ký tham gia chương trình Sinh viên và Doanh nghiệp</h2>
+          <ContactForm />
         </Reveal>
 
         <Reveal as="div" className="contact-side" delay={0.1}>

@@ -20,6 +20,8 @@ Tệp này **không chứa bí mật**: không ghi link Apps Script, mật khẩ
 - Header: dải trên chỉ ghi "Chương trình Sinh viên và Doanh nghiệp" (bỏ "Bắc Ninh").
 - Giới thiệu: câu mở "kết nối sinh viên với doanh nghiệp…"; mục "Chúng tôi là ai" tiêu đề "Công ty Cổ phần V-World Group", đoạn dẫn do chủ dự án gửi nguyên văn, ảnh bên phải khung thẳng có slide 5 ảnh.
 
+- 09/12/2026 (chiều): Ban lãnh đạo ở Giới thiệu; hồ sơ đính kèm trong form đăng ký, bỏ Hợp tác (xem `tiendo.md` cuối tệp).
+
 ## 3. Quy ước làm việc với chủ dự án
 - Trả lời, báo cáo bằng **tiếng Việt**, ngắn gọn, nêu commit và URL xem thử.
 - **Không chụp ảnh kiểm tra**: chỉ build/typecheck + đo DOM (tràn ngang ở 360/390/1280px), chủ dự án tự xem bằng mắt.
@@ -51,7 +53,8 @@ ssh -i ~/.ssh/vworld_deploy_ed25519 -o IdentitiesOnly=yes root@103.180.134.181 '
 - Mở index cho Google: đổi `SITE_URL=https://vworldgroup.vn`, `SITE_INDEXING` bật, rồi restart — chỉ khi chủ dự án nhắn.
 - Câu "Kết nối sinh viên cao đẳng với doanh nghiệp sản xuất…" còn ở chân trang (`site.tsx`) và mô tả SEO (`layout.tsx`): hỏi có bỏ "cao đẳng", "sản xuất" như trang Giới thiệu không.
 - Nhúng video YouTube lên trang nào (đã đề xuất, chưa làm).
-- Tab "Hợp tác" của form vẫn mở mailto, chưa ghi Sheet.
+- **Hồ sơ đính kèm trong form đăng ký** đã code (chưa push/deploy): chủ dự án phải dán Code.gs mới, đặt Script property `HOSO_FOLDER_ID`, chạy `setupHoso`, cấp quyền Drive, triển khai phiên bản mới (README mục 5). Sau đó thử gửi thật rồi mới `push` + `vworld-deploy`. Deploy trước khi cập nhật Apps Script thì đăng ký có tệp sẽ không lưu được tệp.
+- Mục "Hợp tác" đã bỏ khỏi form (09/12/2026).
 - 11 bài tin là dữ liệu MẪU, cần thay bằng bài thật.
 - Chủ dự án cần: xóa dòng thử "Dòng thử website - xin xóa" trong Sheet; kiểm tra file Drive giấy phép để chế độ xem công khai và che thông tin cá nhân nếu có.
 - Kiểm tra repo GitHub đang public hay private; quyền dùng ảnh nhà máy (`assets/anh-nha-may.jpg`, chưa commit).

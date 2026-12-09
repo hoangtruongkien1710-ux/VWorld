@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import {
-  ArrowRight, Bus, ClipboardCheck, FileCheck2, GraduationCap, HandCoins, Info, MessagesSquare, ShieldCheck, Utensils, Wallet,
+  ArrowRight, Bus, CloudUpload, ClipboardCheck, FileCheck2, GraduationCap, HandCoins, Info, MessagesSquare, ShieldCheck, Utensils, Wallet,
 } from 'lucide-react'
 import { CtaBand, FramedPhoto, PageHero, SectionHead } from '../../../components/blocks'
 import { Reveal } from '../../../components/Reveal'
@@ -69,6 +69,10 @@ export default function Guide() {
               <FileCheck2 aria-hidden="true" size={20} /><span>{item}</span><b>× 03</b>
             </Reveal>)}
           </ol>
+          <Reveal className="hoso-cta">
+            <p>Đã chuẩn bị xong? Điền form đăng ký và tải ảnh chụp hoặc bản quét giấy tờ lên ngay trong form, công ty nhận hồ sơ online.</p>
+            <Link className="btn btn-gold btn-lg" href="/lien-he"><CloudUpload aria-hidden="true" size={20} />Gửi hồ sơ online</Link>
+          </Reveal>
         </div>
         <Reveal className="docs-side" delay={0.1}>
           <FramedPhoto photo={photo('a25')} sizes="(max-width: 900px) 90vw, 460px" />

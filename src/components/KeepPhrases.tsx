@@ -18,6 +18,7 @@ export const PHRASES = [
   // Tên công ty không tách dòng (chủ dự án yêu cầu 08/12/2026), cả dạng có gạch nối.
   'V World Group', 'V-World Group', 'V World', 'V-World',
   'pháp lý', 'giấy chứng nhận', 'đăng ký',
+  'Hội đồng quản trị', 'Chủ tịch', 'Phó Chủ tịch', 'Tổng giám đốc', 'hồ sơ online',
   // Địa danh trong địa chỉ không tách dòng (chủ dự án yêu cầu 08/12/2026).
   'TP. Bắc Ninh', 'TP.Bắc Ninh', 'Bắc Ninh', 'Phường Tiên Du', 'Tiên Du', 'TDP. Duệ Bao', 'Duệ Bao', 'Hà Nội',
 ]

@@ -272,7 +272,7 @@ export default function VWorldHome() {
         <div className="cta-actions">
           <a className="btn btn-gold btn-lg" href={`tel:${phone}`}><Phone aria-hidden="true" size={20} />{phoneDisplay}</a>
           <a className="btn btn-ghost btn-lg" href={`mailto:${email}`}>Gửi email tư vấn</a>
-          <Link className="link-arrow link-light" href="/lien-he?muc-dich=hop-tac"><Building2 aria-hidden="true" size={18} />Trao đổi hợp tác</Link>
+          <Link className="link-arrow link-light" href="/lien-he"><Building2 aria-hidden="true" size={18} />Trao đổi hợp tác</Link>
         </div>
       </Reveal>
     </section>

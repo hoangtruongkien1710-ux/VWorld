@@ -1002,3 +1002,42 @@ address { font-style: normal; }
 /* Giới thiệu "Chúng tôi là ai": khung ảnh thẳng, slide ảnh (09/12/2026). */
 .about-slides { padding: .6rem; box-shadow: 0 18px 40px -24px rgb(11 18 51 / .35); }
 .about-slides .auto-slide img { object-position: center 40%; }
+
+/* ---------- Ban lãnh đạo (trang Giới thiệu) ---------- */
+.leaders-section { background: linear-gradient(180deg, #fff, var(--blue-50)); }
+.leaders { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; align-items: end; }
+.leader { text-align: center; }
+.leader-photo { position: relative; margin: 0; aspect-ratio: 4 / 5; border-radius: var(--radius-lg); overflow: hidden; background: var(--blue-100); box-shadow: var(--shadow); border: 4px solid #fff; outline: 1px solid var(--line); }
+.leader-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.leader-photo::after { content: ""; position: absolute; inset: auto 0 0; height: 4px; background: var(--gold); }
+.leader-info { position: relative; margin: -2.2rem 1rem 0; padding: 1.1rem 1rem 1.2rem; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow-sm); border-top: 3px solid var(--blue); }
+.leader-info h3 { margin: 0 0 .3rem; font-size: 1.15rem; color: var(--ink); }
+.leader-info p { margin: 0; color: var(--blue); font-weight: 700; font-size: var(--fs-sm); text-transform: uppercase; letter-spacing: .04em; }
+.leader.is-featured .leader-photo { box-shadow: var(--shadow-lg); outline-color: var(--gold); }
+.leader.is-featured .leader-info { border-top-color: var(--gold); }
+@media (min-width: 961px) { .leader.is-featured { transform: translateY(-1.25rem); } }
+@media (max-width: 960px) { .leaders { grid-template-columns: repeat(2, minmax(0, 1fr)); } .leader.is-featured { grid-column: 1 / -1; max-width: 340px; margin-inline: auto; width: 100%; } }
+@media (max-width: 560px) { .leaders { grid-template-columns: 1fr; gap: 1.75rem; } .leader { max-width: 340px; margin-inline: auto; width: 100%; } }
+
+/* ---------- Gửi hồ sơ online ---------- */
+.hoso-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.75rem; padding: 1.25rem 1.5rem; border: 1.5px solid var(--gold); border-radius: var(--radius); background: var(--gold-50); }
+.hoso-cta p { margin: 0; flex: 1 1 260px; color: var(--ink); font-weight: 600; }
+.file-native { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; pointer-events: none; }
+.file-drop { display: flex; align-items: center; gap: .9rem; width: 100%; padding: 1.1rem 1.25rem; border: 2px dashed var(--blue); border-radius: var(--radius); background: var(--blue-50); color: var(--blue); font: inherit; text-align: left; cursor: pointer; transition: background-color .2s, border-color .2s; }
+.file-drop:hover { background: var(--blue-100); }
+.file-drop:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.file-drop svg { flex: none; }
+.file-drop span { display: grid; gap: .2rem; }
+.file-drop b { font-size: 1rem; color: var(--blue); }
+.file-drop small { color: var(--muted); font-weight: 400; font-size: .85rem; line-height: 1.5; }
+.file-list { list-style: none; margin: .75rem 0 0; padding: 0; display: grid; gap: .5rem; }
+.file-list li { display: flex; align-items: center; gap: .6rem; padding: .5rem .5rem .5rem .8rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: #fff; }
+.file-list svg { flex: none; color: var(--blue); }
+.file-list .file-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-sm); font-weight: 600; }
+.file-list small { color: var(--muted); white-space: nowrap; }
+.file-list button { display: inline-grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; }
+.file-list button:hover { background: var(--blue-50); color: var(--ink); }
+.file-total { margin: .5rem 0 0; font-size: .85rem; color: var(--muted); }
+.file-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.file-hint { margin: .6rem 0 0; font-size: .85rem; color: var(--muted); line-height: 1.5; }
+@media (max-width: 740px) { .file-actions { grid-template-columns: 1fr; } }
