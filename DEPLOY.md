@@ -86,7 +86,7 @@ Trên máy dev, nếu không đặt `SITE_INDEXING` thì website luôn ở chế
   1. Thêm `GOOGLE_SCRIPT_URL=<link /exec chủ dự án gửi>` vào `/home/vworld/config/app.env`. Không ghi link vào Git.
   2. Chạy `vworld-deploy` (hoặc `systemctl restart vworld` nếu code đã mới).
   3. Thử gửi một đăng ký, rồi xóa dòng thử trong Sheet.
-- Chưa đặt biến thì form báo "Chức năng gửi đăng ký đang được kích hoạt, vui lòng gọi 0972 669 883".
+- Chưa đặt biến thì form báo "Chức năng gửi đăng ký đang được kích hoạt, vui lòng gọi 0979 870 954".
 - Lỗi chỉ ghi mã lỗi vào `journalctl -u vworld`, không ghi dữ liệu người đăng ký. Hướng dẫn Apps Script ở `docs/google-sheet/README.md`.
 - Phần "Hợp tác" vẫn mở ứng dụng email (mailto).
 

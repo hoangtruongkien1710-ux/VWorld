@@ -77,14 +77,14 @@ export function validate(purpose: Purpose, input: Record<string, unknown>): { va
   need('name', 'Vui lòng nhập họ và tên.')
   if (values.name && values.name.length < 2) errors.name = 'Họ và tên quá ngắn.'
   need('phone', 'Vui lòng nhập số điện thoại.')
-  if (values.phone && !isVnPhone(values.phone)) errors.phone = 'Số điện thoại chưa đúng (ví dụ 0972 669 883).'
+  if (values.phone && !isVnPhone(values.phone)) errors.phone = 'Số điện thoại chưa đúng (ví dụ 0979 870 954).'
 
   if (purpose === 'tu-van') {
     if (!genderOptions.includes(values.gender)) errors.gender = 'Vui lòng chọn giới tính.'
     const birth = birthError(values.birth)
     if (birth) errors.birth = birth
     need('address', 'Vui lòng nhập địa chỉ.')
-    if (values.parentPhone && !isVnPhone(values.parentPhone)) errors.parentPhone = 'Số điện thoại chưa đúng (ví dụ 0972 669 883).'
+    if (values.parentPhone && !isVnPhone(values.parentPhone)) errors.parentPhone = 'Số điện thoại chưa đúng (ví dụ 0979 870 954).'
     if (!collegeOptions.includes(values.college)) errors.college = 'Vui lòng chọn trường cao đẳng.'
     if (!majorOptions.includes(values.major)) errors.major = 'Vui lòng chọn ngành.'
     if (input.consent !== true && input.consent !== 'on' && input.consent !== 'true') errors.consent = 'Vui lòng đồng ý để V-World Group liên hệ tư vấn.'

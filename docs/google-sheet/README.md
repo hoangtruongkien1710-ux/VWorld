@@ -7,7 +7,7 @@ form "Đăng ký tham gia" trên trang `/lien-he` lưu vào Google Sheet của c
 Luồng: trình duyệt → `POST /dang-ky/gui` (máy chủ website) → Google Apps Script (ứng dụng web, mã ở `Code.gs` cùng thư mục) → trang tính "Đăng ký".
 
 - URL ứng dụng web chỉ nằm trên máy chủ (biến `GOOGLE_SCRIPT_URL`), không đưa ra trình duyệt, không commit vào Git.
-- Chưa đặt URL thì form vẫn kiểm tra dữ liệu, nhưng khi gửi sẽ báo thật: "Chức năng gửi đăng ký đang được kích hoạt, vui lòng gọi 0972 669 883 để được tư vấn". Form không giả vờ gửi thành công.
+- Chưa đặt URL thì form vẫn kiểm tra dữ liệu, nhưng khi gửi sẽ báo thật: "Chức năng gửi đăng ký đang được kích hoạt, vui lòng gọi 0979 870 954 để được tư vấn". Form không giả vờ gửi thành công.
 - Mục "Hợp tác" của form đã bỏ (09/12/2026), thay bằng "Gửi hồ sơ online" (xem mục 5).
 
 ## 1. Tạo Sheet và Apps Script (chủ dự án tự làm, một lần)

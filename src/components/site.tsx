@@ -11,8 +11,8 @@ export const navigation = [
   ['/lien-he', 'Liên hệ'],
 ] as const
 
-export const phone = '0972669883'
-export const phoneDisplay = '0972 669 883'
+export const phone = '0979870954'
+export const phoneDisplay = '0979 870 954'
 export const email = 'group.vworld@gmail.com'
 export const company = 'Công ty Cổ phần V-World Group'
 export const address = 'Số 2 TDP. Duệ Bao, Phường Tiên Du, TP. Bắc Ninh'

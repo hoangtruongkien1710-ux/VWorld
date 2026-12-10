@@ -111,7 +111,7 @@ export async function POST(request: Request) {
   const filesOnly = input.step === 'files'
   let values: Record<string, string> = {}
   if (filesOnly) {
-    if (rateLimited(ip, BATCH_LIMIT)) return json({ ok: false, error: 'Bạn đã tải tệp nhiều lần trong một giờ. Vui lòng thử lại sau hoặc gọi 0972 669 883.' }, 429)
+    if (rateLimited(ip, BATCH_LIMIT)) return json({ ok: false, error: 'Bạn đã tải tệp nhiều lần trong một giờ. Vui lòng thử lại sau hoặc gọi 0979 870 954.' }, 429)
     const name = clean(input.name)
     const phone = clean(input.phone)
     if (!uploadId || name.length < 2 || name.length > 80 || !isVnPhone(phone) || !files.length) return json({ ok: false, error: 'Dữ liệu không hợp lệ.' }, 400)
@@ -119,7 +119,7 @@ export async function POST(request: Request) {
     if (problem) return json({ ok: false, errors: { files: problem } }, 400)
     values = { name, phone }
   } else {
-    if (rateLimited(ip)) return json({ ok: false, error: 'Bạn đã gửi nhiều lần trong một giờ. Vui lòng thử lại sau hoặc gọi 0972 669 883.' }, 429)
+    if (rateLimited(ip)) return json({ ok: false, error: 'Bạn đã gửi nhiều lần trong một giờ. Vui lòng thử lại sau hoặc gọi 0979 870 954.' }, 429)
     const checked = validate('tu-van', input)
     const fileProblem = filesError(files, true)
     if (fileProblem) checked.errors.files = fileProblem
@@ -140,7 +140,7 @@ export async function POST(request: Request) {
       console.error('[dang-ky] chặn tệp có dấu hiệu độc hại') // không ghi tên tệp, không ghi dữ liệu
       return json({ ok: false, errors: { files: `Tệp "${clean(file.name)}" bị chặn vì có dấu hiệu virus hoặc mã độc (macro, mã tự chạy). Bạn hãy chụp ảnh hoặc xuất lại tệp PDF sạch rồi gửi lại.` } }, 400)
     }
-    if (verdict === 'unavailable') return json({ ok: false, error: `Hệ thống kiểm tra virus đang bận, bạn vui lòng thử lại sau ít phút hoặc gọi 0972 669 883.` }, 503)
+    if (verdict === 'unavailable') return json({ ok: false, error: `Hệ thống kiểm tra virus đang bận, bạn vui lòng thử lại sau ít phút hoặc gọi 0979 870 954.` }, 503)
     encoded.push({ name: safeName(file.name, paths[index] ?? '', index), mime: mimeOf[ext], data: buffer.toString('base64') })
   }
 
