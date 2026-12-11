@@ -21,6 +21,8 @@ export const metadata: Metadata = {
   robots: allowIndexing ? { index: true, follow: true } : { index: false, follow: false },
   icons: { icon: '/assets/logo.png' },
   alternates: { canonical: './' },
+  // Xác minh quyền sở hữu với Google Search Console (mã công khai, không phải bí mật).
+  verification: { google: 'cKqIPzlqztLBHhW9XkMmwOzazX1tgw1e3keSSPa8JVw' },
   openGraph: {
     type: 'website', locale: 'vi_VN', siteName: 'V World Group',
     title: 'V World Group | Sinh viên và Doanh nghiệp',
