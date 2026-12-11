@@ -10,3 +10,9 @@ export const allowIndexing = process.env.SITE_INDEXING === 'on'
 export const newsIndexable = process.env.NEWS_INDEXING === 'on'
 
 export const siteRoutes = ['/', '/gioi-thieu', '/chuong-trinh', '/hoat-dong', '/huong-dan', '/lien-he']
+
+/**
+ * Google Analytics 4 (mã đo lường công khai, không phải bí mật). Chỉ bật khi website mở cho Google (SITE_INDEXING=on)
+ * để máy dev và bản thử nghiệm không làm nhiễu số liệu. Chỉ chạy sau khi người xem bấm "Đồng ý" (Analytics.tsx).
+ */
+export const gaId = allowIndexing ? 'G-QHL49YP95M' : undefined

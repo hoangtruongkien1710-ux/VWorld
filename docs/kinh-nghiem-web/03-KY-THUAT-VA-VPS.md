@@ -67,6 +67,13 @@ npx next start --port 3200
 - Biến `SITE_INDEXING` mặc định **tắt**. Chỉ bật khi đã có tên miền, HTTPS và nội dung thật. Biến đọc lúc build nên đổi xong phải build lại.
 - Sau khi mở: thêm web vào Google Search Console, gửi `sitemap.xml`.
 
+## F2. Đo lượt truy cập (Google Analytics 4)
+- Tạo tài khoản và thuộc tính riêng cho từng khách; múi giờ Việt Nam, tiền tệ VND; luồng dữ liệu Web. Lấy **Mã đo lường** dạng `G-XXXXXXXXXX` (mã công khai).
+- Dùng `next/script` (`afterInteractive`). **Chỉ tải mã Google sau khi người xem bấm "Đồng ý"** cookie (lưu lựa chọn trong `localStorage`).
+- Chỉ bật trên web thật (cùng điều kiện với `SITE_INDEXING`) để máy dev không làm nhiễu số liệu.
+- Sự kiện nên đếm: bấm gọi điện (`tel:`), bấm Facebook/YouTube, gửi form thành công. Không gửi tên, số điện thoại hay nội dung form lên Analytics.
+- Xác minh quyền sở hữu Search Console bằng thẻ meta: `metadata.verification.google` trong layout, không xóa sau khi xác minh.
+
 ## G. Git và CI
 - `.gitignore`: `.env*`, `.next*`, `node_modules`, `media/`.
 - Trước khi push, tìm trong Git xem có lộ link/khóa không.

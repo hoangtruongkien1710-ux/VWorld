@@ -6,11 +6,12 @@ Rút ra từ dự án website doanh nghiệp V World Group (12/2026), viết l�
 |---|---|---|
 | [01-UI.md](01-UI.md) | Màu, chữ, khoảng cách, nút, ảnh, hiệu ứng | Bắt đầu thiết kế hoặc sửa giao diện |
 | [02-UX.md](02-UX.md) | Điều hướng, điện thoại, form, nội dung, cách làm việc với khách | Lên cấu trúc trang, viết nội dung |
+| [04-UI-MAU-KHOI.md](04-UI-MAU-KHOI.md) | Mẫu kèm mã: hero, slide ảnh, ảnh xếp chồng, khối giới thiệu, hiện dần | Muốn web đẹp giống V World |
 | [03-KY-THUAT-VA-VPS.md](03-KY-THUAT-VA-VPS.md) | Công nghệ, cấu trúc mã, bảo mật, SEO, đưa lên VPS, lỗi hay gặp | Code và triển khai |
 
 ## Cách dùng cho website mới
 1. Chép cả thư mục `kinh-nghiem-web` vào dự án mới.
-2. Nhắn Claude: "Đọc 3 tệp trong thư mục kinh-nghiem-web rồi làm website cho tôi theo đó." Kèm theo: tên công ty, logo, màu mong muốn, ảnh thật, tài liệu nội dung, tên miền, thông tin liên hệ.
+2. Nhắn Claude: "Đọc các tệp trong thư mục kinh-nghiem-web rồi làm website cho tôi theo đó." Kèm theo: tên công ty, logo, màu mong muốn, ảnh thật, tài liệu nội dung, tên miền, thông tin liên hệ.
 3. Màu, tên, số liệu trong các tệp này là ví dụ của V World Group. Dự án mới phải thay bằng của khách mới.
 
 ## Thứ tự làm một website

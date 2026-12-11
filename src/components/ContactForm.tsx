@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { CheckCircle2, Phone, Send } from 'lucide-react'
+import { track } from './Analytics'
 import { company, phone, phoneDisplay, SocialLinks } from './site'
 import {
   collegeOptions, filesError, genderOptions, majorOptions, splitBatches, validate,
@@ -128,6 +129,7 @@ export function ContactForm() {
       if (result.status === 'sent') {
         setLockedHeight(form.offsetHeight)
         setStatus('sent')
+        track('generate_lead')
         form.reset()
         setFiles([])
         return

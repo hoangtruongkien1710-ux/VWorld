@@ -4,7 +4,8 @@ import type { ReactNode } from 'react'
 import { company, email, facebookUrl, phone, SiteFooter, youtubeUrl } from '../../components/site'
 import { SiteHeader } from '../../components/SiteHeader'
 import { KeepPhrases } from '../../components/KeepPhrases'
-import { allowIndexing, siteUrl } from '../../components/siteEnv'
+import { Analytics } from '../../components/Analytics'
+import { allowIndexing, gaId, siteUrl } from '../../components/siteEnv'
 import '../../components/vworld.css'
 
 const font = Be_Vietnam_Pro({
@@ -52,6 +53,6 @@ export default function Layout({ children }: { children: ReactNode }) {
       <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('reveal-ready')" }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, '\\u003c') }} />
     </head>
-    <body><SiteHeader /><main id="main" tabIndex={-1}>{children}</main><SiteFooter /><KeepPhrases /></body>
+    <body><SiteHeader /><main id="main" tabIndex={-1}>{children}</main><SiteFooter /><KeepPhrases /><Analytics id={gaId} /></body>
   </html>
 }
