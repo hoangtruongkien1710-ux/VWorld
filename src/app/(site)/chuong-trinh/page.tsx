@@ -7,14 +7,15 @@ import {
 } from 'lucide-react'
 import { AutoSlides } from '../../../components/AutoSlides'
 import { PhotoCarousel } from '../../../components/PhotoCarousel'
+import { BreadcrumbLd } from '../../../components/BreadcrumbLd'
 import { SectionHead } from '../../../components/blocks'
 import { Reveal } from '../../../components/Reveal'
 import { photo, photoList } from '../../../components/photos'
 import { address, company, email, phone, phoneDisplay } from '../../../components/site'
 
 export const metadata: Metadata = {
-  title: 'Chương trình Sinh viên và Doanh nghiệp',
-  description: 'Chương trình Sinh viên và Doanh nghiệp “Danh hiệu Kỹ sư thực hành” (hệ cao đẳng nghề): đối tượng 18–30 tuổi, 4 ngành nghề, 30% lý thuyết tại trường – 70% thực hành tại doanh nghiệp, toàn khóa 03 năm.',
+  title: 'Chương trình Sinh viên và Doanh nghiệp, học nghề vừa học vừa làm',
+  description: 'Học cao đẳng nghề vừa học vừa làm, 18–30 tuổi: Điện công nghiệp, Cơ khí cắt gọt kim loại, Công nghệ lắp ráp và sửa chữa ô tô, Hàn / Điện lạnh. 30% lý thuyết tại trường, 70% thực hành tại doanh nghiệp, toàn khóa 03 năm.',
 }
 
 /* Nội dung lấy nguyên theo tài liệu chương trình công ty gửi (file Word 08/12/2026). Không thêm số liệu, cam kết. */
@@ -75,6 +76,7 @@ const gallery = [
 
 export default function Program() {
   return <>
+    <BreadcrumbLd name="Chương trình" path="/chuong-trinh" />
     {/* Đầu trang: chữ trái, slide ảnh phải */}
     <section className="prog-hero" aria-labelledby="page-title">
       <div className="wrap prog-hero-grid">

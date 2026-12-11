@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import { BreadcrumbLd } from '../../../components/BreadcrumbLd'
 import { CirclePlay, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { PageHero } from '../../../components/blocks'
 import { ContactForm } from '../../../components/ContactForm'
@@ -7,13 +8,17 @@ import { Reveal } from '../../../components/Reveal'
 import { photo } from '../../../components/photos'
 import { address, company, email, facebookUrl, phone, phoneDisplay, youtubeUrl } from '../../../components/site'
 
-export const metadata: Metadata = { title: 'Liên hệ', description: 'Liên hệ V World Group để tư vấn chương trình Sinh viên và Doanh nghiệp hoặc gửi hồ sơ online.' }
+export const metadata: Metadata = {
+  title: 'Liên hệ tư vấn, đăng ký tham gia',
+  description: `Liên hệ V World Group qua điện thoại ${phoneDisplay} hoặc để lại thông tin để được tư vấn chương trình Sinh viên và Doanh nghiệp. Gửi hồ sơ online ngay trên website.`,
+}
 
 export default function Contact() {
   const sideA = photo('a23')
   const sideB = photo('a13')
 
   return <>
+    <BreadcrumbLd name="Liên hệ" path="/lien-he" />
     <PageHero title="Liên hệ V World Group" eyebrow="Tư vấn và hồ sơ" photo={photo('c3')}>
       Trao đổi về ngành học, địa bàn thực hành, hồ sơ tham gia, hoặc gửi hồ sơ online cho công ty.
     </PageHero>

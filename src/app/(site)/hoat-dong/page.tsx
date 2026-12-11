@@ -6,11 +6,15 @@ import { Reveal } from '../../../components/Reveal'
 import Link from 'next/link'
 import { ChevronRight } from 'lucide-react'
 import { NewsCard, NewsChips, NewsFeatured } from '../../../components/news'
+import { BreadcrumbLd } from '../../../components/BreadcrumbLd'
 import { newsCategories } from '../../../data/news'
 import { getNewsPosts } from '../../../lib/news'
 import { albums, photo, photoList } from '../../../components/photos'
 
-export const metadata: Metadata = { title: 'Hoạt động', description: 'Thư viện ảnh tư vấn hướng nghiệp tại trường THPT, hợp tác với các trường, lễ khai giảng, sinh viên học tại trường và thực hành tại doanh nghiệp.' }
+export const metadata: Metadata = {
+  title: 'Hoạt động và tin tức',
+  description: 'Hình ảnh và tin tức hoạt động của V World Group: tư vấn hướng nghiệp tại trường THPT, hợp tác với các trường cao đẳng, lễ khai giảng, sinh viên thực hành tại doanh nghiệp.',
+}
 
 const albumList: Album[] = [
   { key: 'schools', name: 'Tư vấn tại trường THPT', photos: albums.schools },
@@ -39,6 +43,7 @@ export default async function Activities() {
   const featured = newsPosts[0]
   const newsPicks = newsCategories.flatMap(item => newsPosts.find(post => post.category === item.slug && post !== featured) ?? [])
   return <>
+    <BreadcrumbLd name="Hoạt động" path="/hoat-dong" />
     <PageHero title="Hoạt động" eyebrow="Hình ảnh thực tế" photo={photo('c6')}>
       Hình ảnh tư vấn tại trường THPT, hợp tác với các trường, lễ khai giảng, sinh viên học tại trường và thực hành tại doanh nghiệp.
     </PageHero>

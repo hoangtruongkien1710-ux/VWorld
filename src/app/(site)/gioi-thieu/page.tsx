@@ -3,12 +3,16 @@ import { AutoSlides } from '../../../components/AutoSlides'
 import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowRight, Eye, GraduationCap, Handshake, Network, Sprout, Target } from 'lucide-react'
+import { BreadcrumbLd } from '../../../components/BreadcrumbLd'
 import { CtaBand, PageHero, SectionHead } from '../../../components/blocks'
 import { Reveal } from '../../../components/Reveal'
 import { photo, photoList } from '../../../components/photos'
 import { address, company } from '../../../components/site'
 
-export const metadata: Metadata = { title: 'Giới thiệu', description: 'Sứ mệnh, tầm nhìn và vai trò kết nối Nhà trường – Doanh nghiệp – Sinh viên của Công ty Cổ phần V-World Group.' }
+export const metadata: Metadata = {
+  title: 'Giới thiệu công ty V-World Group',
+  description: 'Công ty Cổ phần V-World Group kết nối sinh viên với doanh nghiệp qua chương trình Sinh viên và Doanh nghiệp hệ cao đẳng nghề. Ban lãnh đạo, sứ mệnh, tầm nhìn.',
+}
 
 const pillars = [
   { icon: Network, title: 'Kết nối', text: 'Đưa sinh viên cao đẳng đến gần hơn với doanh nghiệp sản xuất qua chương trình Sinh viên và Doanh nghiệp.' },
@@ -31,6 +35,7 @@ const audiences = [
 
 export default function Company() {
   return <>
+    <BreadcrumbLd name="Giới thiệu" path="/gioi-thieu" />
     <PageHero title="Giới thiệu V World Group" eyebrow="Về công ty" photo={photo('a6')}>
       Công ty Cổ phần V-World Group kết nối sinh viên với doanh nghiệp thông qua chương trình “Sinh viên và Doanh nghiệp”.
     </PageHero>

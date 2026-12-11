@@ -3,11 +3,15 @@ import Link from 'next/link'
 import {
   ArrowRight, Bus, CloudUpload, ClipboardCheck, FileCheck2, GraduationCap, HandCoins, Info, MessagesSquare, ShieldCheck, Utensils, Wallet,
 } from 'lucide-react'
+import { BreadcrumbLd } from '../../../components/BreadcrumbLd'
 import { CtaBand, FramedPhoto, PageHero, SectionHead } from '../../../components/blocks'
 import { Reveal } from '../../../components/Reveal'
 import { photo } from '../../../components/photos'
 
-export const metadata: Metadata = { title: 'Hồ sơ và hỗ trợ', description: 'Các bước tham gia, danh mục hồ sơ, thời điểm nhận hỗ trợ, ăn ở, đi lại và chế độ thực hành theo đề án.' }
+export const metadata: Metadata = {
+  title: 'Hồ sơ nhập học và hỗ trợ sinh viên',
+  description: 'Các bước tham gia chương trình Sinh viên và Doanh nghiệp, danh mục hồ sơ cần chuẩn bị, ăn ở, đi lại và chế độ khi thực hành tại doanh nghiệp. Gửi hồ sơ online.',
+}
 
 const steps = [
   { icon: MessagesSquare, title: 'Tìm hiểu và tư vấn', text: 'Bắt đầu từ ngành muốn học và địa bàn có thể thực hành.' },
@@ -38,6 +42,7 @@ const faqs = [
 
 export default function Guide() {
   return <>
+    <BreadcrumbLd name="Hồ sơ và hỗ trợ" path="/huong-dan" />
     <PageHero title="Hồ sơ và hỗ trợ" eyebrow="Hướng dẫn tham gia" photo={photo('c4')}>
       Thông tin để học sinh và gia đình chuẩn bị hồ sơ, tìm hiểu thời điểm nhận hỗ trợ và điều kiện khi thực hành.
     </PageHero>

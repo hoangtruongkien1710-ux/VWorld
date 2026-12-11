@@ -16,7 +16,7 @@ const font = Be_Vietnam_Pro({
 })
 
 export const metadata: Metadata = {
-  title: { default: 'V World Group | Sinh viên và Doanh nghiệp', template: '%s | V World Group' },
+  title: { default: 'V World Group | Học nghề vừa học vừa làm cùng doanh nghiệp', template: '%s | V World Group' },
   description: 'V World Group kết nối sinh viên với doanh nghiệp qua chương trình Sinh viên và Doanh nghiệp hệ cao đẳng nghề: 4 ngành, 30% lý thuyết tại trường, 70% thực hành tại doanh nghiệp.',
   metadataBase: new URL(siteUrl),
   robots: allowIndexing ? { index: true, follow: true } : { index: false, follow: false },
@@ -26,11 +26,11 @@ export const metadata: Metadata = {
   verification: { google: 'cKqIPzlqztLBHhW9XkMmwOzazX1tgw1e3keSSPa8JVw' },
   openGraph: {
     type: 'website', locale: 'vi_VN', siteName: 'V World Group',
-    title: 'V World Group | Sinh viên và Doanh nghiệp',
+    title: 'V World Group | Học nghề vừa học vừa làm cùng doanh nghiệp',
     description: 'Chương trình Sinh viên và Doanh nghiệp hệ cao đẳng nghề: học lý thuyết tại trường, thực hành tại doanh nghiệp.',
     images: [{ url: '/assets/og-vworld.jpg', width: 1200, height: 630, alt: 'Hoạt động của V World Group' }],
   },
-  twitter: { card: 'summary_large_image', title: 'V World Group | Sinh viên và Doanh nghiệp', images: ['/assets/og-vworld.jpg'] },
+  twitter: { card: 'summary_large_image', title: 'V World Group | Học nghề vừa học vừa làm cùng doanh nghiệp', images: ['/assets/og-vworld.jpg'] },
 }
 
 /** Dữ liệu có cấu trúc cho Google (chỉ thông tin công khai đã có trên website, không thêm số liệu). */
