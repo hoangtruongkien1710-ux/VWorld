@@ -109,3 +109,29 @@ Trang chủ dùng slide ảnh có điều khiển, khối ảnh kèm giới thi�
 
 ### Ảnh hero trang chủ (14/12/2026)
 - `public/assets/hero-vworld.webp`: do chủ dự án cung cấp (tệp `section_hero.png`, không chữ; bản có chữ `anh_goc.png` dùng làm mẫu để dựng chữ HTML). WebP chất lượng 86, 2048×768.
+
+### Ảnh bài Hướng nghiệp (14/12/2026)
+Ảnh minh họa lấy từ Wikimedia Commons, chỉ chọn giấy phép cho phép dùng thương mại (CC0, Public domain, CC BY, CC BY-SA; không dùng NC/ND). Chuyển WebP, cạnh dài tối đa 1600px, lưu ở `public/assets/huong-nghiep/`, nạp vào Payload bằng `scripts/seed-huong-nghiep.ts`. Ghi công tác giả và liên kết Wikimedia Commons ở cuối mỗi bài. Chú thích/alt ghi "Ảnh minh họa", không nói là ảnh hoạt động của V World. Ảnh CC BY-SA: chỉ ảnh phải giữ giấy phép đó, không áp lên cả trang.
+
+| Tệp | Tác giả | Giấy phép | Trang gốc |
+|---|---|---|---|
+| hn-sinh-vien-thuc-hanh-dien.webp | Dbuudehradun | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Electrical_Engineering_students_at_Lab.jpg |
+| hn-day-chuyen-lap-rap.webp | Steve Jurvetson | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Tesla_Motors_Assembly_Line_(6858583426).jpg |
+| hn-han-ong-ngoai-troi.webp | Newfoundlandguy | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Welding_pipe.jpg |
+| hn-tho-dien-lam-viec.webp | editor B (Flickr) | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Electrician_Working.jpg |
+| hn-tho-han-tren-khung-thep.webp | FBenjr123 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Baliwagenyo_welder_with_green_hard_hat_working_atop_a_petrol_station_metal_structure_01.jpg |
+| hn-may-cnc-van-hanh.webp | Elma Verhouden | Public domain | https://commons.wikimedia.org/wiki/File:CNC_machine.jpg |
+| hn-tho-dien-lap-cong-to.webp | Jeromi Mikhael | CC0 | https://commons.wikimedia.org/wiki/File:Electricians_fixing_electricity_meter_5.jpg |
+| hn-dong-ho-van-nang.webp | K.Venkataramana | CC0 | https://commons.wikimedia.org/wiki/File:Digital_Multimeter_(To_measure_Voltage,_Current_and_Resistance).jpg |
+| hn-tu-dien-xuong.webp | W.carter | Public domain | https://commons.wikimedia.org/wiki/File:Distribution_board_and_wall_in_workshop.jpg |
+| hn-sua-quat-dien.webp | Kwamitsey | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Electrician_repairing_a_fun_3.jpg |
+| hn-may-tien.webp | Andrew Magill | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Lathe_in_action.jpg |
+| hn-may-phay-cnc.webp | Impressionmanufacturer | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:CNC_milling_machine.jpg |
+| hn-tho-may-tien-phanh.webp | Amuzujoe | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Lathe_machine_6.jpg |
+| hn-han-mig.webp | Prowelder87 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Mig_Welding_Overhead.jpg |
+| hn-han-que.webp | Prowelder87 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Shielded_Metal_Arc_Welding_.jpg |
+| hn-xuong-sua-o-to.webp | Martin Vorel | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Car_repair_shop.jpg |
+| hn-sua-dong-co-o-to.webp | Shixart1985 | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Car_engine_maintenance_involves_a_mechanic_inspecting_and_adjusting_parts_under_the_hood.jpg |
+| hn-tho-sua-o-to.webp | Azorbli | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Auto_mechanic_02.jpg |
+| hn-do-ap-suat-may-lanh.webp | Airman 1st Class Derrick Bole, U.S. Air Force | Public domain | https://commons.wikimedia.org/wiki/File:379th_ECES_HVAC_technicians_combat_rising_temperatures_(8502255).jpg |
+| hn-dan-nong-dieu-hoa.webp | Tony Webster | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Carrier_Outdoor_Split_Air_Conditioner_Heat_Pump_System_(55005181522).jpg |
