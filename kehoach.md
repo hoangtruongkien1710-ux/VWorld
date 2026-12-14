@@ -106,3 +106,6 @@ Trang chủ dùng slide ảnh có điều khiển, khối ảnh kèm giới thi�
 
 ## Mạng xã hội (08/12/2026)
 - Facebook https://www.facebook.com/profile.php?id=61597186807092 và YouTube https://youtu.be/-M_fQlM50Qs (video "Chương trình Sinh viên và Doanh nghiệp") do công ty cung cấp, khai báo ở `src/components/site.tsx` (`facebookUrl`, `youtubeUrl`, `SocialLinks`). Hiện ở chân trang (mọi trang) và khối liên hệ trang /lien-he, mở tab mới. Chưa nhúng video (chờ chủ dự án đồng ý).
+
+### Ảnh hero trang chủ (14/12/2026)
+- `public/assets/hero-vworld.webp`: do chủ dự án cung cấp (tệp `section_hero.png`, không chữ; bản có chữ `anh_goc.png` dùng làm mẫu để dựng chữ HTML). WebP chất lượng 86, 2048×768.

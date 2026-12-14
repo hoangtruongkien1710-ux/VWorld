@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Báo cáo SEO – vworldgroup.vn</title>
+<style>
+  :root { --blue:#0b45a8; --blue-50:#edf2fb; --blue-100:#d5e1f5; --gold:#ffc23d; --gold-50:#fff6df; --gold-dark:#8f6100;
+    --ink:#0b1233; --muted:#4a5270; --line:#dde4f0; --surface:#f4f7fc; --green:#117a3d; --green-50:#e7f6ee; --red:#b42318; --red-50:#fdecea; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font: 16px/1.65 "Be Vietnam Pro", "Segoe UI", Arial, sans-serif; color: var(--ink); background: var(--surface); }
+  a { color: var(--blue); }
+  .wrap { width: min(1080px, 92%); margin-inline: auto; }
+  header.top { background: #fff; border-bottom: 4px solid var(--gold); }
+  header.top .wrap { padding: 2.2rem 0 1.6rem; }
+  .kicker { margin: 0 0 .4rem; color: var(--blue); font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  h1 { margin: 0 0 .5rem; font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.2; }
+  h2 { margin: 0 0 1rem; font-size: clamp(1.3rem, 2.6vw, 1.7rem); line-height: 1.25; color: var(--blue); }
+  h3 { margin: 1.4rem 0 .5rem; font-size: 1.08rem; }
+  .lead { margin: 0; color: var(--muted); max-width: 70ch; }
+  .meta { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; font-size: .88rem; color: var(--muted); }
+  nav.toc { position: sticky; top: 0; z-index: 5; background: var(--blue); }
+  nav.toc .wrap { display: flex; gap: .25rem; overflow-x: auto; padding: .55rem 0; }
+  nav.toc a { flex: none; padding: .35rem .8rem; border-radius: 999px; color: #fff; font-size: .86rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  nav.toc a:hover { background: rgb(255 255 255 / .15); }
+  main { padding: 1.5rem 0 3rem; }
+  section.card { margin: 0 0 1.25rem; padding: 1.5rem clamp(1rem, 3vw, 2rem); background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 1px 2px rgb(9 45 110 / .05); scroll-margin-top: 4rem; }
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+  .stat { padding: 1rem; border-radius: 12px; background: var(--blue-50); }
+  .stat strong { display: block; font-size: 1.35rem; color: var(--blue); line-height: 1.2; }
+  .stat span { font-size: .86rem; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+  th, td { padding: .6rem .7rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { background: var(--surface); font-weight: 700; white-space: nowrap; }
+  .scroll { overflow-x: auto; }
+  code { padding: .1rem .35rem; border-radius: 5px; background: var(--surface); font-size: .88em; }
+  pre { overflow-x: auto; padding: .9rem 1rem; border-radius: 10px; background: #0b1233; color: #e7ecf7; font-size: .84rem; line-height: 1.55; }
+  pre code { padding: 0; background: none; }
+  .tag { display: inline-block; padding: .1rem .55rem; border-radius: 999px; font-size: .78rem; font-weight: 700; white-space: nowrap; }
+  .done { background: var(--green-50); color: var(--green); }
+  .todo { background: var(--gold-50); color: var(--gold-dark); }
+  .owner { background: var(--blue-50); color: var(--blue); }
+  .warn { background: var(--red-50); color: var(--red); }
+  ol.steps { counter-reset: s; list-style: none; margin: 0; padding: 0; }
+  ol.steps > li { counter-increment: s; position: relative; padding: .2rem 0 .9rem 2.6rem; }
+  ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: .1rem; display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--blue); color: #fff; font-size: .85rem; font-weight: 700; }
+  .note { margin: 1rem 0 0; padding: .8rem 1rem; border-left: 4px solid var(--gold); border-radius: 0 10px 10px 0; background: var(--gold-50); font-size: .93rem; }
+  .ok { border-left-color: var(--green); background: var(--green-50); }
+  .timeline { list-style: none; margin: 0; padding: 0; border-left: 3px solid var(--blue-100); }
+  .timeline li { position: relative; margin: 0 0 1rem; padding-left: 1.2rem; }
+  .timeline li::before { content: ''; position: absolute; left: -.55rem; top: .45rem; width: .8rem; height: .8rem; border-radius: 50%; background: var(--blue); border: 2px solid #fff; }
+  .timeline b { color: var(--blue); }
+  ul.check { list-style: none; padding: 0; margin: 0; }
+  ul.check li { padding: .35rem 0 .35rem 1.8rem; position: relative; border-bottom: 1px dashed var(--line); }
+  ul.check li::before { content: '☐'; position: absolute; left: .2rem; color: var(--blue); }
+  footer { padding: 1.5rem 0 2.5rem; color: var(--muted); font-size: .85rem; text-align: center; }
+  @media (max-width: 760px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } th { white-space: normal; } }
+  @media print { nav.toc { display: none; } body { background: #fff; } section.card { box-shadow: none; break-inside: avoid-page; } pre { white-space: pre-wrap; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <p class="kicker">Báo cáo tối ưu SEO</p>
+    <h1>Website V World Group – vworldgroup.vn</h1>
+    <p class="lead">Tổng hợp những gì đã làm để Google tìm thấy và hiểu website, các bước đã thực hiện trong Google Search Console và Google Analytics, và danh sách việc cần làm tiếp theo từ A đến Z.</p>
+    <div class="meta"><span>Cập nhật: 12/12/2026</span><span>Website: <a href="https://vworldgroup.vn">https://vworldgroup.vn</a></span><span>Mã nguồn: GitHub, nhánh <code>main</code></span></div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Mục lục">
+  <div class="wrap">
+    <a href="#tong-quan">Tổng quan</a>
+    <a href="#moc">Các mốc</a>
+    <a href="#da-lam">Đã làm trên web</a>
+    <a href="#tieu-de">Tiêu đề và mô tả</a>
+    <a href="#gsc">Search Console</a>
+    <a href="#ga">Analytics</a>
+    <a href="#can-lam">Cần làm tiếp</a>
+    <a href="#a-z">SEO từ A đến Z</a>
+    <a href="#theo-doi">Theo dõi định kỳ</a>
+    <a href="#hoi-dap">Hỏi đáp</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- 1. TỔNG QUAN -->
+<section class="card" id="tong-quan">
+  <h2>1. Tình trạng hiện tại</h2>
+  <div class="grid">
+    <div class="stat"><strong>Đã mở</strong><span>Google được phép đọc và lập chỉ mục (từ 10/12/2026)</span></div>
+    <div class="stat"><strong>Đã lập chỉ mục</strong><span>Trang chủ đã nằm trên Google (Search Console xác nhận)</span></div>
+    <div class="stat"><strong>6 trang</strong><span>Trong sơ đồ trang web, gửi thành công</span></div>
+    <div class="stat"><strong>Đang đo</strong><span>Google Analytics 4 chạy, có xin đồng ý cookie</span></div>
+  </div>
+  <p class="note ok">Phần kỹ thuật SEO đã đủ. Việc quyết định thứ hạng từ đây là <b>nội dung thật đăng đều</b> (tin tức) và <b>uy tín bên ngoài</b> (Hồ sơ doanh nghiệp trên Google, link từ Facebook, YouTube, trường đối tác).</p>
+</section>
+
+<!-- 2. CÁC MỐC -->
+<section class="card" id="moc">
+  <h2>2. Các mốc thời gian</h2>
+  <ul class="timeline">
+    <li><b>08/12/2026</b> – Đưa web lên VPS ở chế độ thử nghiệm, <b>chặn Google</b> ở 3 chỗ: thẻ meta <code>noindex</code>, <code>robots.txt</code> ghi <code>Disallow: /</code>, header Nginx <code>X-Robots-Tag: noindex</code>. Lý do: chưa có tên miền, nội dung chưa duyệt.</li>
+    <li><b>09/12/2026</b> – Gắn tên miền <code>vworldgroup.vn</code>, bật HTTPS (Let's Encrypt). Thêm canonical, ảnh chia sẻ, dữ liệu có cấu trúc Organization.</li>
+    <li><b>10/12/2026</b> – <b>Mở cho Google</b>: <code>SITE_INDEXING=on</code>, <code>SITE_URL=https://vworldgroup.vn</code>, xóa header chặn trong Nginx, build lại. Mục Tin tức vẫn chặn vì là bài mẫu.</li>
+    <li><b>11/12/2026</b> – Gắn thẻ xác minh, <b>xác minh Search Console</b> thành công. Gửi sơ đồ trang web (Thành công, 6 trang). Yêu cầu lập chỉ mục trang chủ, Giới thiệu, Chương trình, Liên hệ.</li>
+    <li><b>11/12/2026</b> – Cài <b>Google Analytics 4</b> (mã <code>G-QHL49YP95M</code>) kèm dải xin đồng ý cookie và đếm sự kiện. Kiểm tra thời gian thực: ghi nhận 1 người dùng.</li>
+    <li><b>11/12/2026</b> – SEO đợt 2: viết lại tiêu đề, mô tả 6 trang theo từ khóa; thêm BreadcrumbList; chuyển <code>www</code> về <code>vworldgroup.vn</code>.</li>
+    <li><b>12/12/2026 03:35</b> – Googlebot (điện thoại) thu thập trang chủ thành công: <b>“URL nằm trên Google”</b>, canonical đúng <code>https://vworldgroup.vn/</code>.</li>
+  </ul>
+</section>
+
+<!-- 3. ĐÃ LÀM TRÊN WEB -->
+<section class="card" id="da-lam">
+  <h2>3. Những gì đã làm trên website</h2>
+
+  <h3>3.1 Cho Google vào và đọc web</h3>
+  <div class="scroll"><table>
+    <tr><th>Hạng mục</th><th>Chi tiết</th><th>Tệp / nơi cấu hình</th><th></th></tr>
+    <tr><td>Bật/tắt lập chỉ mục</td><td>Biến <code>SITE_INDEXING=on</code> (đọc lúc build). Máy dev và bản thử luôn chặn.</td><td><code>src/components/siteEnv.ts</code>, VPS <code>/home/vworld/config/app.env</code></td><td><span class="tag done">Xong</span></td></tr>
+    <tr><td>robots.txt</td><td>Cho phép toàn bộ, chặn <code>/admin</code>, <code>/api</code>, có dòng <code>Sitemap:</code></td><td><code>src/app/robots.ts</code></td><td><span class="tag done">Xong</span></td></tr>
+    <tr><td>Sơ đồ trang web</td><td>6 trang: Trang chủ, Giới thiệu, Chương trình, Hoạt động, Hồ sơ và hỗ trợ, Liên hệ. Tin tức chỉ vào khi <code>NEWS_INDEXING=on</code>.</td><td><code>src/app/sitemap.ts</code></td><td><span class="tag done">Xong</span></td></tr>
+    <tr><td>Thẻ meta robots</td><td><code>index, follow</code> cho 6 trang; <code>noindex, follow</code> cho mục Tin tức (bài mẫu)</td><td><code>src/app/(site)/layout.tsx</code>, <code>tin-tuc/layout.tsx</code></td><td><span class="tag done">Xong</span></td></tr>
+    <tr><td>Header Nginx</td><td>Đã xóa 2 dòng <code>X-Robots-Tag: noindex</code></td><td>VPS <code>/etc/nginx/sites-available/vworld</code></td><td><span class="tag done">Xong</span></td></tr>
+  </table></div>
+
+  <h3>3.2 Một địa chỉ duy nhất cho mỗi trang</h3>
+  <div class="scroll"><table>
+    <tr><th>Hạng mục</th><th>Chi tiết</th><th></th></tr>
+    <tr><td>HTTPS</td><td>Chứng chỉ Let's Encrypt, tự gia hạn (certbot.timer)</td><td><span class="tag done">Xong</span></td></tr>
+    <tr><td>http → https</td><td>Chuyển 301</td><td><span class="tag done">Xong</span></td></tr>
+    <tr><td>www → không www</td><td><code>https://www.vworldgroup.vn/...</code> chuyển 301 về <code>https://vworldgroup.vn/...</code> (khối server riêng trong Nginx)</td><td><span class="tag done">Xong</span></td></tr>
+    <tr><td>Canonical</td><td>Mỗi trang khai báo địa chỉ chính của chính nó (<code>alternates.canonical</code>)</td><td><span class="tag done">Xong</span></td></tr>
+  </table></div>
+
+  <h3>3.3 Giúp Google hiểu nội dung</h3>
+  <div class="scroll"><table>
+    <tr><th>Hạng mục</th><th>Chi tiết</th><th></th></tr>
+    <tr><td>Tiêu đề, mô tả</td><td>Mỗi trang một tiêu đề và mô tả riêng theo từ khóa (xem mục 4)</td><td><span class="tag done">Xong</span></td></tr>
+    <tr><td>Organization (JSON-LD)</td><td>Tên công ty, tên khác “V World Group”, logo, email, điện thoại, địa chỉ Bắc Ninh, Facebook, YouTube</td><td><span class="tag done">Xong</span></td></tr>
+    <tr><td>BreadcrumbList (JSON-LD)</td><td>Trang chủ › Giới thiệu / Chương trình / Hoạt động / Hồ sơ và hỗ trợ / Liên hệ</td><td><span class="tag done">Xong</span></td></tr>
+    <tr><td>Article (JSON-LD)</td><td>Có sẵn cho từng bài tin tức (sẽ có tác dụng khi mở Tin tức cho Google)</td><td><span class="tag done">Xong</span></td></tr>
+    <tr><td>FAQPage</td><td>Không làm: từ 2023 Google chỉ hiện kết quả hỏi đáp cho trang chính phủ và y tế</td><td><span class="tag warn">Không áp dụng</span></td></tr>
+    <tr><td>Ngôn ngữ</td><td><code>&lt;html lang="vi"&gt;</code>, Open Graph <code>vi_VN</code></td><td><span class="tag done">Xong</span></td></tr>
+    <tr><td>Tiêu đề trong trang</td><td>Mỗi trang một <code>h1</code>, các <code>h2/h3</code> theo thứ tự</td><td><span class="tag done">Xong</span></td></tr>
+    <tr><td>Ảnh</td><td>Có <code>alt</code> mô tả, chuyển WebP, cạnh dài tối đa 2048px, <code>next/image</code> tự thu nhỏ theo màn hình</td><td><span class="tag done">Xong</span></td></tr>
+  </table></div>
+
+  <h3>3.4 Chia sẻ lên mạng xã hội</h3>
+  <p>Open Graph và Twitter Card với ảnh <code>/assets/og-vworld.jpg</code> (1200×630px). Dán link lên Facebook, Zalo sẽ hiện ảnh, tiêu đề, mô tả. <span class="tag done">Xong</span></p>
+
+  <h3>3.5 Tốc độ và điện thoại</h3>
+  <ul>
+    <li>Máy chủ trả trang trong khoảng 0,1–0,3 giây; trang chủ nén gzip khoảng 22KB.</li>
+    <li>Font Be Vietnam Pro qua <code>next/font</code> (không giật chữ), ảnh có kích thước sẵn (không giật bố cục).</li>
+    <li>Cache dài cho tệp tĩnh <code>/_next/static/</code>.</li>
+    <li>Giao diện điện thoại riêng, menu 6 nút hiện sẵn.</li>
+    <li><span class="tag todo">Chưa làm</span> Chưa đo được điểm PageSpeed (công cụ của Google hết lượt hôm đo). Cần đo lại, xem mục 7.</li>
+  </ul>
+
+  <h3>3.6 Xác minh và đo lường</h3>
+  <ul>
+    <li>Thẻ xác minh Search Console trong <code>metadata.verification.google</code> (<code>src/app/(site)/layout.tsx</code>). <b>Không được xóa.</b></li>
+    <li>Google Analytics 4: <code>src/components/Analytics.tsx</code>, mã trong <code>src/components/siteEnv.ts</code>. Chi tiết ở mục 6.</li>
+  </ul>
+</section>
+
+<!-- 4. TIÊU ĐỀ VÀ MÔ TẢ -->
+<section class="card" id="tieu-de">
+  <h2>4. Tiêu đề và mô tả từng trang</h2>
+  <p>Tiêu đề là dòng chữ xanh to trên Google và tên trên tab trình duyệt. Mô tả là đoạn chữ nhỏ bên dưới. Cả hai <b>không hiện trên giao diện web</b>. Chỉ dùng thông tin có thật trong tài liệu chương trình.</p>
+  <div class="scroll"><table>
+    <tr><th>Trang</th><th>Tiêu đề</th><th>Mô tả</th></tr>
+    <tr><td><code>/</code></td><td>V World Group | Học nghề vừa học vừa làm cùng doanh nghiệp</td><td>V World Group kết nối sinh viên với doanh nghiệp qua chương trình Sinh viên và Doanh nghiệp hệ cao đẳng nghề: 4 ngành, 30% lý thuyết tại trường, 70% thực hành tại doanh nghiệp.</td></tr>
+    <tr><td><code>/gioi-thieu</code></td><td>Giới thiệu công ty V-World Group | V World Group</td><td>Công ty Cổ phần V-World Group kết nối sinh viên với doanh nghiệp qua chương trình Sinh viên và Doanh nghiệp hệ cao đẳng nghề. Ban lãnh đạo, sứ mệnh, tầm nhìn.</td></tr>
+    <tr><td><code>/chuong-trinh</code></td><td>Chương trình Sinh viên và Doanh nghiệp, học nghề vừa học vừa làm | V World Group</td><td>Học cao đẳng nghề vừa học vừa làm, 18–30 tuổi: Điện công nghiệp, Cơ khí cắt gọt kim loại, Công nghệ lắp ráp và sửa chữa ô tô, Hàn / Điện lạnh. 30% lý thuyết tại trường, 70% thực hành tại doanh nghiệp, toàn khóa 03 năm.</td></tr>
+    <tr><td><code>/hoat-dong</code></td><td>Hoạt động và tin tức | V World Group</td><td>Hình ảnh và tin tức hoạt động của V World Group: tư vấn hướng nghiệp tại trường THPT, hợp tác với các trường cao đẳng, lễ khai giảng, sinh viên thực hành tại doanh nghiệp.</td></tr>
+    <tr><td><code>/huong-dan</code></td><td>Hồ sơ nhập học và hỗ trợ sinh viên | V World Group</td><td>Các bước tham gia chương trình Sinh viên và Doanh nghiệp, danh mục hồ sơ cần chuẩn bị, ăn ở, đi lại và chế độ khi thực hành tại doanh nghiệp. Gửi hồ sơ online.</td></tr>
+    <tr><td><code>/lien-he</code></td><td>Liên hệ tư vấn, đăng ký tham gia | V World Group</td><td>Liên hệ V World Group qua điện thoại 0979 870 954 hoặc để lại thông tin để được tư vấn chương trình Sinh viên và Doanh nghiệp. Gửi hồ sơ online ngay trên website.</td></tr>
+  </table></div>
+  <h3>Từ khóa đang nhắm</h3>
+  <div class="scroll"><table>
+    <tr><th>Nhóm</th><th>Từ khóa</th><th>Trang chính</th></tr>
+    <tr><td>Thương hiệu</td><td>V World Group, V-World Group, vworldgroup, Công ty Cổ phần V-World Group</td><td>Trang chủ, Giới thiệu</td></tr>
+    <tr><td>Chương trình</td><td>chương trình Sinh viên và Doanh nghiệp, học nghề vừa học vừa làm, cao đẳng nghề vừa học vừa làm, Kỹ sư thực hành</td><td>Chương trình</td></tr>
+    <tr><td>Ngành</td><td>học điện công nghiệp, học cơ khí cắt gọt kim loại, học sửa chữa ô tô, học hàn, học điện lạnh</td><td>Chương trình</td></tr>
+    <tr><td>Hồ sơ</td><td>hồ sơ nhập học cao đẳng nghề, gửi hồ sơ online</td><td>Hồ sơ và hỗ trợ, Liên hệ</td></tr>
+    <tr><td>Địa phương</td><td>học nghề Bắc Ninh, cao đẳng nghề Bắc Ninh</td><td>Cần thêm nội dung (mục 7)</td></tr>
+  </table></div>
+  <p class="note">Không dùng các từ chủ dự án đã bỏ: “học bổng”, “chính quy”, hỗ trợ học phí 70/30, “Đông Anh”, cam kết việc làm, số liệu chưa xác nhận.</p>
+</section>
+
+<!-- 5. SEARCH CONSOLE -->
+<section class="card" id="gsc">
+  <h2>5. Google Search Console – các bước đã làm</h2>
+  <p>Địa chỉ: <a href="https://search.google.com/search-console">search.google.com/search-console</a>. Tài sản dạng <b>Tiền tố URL</b> <code>https://vworldgroup.vn/</code>.</p>
+  <ol class="steps">
+    <li><b>Thêm tài sản</b>: nhập <code>https://vworldgroup.vn/</code>, chọn cách xác minh <b>Thẻ HTML</b>. <span class="tag done">Xong</span></li>
+    <li><b>Gắn thẻ xác minh</b> vào phần <code>&lt;head&gt;</code> của mọi trang qua <code>metadata.verification.google</code>, đưa lên web thật. <span class="tag done">Xong</span></li>
+    <li><b>Bấm Xác minh</b> → “Đã xác minh quyền sở hữu”. <span class="tag done">Xong</span></li>
+    <li><b>Gửi sơ đồ trang web</b>: Lập chỉ mục → Sơ đồ trang web → gõ <code>sitemap.xml</code> → Gửi. Kết quả: <b>Thành công</b>, 6 trang được khám phá. <span class="tag done">Xong</span></li>
+    <li><b>Yêu cầu lập chỉ mục</b>: dán từng địa chỉ vào thanh tìm kiếm trên cùng → Yêu cầu lập chỉ mục (trang chủ, <code>/gioi-thieu</code>, <code>/chuong-trinh</code>, <code>/lien-he</code>). <span class="tag done">Xong</span></li>
+    <li><b>Kết quả</b>: trang chủ “URL nằm trên Google”, thu thập lúc 03:35 ngày 12/12/2026 bằng Googlebot điện thoại, được phép thu thập và lập chỉ mục, canonical đúng. <span class="tag done">Xong</span></li>
+    <li><b>Yêu cầu lập chỉ mục lại</b> trang chủ và <code>/chuong-trinh</code> sau khi đổi tiêu đề (11/12). <span class="tag owner">Chủ dự án làm</span></li>
+  </ol>
+  <p class="note">Mục “Sơ đồ trang web” trong trang kiểm tra URL từng báo “Lỗi xử lý tạm thời”. Đây thường là lỗi tạm phía Google; vào lại mục Sơ đồ trang web sau 1–2 ngày, nếu vẫn lỗi thì gửi lại <code>sitemap.xml</code>.</p>
+  <p class="note">Khách thấy dòng “Không có thông tin nào cho trang này” trên Google: đó là bản Google lưu lúc web còn chặn (08–10/12). Google đã đọc lại trang chủ ngày 12/12, đoạn mô tả sẽ hiện sau vài ngày.</p>
+
+  <h3>Cách xem thứ hạng khi gõ “v world group”</h3>
+  <ol>
+    <li>Hiệu suất → Kết quả tìm kiếm.</li>
+    <li>+ Mới → Truy vấn → <b>Truy vấn chứa</b> → gõ <code>v world group</code>.</li>
+    <li>Cột <b>Vị trí trung bình</b> là thứ hạng (3,2 = khoảng thứ 3). Dữ liệu web mới thường có sau vài ngày đến 1 tuần.</li>
+    <li>Tự kiểm tra nhanh: tab ẩn danh (Ctrl + Shift + N), gõ từ khóa; gõ <code>site:vworldgroup.vn</code> để xem các trang Google đã lưu.</li>
+  </ol>
+</section>
+
+<!-- 6. ANALYTICS -->
+<section class="card" id="ga">
+  <h2>6. Google Analytics 4 – các bước đã làm</h2>
+  <p>Địa chỉ: <a href="https://analytics.google.com">analytics.google.com</a>. Tài khoản <b>V World Group</b>, tài sản <b>vworldgroup.vn</b>, mã đo lường <code>G-QHL49YP95M</code>.</p>
+  <ol class="steps">
+    <li><b>Tạo tài khoản mới</b> (Quản trị → + Tạo → Tài khoản), không dùng chung tài khoản của đơn vị khác. <span class="tag done">Xong</span></li>
+    <li><b>Chia sẻ dữ liệu</b>: khuyên bỏ tích các ô chia sẻ. <span class="tag done">Xong</span></li>
+    <li><b>Tài sản</b>: tên <code>vworldgroup.vn</code>, múi giờ Việt Nam, tiền tệ VND; chi tiết kinh doanh và mục tiêu chọn gần đúng. <span class="tag done">Xong</span></li>
+    <li><b>Luồng dữ liệu Web</b>: <code>https://vworldgroup.vn</code>, tên luồng <code>Website</code>, giữ Tính năng đo lường nâng cao. <span class="tag done">Xong</span></li>
+    <li><b>Gắn mã vào web</b> có dải xin đồng ý cookie; chưa bấm Đồng ý thì không tải mã Google. Chỉ bật trên web thật. <span class="tag done">Xong</span></li>
+    <li><b>Kiểm tra thời gian thực</b>: ghi nhận 1 người dùng, sự kiện <code>first_visit</code>, <code>page_view</code>, <code>session_start</code>. <span class="tag done">Xong</span></li>
+  </ol>
+
+  <h3>Sự kiện web tự gửi</h3>
+  <div class="scroll"><table>
+    <tr><th>Sự kiện</th><th>Khi nào</th><th>Ý nghĩa</th></tr>
+    <tr><td><code>click_call</code></td><td>Bấm số điện thoại</td><td>Khách muốn gọi tư vấn</td></tr>
+    <tr><td><code>click_facebook</code></td><td>Bấm link Facebook</td><td>Quan tâm trang Facebook</td></tr>
+    <tr><td><code>click_youtube</code></td><td>Bấm link YouTube</td><td>Xem video</td></tr>
+    <tr><td><code>generate_lead</code></td><td>Gửi form đăng ký thành công</td><td>Khách tiềm năng thật</td></tr>
+    <tr><td>Tự động (đo lường nâng cao)</td><td>Xem trang, cuộn, bấm link ngoài, tải tệp…</td><td>Hành vi chung</td></tr>
+  </table></div>
+  <p class="note">Không gửi họ tên, số điện thoại, nội dung form lên Analytics. Người bấm “Từ chối” cookie không được đếm, nên số liệu thấp hơn thực tế một chút.</p>
+
+  <h3>Báo cáo nên xem</h3>
+  <ul>
+    <li><b>Báo cáo → Thời gian thực</b>: ai đang vào web lúc này.</li>
+    <li><b>Thu nạp → Thu nạp lưu lượng truy cập</b>: người đến từ Google, Facebook, gõ trực tiếp…</li>
+    <li><b>Tương tác → Trang và màn hình</b>: trang được xem nhiều nhất.</li>
+    <li><b>Tương tác → Sự kiện</b>: số lần bấm gọi, gửi đăng ký.</li>
+    <li><b>Người dùng → Công nghệ</b>: điện thoại hay máy tính.</li>
+  </ul>
+  <p class="note">Luôn kiểm tra góc trên trái đang là tài sản <b>vworldgroup.vn</b>. Tài khoản Google này còn tài sản của đơn vị khác, xem nhầm sẽ thấy số 0.</p>
+</section>
+
+<!-- 7. CẦN LÀM TIẾP -->
+<section class="card" id="can-lam">
+  <h2>7. Việc cần làm tiếp theo</h2>
+  <div class="scroll"><table>
+    <tr><th>#</th><th>Việc</th><th>Cách làm</th><th>Ai</th><th>Ưu tiên</th></tr>
+    <tr><td>1</td><td>Hồ sơ doanh nghiệp trên Google</td><td><a href="https://business.google.com">business.google.com</a>: tên V World Group, danh mục (Dịch vụ giáo dục / Tư vấn tuyển sinh), địa chỉ Số 2 TDP. Duệ Bao, Phường Tiên Du, TP. Bắc Ninh, điện thoại, web, ảnh thật. Xác minh theo hướng dẫn của Google.</td><td><span class="tag owner">Chủ dự án</span></td><td>Cao</td></tr>
+    <tr><td>2</td><td>Gắn link web ở mạng xã hội</td><td>Mục Giới thiệu → Trang web của Facebook; mô tả và liên kết kênh YouTube; Zalo OA nếu có.</td><td><span class="tag owner">Chủ dự án</span></td><td>Cao</td></tr>
+    <tr><td>3</td><td>Tài khoản quản trị Tin tức</td><td>Tạo tài khoản qua đường hầm SSH (email đã gửi), rồi mới mở <code>/admin</code>.</td><td><span class="tag owner">Chủ dự án</span> + Claude</td><td>Cao</td></tr>
+    <tr><td>4</td><td>Thay 11 bài mẫu bằng bài thật</td><td>Đăng 1–2 bài/tuần: tư vấn tại trường, lễ khai giảng, sinh viên thực hành. Tiêu đề có từ khóa, ảnh thật có chú thích.</td><td><span class="tag owner">Chủ dự án</span></td><td>Cao</td></tr>
+    <tr><td>5</td><td>Mở Tin tức cho Google</td><td>Khi đã có bài thật: đặt <code>NEWS_INDEXING=on</code> trong app.env, chạy <code>vworld-deploy</code>, gửi lại sitemap.</td><td>Claude</td><td>Sau mục 4</td></tr>
+    <tr><td>6</td><td>Đánh dấu sự kiện chính trong Analytics</td><td>Quản trị → Sự kiện → bật “Đánh dấu là sự kiện chính” cho <code>generate_lead</code>, <code>click_call</code> (khi sự kiện đã xuất hiện).</td><td><span class="tag owner">Chủ dự án</span></td><td>Trung bình</td></tr>
+    <tr><td>7</td><td>Liên kết Search Console với Analytics</td><td>Analytics → Quản trị → Liên kết sản phẩm → Search Console → chọn <code>https://vworldgroup.vn/</code>.</td><td><span class="tag owner">Chủ dự án</span></td><td>Trung bình</td></tr>
+    <tr><td>8</td><td>Giữ dữ liệu Analytics 14 tháng</td><td>Quản trị → Thu thập và sửa đổi dữ liệu → Lưu giữ dữ liệu → 14 tháng.</td><td><span class="tag owner">Chủ dự án</span></td><td>Trung bình</td></tr>
+    <tr><td>9</td><td>Đo tốc độ</td><td><a href="https://pagespeed.web.dev">pagespeed.web.dev</a> cho trang chủ và Chương trình, tab Điện thoại. Gửi kết quả để sửa nếu có mục đỏ.</td><td><span class="tag owner">Chủ dự án</span> + Claude</td><td>Trung bình</td></tr>
+    <tr><td>10</td><td>Nội dung theo địa phương</td><td>Thêm đoạn giới thiệu khu vực tuyển sinh, địa bàn thực hành (đã có trong đề án) để nhắm từ khóa “học nghề Bắc Ninh”.</td><td>Claude (cần chủ dự án duyệt chữ)</td><td>Trung bình</td></tr>
+    <tr><td>11</td><td>Link từ đối tác</td><td>Nhờ các trường liên kết, doanh nghiệp tiếp nhận đặt link về <code>vworldgroup.vn</code> trên web hoặc fanpage của họ.</td><td><span class="tag owner">Chủ dự án</span></td><td>Trung bình</td></tr>
+    <tr><td>12</td><td>Trang chính sách bảo mật</td><td>Trang nói rõ dữ liệu form, hồ sơ, cookie dùng thế nào; link từ dải cookie và chân trang.</td><td>Claude (cần chủ dự án duyệt)</td><td>Thấp</td></tr>
+    <tr><td>13</td><td>Thêm cách xác minh thứ 2</td><td>Search Console → Cài đặt → Xác minh quyền sở hữu → thêm Google Analytics.</td><td><span class="tag owner">Chủ dự án</span></td><td>Thấp</td></tr>
+    <tr><td>14</td><td>Video trên web</td><td>Nhúng video YouTube của công ty vào trang Hoạt động hoặc Chương trình (tăng thời gian xem trang).</td><td>Claude</td><td>Thấp</td></tr>
+  </table></div>
+</section>
+
+<!-- 8. A-Z -->
+<section class="card" id="a-z">
+  <h2>8. SEO từ A đến Z (áp dụng cho web này và web khác)</h2>
+
+  <h3>A. Chuẩn bị</h3>
+  <ul class="check">
+    <li>Liệt kê từ khóa theo 3 nhóm: thương hiệu, dịch vụ, địa phương</li>
+    <li>Gán mỗi trang một từ khóa chính, không để 2 trang tranh cùng từ khóa</li>
+    <li>Có tên miền, chọn có hay không có www</li>
+  </ul>
+
+  <h3>B. Kỹ thuật khi làm web</h3>
+  <ul class="check">
+    <li>Mặc định chặn Google (noindex) khi đang thử nghiệm</li>
+    <li>Tiêu đề 50–60 ký tự, mô tả 140–160 ký tự, riêng cho từng trang</li>
+    <li>Canonical, Open Graph, ảnh chia sẻ 1200×630</li>
+    <li>robots.txt và sitemap.xml tự sinh</li>
+    <li>JSON-LD: Organization, BreadcrumbList, Article</li>
+    <li>Đường dẫn không dấu, ngắn, có từ khóa</li>
+    <li>Một h1 mỗi trang, ảnh có alt, WebP</li>
+    <li>Trang sai đường dẫn trả 404</li>
+  </ul>
+
+  <h3>C. Máy chủ</h3>
+  <ul class="check">
+    <li>HTTPS, http → https 301, www → không www 301</li>
+    <li>Nén gzip, cache tệp tĩnh</li>
+    <li>Khi mở: xóa header X-Robots-Tag, bật SITE_INDEXING, build lại</li>
+  </ul>
+
+  <h3>D. Ngày mở cho Google</h3>
+  <ul class="check">
+    <li>Kiểm tra robots.txt, thẻ meta robots, header trên web thật</li>
+    <li>Search Console: xác minh, gửi sitemap, yêu cầu lập chỉ mục trang chính</li>
+    <li>Analytics có xin đồng ý cookie, kiểm tra thời gian thực</li>
+  </ul>
+
+  <h3>E. Tuần đầu</h3>
+  <ul class="check">
+    <li>Hồ sơ doanh nghiệp trên Google</li>
+    <li>Link web trên Facebook, YouTube, Zalo</li>
+    <li>Thử dán link lên Facebook xem ảnh chia sẻ</li>
+    <li>Gõ <code>site:ten-mien</code> xem trang nào đã lên Google</li>
+  </ul>
+
+  <h3>F. Tháng đầu</h3>
+  <ul class="check">
+    <li>Đo PageSpeed điện thoại, sửa mục đỏ</li>
+    <li>Sửa các lỗi Search Console báo ở mục Trang và Trải nghiệm</li>
+    <li>Đăng bài thật đều đặn, mở mục tin tức cho Google</li>
+    <li>Đánh dấu sự kiện chính, liên kết Search Console với Analytics</li>
+  </ul>
+
+  <h3>G. Lâu dài</h3>
+  <ul class="check">
+    <li>Mỗi tháng xem Hiệu suất: trang hiển thị nhiều mà ít nhấp → sửa tiêu đề, mô tả</li>
+    <li>Trang đứng hạng 8–20 → bổ sung nội dung, thêm link nội bộ tới trang đó</li>
+    <li>Thêm câu hỏi khách hay hỏi qua điện thoại vào nội dung</li>
+    <li>Xin link từ đối tác, báo địa phương</li>
+    <li>Giữ tên, địa chỉ, điện thoại giống nhau ở mọi nơi</li>
+  </ul>
+</section>
+
+<!-- 9. THEO DÕI -->
+<section class="card" id="theo-doi">
+  <h2>9. Lịch theo dõi định kỳ</h2>
+  <div class="scroll"><table>
+    <tr><th>Tần suất</th><th>Search Console</th><th>Analytics</th></tr>
+    <tr><td>Hằng tuần</td><td>Hiệu suất: lượt nhấp, hiển thị, từ khóa mới. Mục Trang: có trang nào bị loại không.</td><td>Số người dùng, số <code>generate_lead</code> và <code>click_call</code>.</td></tr>
+    <tr><td>Hằng tháng</td><td>So sánh với tháng trước; trang CTR thấp; Chỉ số Thiết yếu về Web.</td><td>Nguồn truy cập; trang xem nhiều; tỉ lệ điện thoại.</td></tr>
+    <tr><td>Khi sửa web lớn</td><td>Kiểm tra URL đang hoạt động, yêu cầu lập chỉ mục trang đã sửa.</td><td>Thời gian thực sau khi đưa lên.</td></tr>
+  </table></div>
+</section>
+
+<!-- 10. HỎI ĐÁP -->
+<section class="card" id="hoi-dap">
+  <h2>10. Hỏi đáp thường gặp</h2>
+  <h3>Bao lâu web lên Google?</h3>
+  <p>Trang chủ đã được lập chỉ mục. Đoạn mô tả và các trang khác thường hiện sau vài ngày đến 2 tuần. Lên trang đầu với từ khóa chung (không phải tên công ty) cần nhiều tháng nội dung đều đặn.</p>
+  <h3>Gõ “v world group” sao chưa thấy ở đầu?</h3>
+  <p>Tên này khá chung, có nhiều kết quả trùng. Hồ sơ doanh nghiệp trên Google và link từ Facebook, YouTube giúp Google gắn tên với web nhanh hơn. Tìm “vworldgroup” hoặc “V-World Group Bắc Ninh” sẽ dễ ra hơn.</p>
+  <h3>Sitemap là thẻ meta xác minh à?</h3>
+  <p>Không. Thẻ meta chỉ để chứng minh quyền sở hữu. Sitemap là danh sách trang tại <code>https://vworldgroup.vn/sitemap.xml</code>; trong Search Console chỉ cần gõ <code>sitemap.xml</code>.</p>
+  <h3>Có cần gửi sitemap cho từng trang?</h3>
+  <p>Không. Một sitemap chứa mọi trang. Muốn Google xem sớm một trang thì dùng “Kiểm tra URL → Yêu cầu lập chỉ mục”.</p>
+  <h3>Đổi tiêu đề sao web nhìn không khác?</h3>
+  <p>Tiêu đề và mô tả nằm trong mã ẩn, chỉ thấy ở tab trình duyệt, kết quả Google và khi chia sẻ link.</p>
+  <h3>Có nên mua dịch vụ “lên top nhanh”, mua link?</h3>
+  <p>Không nên. Link rác, nội dung sao chép có thể khiến Google phạt và rất khó gỡ.</p>
+</section>
+
+</main>
+
+<footer>Báo cáo nội bộ cho Công ty Cổ phần V-World Group · Lưu tại <code>docs/SEO.html</code> trong mã nguồn · Cách làm dùng lại cho web khác: <code>docs/kinh-nghiem-web/SEO.md</code></footer>
+
+</body>
+</html>

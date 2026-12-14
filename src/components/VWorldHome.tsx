@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import {
   ArrowRight, BadgeCheck, Building2, Bus, Car, ClipboardList, Cog, Factory, GraduationCap,
-  Flame, Handshake, MapPin, MessagesSquare, Phone, School, Wallet, Zap,
+  Flame, MapPin, MessagesSquare, Phone, School, Wallet, Zap,
 } from 'lucide-react'
 import { AutoSlides } from './AutoSlides'
 import { PhotoCarousel } from './PhotoCarousel'
@@ -10,20 +10,6 @@ import { Reveal } from './Reveal'
 import { photo, photoList } from './photos'
 import { email, phone, phoneDisplay } from './site'
 
-const heroSlides = photoList('a21', 'thuchanh2', 'a16')
-// Thẻ nổi và dải thông số chỉ dùng thông tin trong tài liệu chương trình của công ty.
-// KHÔNG dùng số liệu mẫu trong ảnh bố cục khách gửi (100%, 150+, 10.000+…) vì chưa được xác nhận.
-const heroBadges = [
-  { icon: GraduationCap, title: 'Cao đẳng nghề', text: 'Hệ đào tạo' },
-  { icon: Factory, title: 'Vừa học vừa làm', text: 'Mô hình học nghề thực chiến' },
-  { icon: Handshake, title: 'Nhà trường – Doanh nghiệp', text: 'Chương trình hợp tác' },
-]
-const heroStats = [
-  { value: '18 – 30', label: 'Độ tuổi tham gia' },
-  { value: '03 năm', label: 'Thời gian toàn khóa' },
-  { value: '4 ngành', label: 'Nghề đào tạo chính' },
-  { value: '30% – 70%', label: 'Lý thuyết – thực hành' },
-]
 const aboutMain = photo('a4')
 const aboutSide = photo('a9')
 const timelinePhoto = photo('a19')
@@ -96,31 +82,18 @@ const areas = ['KCN An Phát, Hải Dương', 'KCN Tràng Duệ, Hải Phòng', 
 
 export default function VWorldHome() {
   return <>
-    {/* HERO */}
-    <section className="home-hero" aria-labelledby="hero-title">
-      <div className="wrap hero-grid">
-        <div className="home-hero-content">
-          <p className="hero-kicker"><GraduationCap aria-hidden="true" size={18} />Chương trình Sinh viên và Doanh nghiệp</p>
-          <h1 id="hero-title" className="hero-title"><span>Công ty Cổ phần</span> <span className="hero-title-brand">V-World Group</span></h1>
-          <p className="hero-highlight">Kết nối sinh viên với doanh nghiệp</p>
-          <p className="hero-lead">Đơn vị tiên phong trong lĩnh vực cung ứng nhân lực chất lượng cao và đào tạo gắn liền thực tiễn doanh nghiệp — Kiến tạo giải pháp nhân sự toàn diện, bền vững cho các tập đoàn sản xuất và người lao động.</p>
-          <div className="actions">
-            <Link className="btn btn-lg" href="/chuong-trinh">Khám phá chương trình<ArrowRight aria-hidden="true" size={20} /></Link>
-            <Link className="btn btn-outline-blue btn-lg" href="/lien-he">Nhận tư vấn</Link>
-          </div>
+    {/* HERO: ảnh banner, chữ đặt lên ảnh */}
+    <section className="hero-banner" aria-labelledby="hero-title">
+      <div className="hero-banner-frame">
+        <div className="hero-banner-media">
+          <Image src="/assets/hero-vworld.webp" alt="Sinh viên trò chuyện trên khuôn viên trường" fill priority quality={85} sizes="(min-width: 2200px) 2200px, 100vw" />
         </div>
-        <div className="hero-visual">
-          <AutoSlides photos={heroSlides} className="hero-photo" sizes="(max-width: 960px) 90vw, 560px" priority label="Ảnh hoạt động của V World Group" effect="slide" pauseOnHover={false} />
-          {heroBadges.map(({ icon: Icon, title, text }, i) => <p key={title} className={`hero-badge hero-badge-${i + 1}`}>
-            <span className="hero-badge-icon"><Icon aria-hidden="true" size={18} /></span>
-            <span><strong>{title}</strong><small>{text}</small></span>
-          </p>)}
+        <div className="hero-banner-text">
+          <p className="hero-banner-pre">Công ty Cổ phần</p>
+          <h1 id="hero-title" className="hero-banner-name">V-World Group</h1>
+          <p className="hero-banner-tag">Kết nối sinh viên<br />với doanh nghiệp</p>
+          <p className="hero-banner-motto">Kết nối – Đào tạo – Phát triển</p>
         </div>
-      </div>
-      <div className="wrap">
-        <ul className="hero-stats" aria-label="Thông tin chương trình">
-          {heroStats.map(({ value, label }) => <li key={label}><strong>{value}</strong><span>{label}</span></li>)}
-        </ul>
       </div>
     </section>
 

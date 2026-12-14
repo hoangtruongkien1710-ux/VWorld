@@ -17,7 +17,7 @@ Next.js 15.4 App Router · TypeScript strict · Payload CMS 3.94.2 · PostgreSQL
 - `src/app/(site)/`: website. `page.tsx` là trang chủ, các route `gioi-thieu`, `chuong-trinh`, `hoat-dong`, `huong-dan`, `lien-he`, `layout.tsx` dùng chung.
 - `src/app/(payload)/`: Payload admin (`/admin`) và API (`/api`). Không sửa tay `importMap.js`.
 - `src/components/`:
-  - `VWorldHome.tsx`: trang chủ (hero sáng có `AutoSlides` 3 ảnh, giới thiệu, hoạt động của công ty + thư viện, dải trường, vì sao, 5 bước, lộ trình, CTA).
+  - `VWorldHome.tsx`: trang chủ (hero là ảnh banner `hero-vworld.webp` + chữ HTML đặt lên ảnh, cỡ chữ theo `cqw`, class `.hero-banner*`; giới thiệu, hoạt động của công ty + thư viện, dải trường, vì sao, 5 bước, lộ trình, CTA).
   - `AutoSlides.tsx` (client): slide ảnh tự chạy dùng chung, 3 giây/ảnh, `effect` fade hoặc slide (hero trượt ngang), dừng khi rê chuột/focus. Vẫn tự chạy khi máy bật giảm chuyển động (chủ dự án yêu cầu) nhưng chỉ mờ dần.
   - `PhotoCarousel.tsx` (client): slide ảnh lớn có tiêu đề trên ảnh, mũi tên, chấm, vuốt, phím ←/→, lightbox (khối Hoạt động trang chủ).
   - `RevealCard.tsx` (client): thẻ ảnh trang Hoạt động, hover/chạm/Enter thì mô tả trượt nhẹ từ dưới lên (reduced-motion chỉ hiện mờ).

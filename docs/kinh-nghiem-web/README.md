@@ -8,6 +8,7 @@ Rút ra từ dự án website doanh nghiệp V World Group (12/2026), viết l�
 | [02-UX.md](02-UX.md) | Điều hướng, điện thoại, form, nội dung, cách làm việc với khách | Lên cấu trúc trang, viết nội dung |
 | [04-UI-MAU-KHOI.md](04-UI-MAU-KHOI.md) | Mẫu kèm mã: hero, slide ảnh, ảnh xếp chồng, khối giới thiệu, hiện dần | Muốn web đẹp giống V World |
 | [03-KY-THUAT-VA-VPS.md](03-KY-THUAT-VA-VPS.md) | Công nghệ, cấu trúc mã, bảo mật, SEO, đưa lên VPS, lỗi hay gặp | Code và triển khai |
+| [SEO.md](SEO.md) | SEO kỹ thuật, từ khóa, tiêu đề/mô tả, Search Console, Analytics, lộ trình A→Z | Trước khi mở web cho Google và khi theo dõi sau đó |
 
 ## Cách dùng cho website mới
 1. Chép cả thư mục `kinh-nghiem-web` vào dự án mới.
