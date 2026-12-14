@@ -17,7 +17,7 @@ const font = Be_Vietnam_Pro({
 
 export const metadata: Metadata = {
   title: { default: 'V World Group | Học nghề vừa học vừa làm cùng doanh nghiệp', template: '%s | V World Group' },
-  description: 'V World Group kết nối sinh viên với doanh nghiệp qua chương trình Sinh viên và Doanh nghiệp hệ cao đẳng nghề: 4 ngành, 30% lý thuyết tại trường, 70% thực hành tại doanh nghiệp.',
+  description: 'V World Group kết nối sinh viên và doanh nghiệp qua chương trình Sinh viên và Doanh nghiệp hệ cao đẳng nghề: 4 ngành, 30% lý thuyết tại trường, 70% thực hành tại doanh nghiệp.',
   metadataBase: new URL(siteUrl),
   robots: allowIndexing ? { index: true, follow: true } : { index: false, follow: false },
   icons: { icon: '/assets/logo.png' },

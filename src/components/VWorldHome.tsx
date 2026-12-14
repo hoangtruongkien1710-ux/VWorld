@@ -91,7 +91,7 @@ export default function VWorldHome() {
         <div className="hero-banner-text">
           <p className="hero-banner-pre">Công ty Cổ phần</p>
           <h1 id="hero-title" className="hero-banner-name">V-World Group</h1>
-          <p className="hero-banner-tag">Kết nối sinh viên<br />với doanh nghiệp</p>
+          <p className="hero-banner-tag">Kết nối sinh viên<br />và doanh nghiệp</p>
           <p className="hero-banner-motto">Kết nối – Đào tạo – Phát triển</p>
         </div>
       </div>

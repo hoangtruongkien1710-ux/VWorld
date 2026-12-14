@@ -177,7 +177,7 @@ const drafts: Draft[] = [
       { type: 'p', text: 'Chương trình Sinh viên và Doanh nghiệp dành cho người từ 18 đến 30 tuổi muốn học một nghề kỹ thuật bài bản và có thời gian thực hành dài tại doanh nghiệp.' },
       { type: 'h2', text: 'Lộ trình học' },
       { type: 'list', items: ['Học lý thuyết tại trường: 30% thời lượng.', 'Thực hành tại doanh nghiệp sản xuất: 70% thời lượng.', 'Toàn khóa 03 năm, tốt nghiệp nhận bằng cao đẳng nghề.'] },
-      { type: 'highlight', text: 'Kết nối sinh viên với doanh nghiệp.' },
+      { type: 'highlight', text: 'Kết nối sinh viên và doanh nghiệp.' },
       { type: 'p', text: 'V World Group tiếp tục đồng hành cùng sinh viên trong suốt khóa học, từ giai đoạn học tại trường đến khi thực hành tại doanh nghiệp.' },
       { type: 'p', text: contact },
     ],

@@ -11,7 +11,7 @@ import { address, company } from '../../../components/site'
 
 export const metadata: Metadata = {
   title: 'Giới thiệu công ty V-World Group',
-  description: 'Công ty Cổ phần V-World Group kết nối sinh viên với doanh nghiệp qua chương trình Sinh viên và Doanh nghiệp hệ cao đẳng nghề. Ban lãnh đạo, sứ mệnh, tầm nhìn.',
+  description: 'Công ty Cổ phần V-World Group kết nối sinh viên và doanh nghiệp qua chương trình Sinh viên và Doanh nghiệp hệ cao đẳng nghề. Ban lãnh đạo, sứ mệnh, tầm nhìn.',
 }
 
 const pillars = [
@@ -37,7 +37,7 @@ export default function Company() {
   return <>
     <BreadcrumbLd name="Giới thiệu" path="/gioi-thieu" />
     <PageHero title="Giới thiệu V World Group" eyebrow="Về công ty" photo={photo('a6')}>
-      Công ty Cổ phần V-World Group kết nối sinh viên với doanh nghiệp thông qua chương trình “Sinh viên và Doanh nghiệp”.
+      Công ty Cổ phần V-World Group kết nối sinh viên và doanh nghiệp thông qua chương trình “Sinh viên và Doanh nghiệp”.
     </PageHero>
 
     {/* Giới thiệu */}
