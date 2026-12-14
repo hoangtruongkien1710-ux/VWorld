@@ -129,7 +129,7 @@ main:focus { outline: none; }
 .hero-banner-media { position: absolute; inset: 0; }
 .hero-banner-media img { object-fit: cover; object-position: center; }
 /* Làn sương trắng nhạt bên trái cho chữ dễ đọc, như bản thiết kế */
-.hero-banner-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(255 255 255 / .55), rgb(255 255 255 / .3) 28%, rgb(255 255 255 / 0) 46%); }
+.hero-banner-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, #fff 0, rgb(255 255 255 / .85) 5%, rgb(255 255 255 / .45) 13%, rgb(255 255 255 / 0) 30%), linear-gradient(90deg, rgb(255 255 255 / .55), rgb(255 255 255 / .3) 28%, rgb(255 255 255 / 0) 46%); } /* đáy ảnh mờ dần sang nền trắng của section dưới */
 .hero-banner-text { position: absolute; inset: 0 auto 0 4.4cqw; display: flex; flex-direction: column; justify-content: flex-start; padding: 5.87cqw 0 0; }
 .hero-banner-pre, .hero-banner-name { display: block; max-width: none; margin: 0; font-weight: 700; line-height: 1; text-transform: uppercase; white-space: nowrap; }
 .hero-banner-pre { margin-left: 1.2cqw; color: #10285c; font-size: 2.17cqw; letter-spacing: .01em; }
