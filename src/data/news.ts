@@ -14,6 +14,10 @@ export const newsCategories = [
   { slug: 'hoat-dong-v-world-group', name: 'Hoạt động của V World Group' },
   { slug: 'sinh-vien-tai-truong', name: 'Sinh viên tại trường' },
   { slug: 'sinh-vien-tai-doanh-nghiep', name: 'Sinh viên tại doanh nghiệp' },
+  /** Tin hướng nghiệp, kể cả tin từ bên ngoài công ty (chủ dự án tự đăng). */
+  { slug: 'huong-nghiep', name: 'Hướng nghiệp' },
+  /** Tin tuyển sinh của các trường (chủ dự án tự đăng). */
+  { slug: 'tuyen-sinh', name: 'Tuyển sinh' },
 ] as const
 
 export type NewsCategorySlug = (typeof newsCategories)[number]['slug']

@@ -178,7 +178,8 @@ export interface News {
    * Để trống để tự tạo. Đổi đường dẫn sau khi đăng sẽ làm link cũ không mở được.
    */
   slug: string;
-  category: 'hoat-dong-v-world-group' | 'sinh-vien-tai-truong' | 'sinh-vien-tai-doanh-nghiep';
+  category:
+    'hoat-dong-v-world-group' | 'sinh-vien-tai-truong' | 'sinh-vien-tai-doanh-nghiep' | 'huong-nghiep' | 'tuyen-sinh';
   /**
    * Chỉ ghi khi biết chắc ngày. Để trống thì bài không hiện ngày.
    */

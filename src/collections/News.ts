@@ -5,6 +5,8 @@ export const newsCategoryOptions = [
   { label: 'Hoạt động của V World Group', value: 'hoat-dong-v-world-group' },
   { label: 'Sinh viên tại trường', value: 'sinh-vien-tai-truong' },
   { label: 'Sinh viên tại doanh nghiệp', value: 'sinh-vien-tai-doanh-nghiep' },
+  { label: 'Hướng nghiệp', value: 'huong-nghiep' },
+  { label: 'Tuyển sinh', value: 'tuyen-sinh' },
 ]
 
 /** Tiêu đề tiếng Việt → đường dẫn không dấu, ví dụ "Lễ khai giảng" → "le-khai-giang". */
