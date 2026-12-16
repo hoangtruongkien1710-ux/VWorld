@@ -134,7 +134,7 @@ main:focus { outline: none; }
 .hero-banner-pre, .hero-banner-name { display: block; max-width: none; margin: 0; font-weight: 700; line-height: 1; text-transform: uppercase; white-space: nowrap; }
 .hero-banner-pre { margin-left: 1.2cqw; color: #10285c; font-size: 2.17cqw; letter-spacing: .01em; }
 .hero-banner-name { margin-top: .94cqw; color: var(--blue); font-size: 4.22cqw; font-weight: 800; letter-spacing: -.01em; }
-.hero-banner-tag { margin: 2cqw 0 0; color: #0c2160; font-size: 3.8cqw; font-weight: 700; line-height: 1.118; }
+.hero-banner-tag { margin: 2cqw 0 0; color: #0c2160; font-size: 2.85cqw; font-weight: 700; line-height: 1.118; }
 .hero-banner-motto { display: flex; align-items: center; gap: 1.3cqw; margin: 1.52cqw 0 0; color: #a87a10; font-size: 1.84cqw; font-weight: 600; white-space: nowrap; }
 .hero-banner-motto::before { content: ''; flex: none; width: 4.4cqw; height: max(.15cqw, 1.5px); background: #a87a10; }
 @media (min-width: 900px) {
